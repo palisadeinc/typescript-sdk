@@ -24,6 +24,6 @@
   },
   "homepage": "https://github.com/palisadeinc/typescript-sdk#readme",
   "devDependencies": {
-    "@openapitools/openapi-generator-cli": "^2.23.3"
+    "@openapitools/openapi-generator-cli": "^2.25.1"
   }
 }
