@@ -37,7 +37,8 @@ export class ColdStorageClient {
   /** List all cold storage packages for a vault. */
   async listPackages(vaultId: string): Promise<ColdStoragePackage[]> {
     const response = await this.request('GET', `/v1/cold-storage/packages?vault_id=${encodeURIComponent(vaultId)}`);
-    return (response.packages ?? []).map((p: Record<string, unknown>) => this.mapPackage(p));
+    const packages = (response.packages ?? []) as Record<string, unknown>[];
+    return packages.map((p) => this.mapPackage(p));
   }
 
   /** Initiate recall of a cold storage package for online restoration. */
