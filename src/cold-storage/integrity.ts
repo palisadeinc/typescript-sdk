@@ -1,10 +1,20 @@
 import { ColdStoragePackage, PackageStatus } from './types';
 
+// SHA-256 produces exactly 64 lowercase hex characters.
+// Uppercase hex, non-hex characters, or incorrect length all return false (FR-004).
+const sha256HexRegex = /^[0-9a-f]{64}$/;
+
 /** Validate that a cold storage package has a valid integrity hash.
- * Returns true if the package is in a state where integrity can be verified
- * and the hash is present and non-empty. */
+ *
+ * Returns true iff:
+ *   1. pkg.status is one of SEALED, TRANSFERRED, RECALLING, or RESTORED.
+ *      (ASSEMBLING packages have no hash yet.)
+ *   2. pkg.integrityHash matches /^[0-9a-f]{64}$/ (64 lowercase hex chars).
+ *
+ * This is a structural check against API-returned metadata only.
+ * Cryptographic verification of the offline bundle is performed by the backend.
+ */
 export function validatePackageIntegrity(pkg: ColdStoragePackage): boolean {
-  // Only sealed or later packages have integrity hashes
   const verifiableStates: PackageStatus[] = [
     PackageStatus.SEALED,
     PackageStatus.TRANSFERRED,
@@ -14,5 +24,5 @@ export function validatePackageIntegrity(pkg: ColdStoragePackage): boolean {
   if (!verifiableStates.includes(pkg.status)) {
     return false;
   }
-  return pkg.integrityHash !== '' && pkg.integrityHash.length === 64; // SHA-256 hex
+  return sha256HexRegex.test(pkg.integrityHash);
 }

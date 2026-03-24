@@ -1,3 +1,4 @@
 export { ColdStorageClient } from './client';
-export { ColdStoragePackage, PackageStatus, ColdStorageConfig } from './types';
-export { validatePackageIntegrity } from './integrity';
+export { validatePackageIntegrity as verifyIntegrity } from './integrity';
+export type { ColdStoragePackage, ColdStorageConfig, IntegrityResult } from './types';
+export { PackageStatus } from './types';

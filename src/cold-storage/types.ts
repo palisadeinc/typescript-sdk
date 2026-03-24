@@ -41,3 +41,17 @@ export interface ColdStorageConfig {
   /** Request timeout in milliseconds (default: 30000). */
   timeoutMs?: number;
 }
+
+/** Result of a package integrity verification. */
+export interface IntegrityResult {
+  /** Whether the package has a structurally valid integrity hash. */
+  valid: boolean;
+  /** Package identifier. */
+  packageId: string;
+  /** Current lifecycle status of the package. */
+  status: PackageStatus;
+  /** SHA-256 integrity hash as returned by the API (64 hex chars when valid). */
+  integrityHash: string;
+  /** Populated when valid === false; describes why verification failed. */
+  reason?: string;
+}
