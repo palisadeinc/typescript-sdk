@@ -24,6 +24,10 @@
   },
   "homepage": "https://github.com/palisadeinc/typescript-sdk#readme",
   "devDependencies": {
-    "@openapitools/openapi-generator-cli": "^2.23.3"
+    "@openapitools/openapi-generator-cli": "^2.23.3",
+    "@types/jest": "^30.0.0",
+    "jest": "^30.3.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^6.0.2"
   }
 }
