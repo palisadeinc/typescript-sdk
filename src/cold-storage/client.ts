@@ -1,0 +1,94 @@
+import { ColdStorageConfig, ColdStoragePackage, PackageStatus } from './types';
+import { validatePackageIntegrity } from './integrity';
+
+/** Client for managing cold storage packages via the Palisade API. */
+export class ColdStorageClient {
+  private readonly baseUrl: string;
+  private readonly authToken: string;
+  private readonly timeoutMs: number;
+
+  constructor(config: ColdStorageConfig) {
+    this.baseUrl = config.baseUrl.replace(/\/+$/, '');
+    this.authToken = config.authToken;
+    this.timeoutMs = config.timeoutMs ?? 30000;
+  }
+
+  /** Create a new cold storage package for a vault's key shares. */
+  async createPackage(vaultId: string, threshold: number): Promise<ColdStoragePackage> {
+    const response = await this.request('POST', '/v1/cold-storage/packages', {
+      vault_id: vaultId,
+      threshold,
+    });
+    return this.mapPackage(response);
+  }
+
+  /** Seal a package, finalizing its contents for offline transfer. */
+  async sealPackage(packageId: string): Promise<ColdStoragePackage> {
+    const response = await this.request('POST', `/v1/cold-storage/packages/${packageId}/seal`, {});
+    return this.mapPackage(response);
+  }
+
+  /** Get the current status and details of a cold storage package. */
+  async getPackage(packageId: string): Promise<ColdStoragePackage> {
+    const response = await this.request('GET', `/v1/cold-storage/packages/${packageId}`);
+    return this.mapPackage(response);
+  }
+
+  /** List all cold storage packages for a vault. */
+  async listPackages(vaultId: string): Promise<ColdStoragePackage[]> {
+    const response = await this.request('GET', `/v1/cold-storage/packages?vault_id=${encodeURIComponent(vaultId)}`);
+    return (response.packages ?? []).map((p: Record<string, unknown>) => this.mapPackage(p));
+  }
+
+  /** Initiate recall of a cold storage package for online restoration. */
+  async recallPackage(packageId: string): Promise<ColdStoragePackage> {
+    const response = await this.request('POST', `/v1/cold-storage/packages/${packageId}/recall`, {});
+    return this.mapPackage(response);
+  }
+
+  /** Verify the integrity of a cold storage package using its hash. */
+  async verifyIntegrity(packageId: string): Promise<boolean> {
+    const pkg = await this.getPackage(packageId);
+    return validatePackageIntegrity(pkg);
+  }
+
+  private async request(method: string, path: string, body?: unknown): Promise<Record<string, unknown>> {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), this.timeoutMs);
+
+    try {
+      const options: RequestInit = {
+        method,
+        headers: {
+          'Authorization': `Bearer ${this.authToken}`,
+          'Content-Type': 'application/json',
+        },
+        signal: controller.signal,
+      };
+      if (body !== undefined) {
+        options.body = JSON.stringify(body);
+      }
+      const response = await fetch(`${this.baseUrl}${path}`, options);
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(`Cold storage API error ${response.status}: ${text}`);
+      }
+      return await response.json() as Record<string, unknown>;
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
+
+  private mapPackage(raw: Record<string, unknown>): ColdStoragePackage {
+    return {
+      packageId: raw.package_id as string ?? raw.packageId as string,
+      vaultId: raw.vault_id as string ?? raw.vaultId as string,
+      status: (raw.status as PackageStatus) ?? PackageStatus.ASSEMBLING,
+      shareCount: (raw.share_count as number) ?? (raw.shareCount as number) ?? 0,
+      threshold: (raw.threshold as number) ?? 0,
+      integrityHash: (raw.integrity_hash as string) ?? (raw.integrityHash as string) ?? '',
+      createdAt: (raw.created_at as string) ?? (raw.createdAt as string) ?? '',
+      updatedAt: (raw.updated_at as string) ?? (raw.updatedAt as string) ?? '',
+    };
+  }
+}
