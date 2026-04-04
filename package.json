@@ -4,6 +4,11 @@
   "description": "A Typescript SDK for interacting with Palisade MPC based wallet-as-a-service (WaaS) platform.",
   "main": "index.js",
   "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
     "./cold-storage": {
       "import": "./dist/cold-storage/index.js",
       "require": "./dist/cold-storage/index.js",
@@ -35,7 +40,7 @@
     "@openapitools/openapi-generator-cli": "^2.23.3",
     "@types/jest": "^30.0.0",
     "jest": "^30.3.0",
-    "ts-jest": "^29.4.6",
+    "ts-jest": "^30.0.0",
     "typescript": "^6.0.2"
   }
 }

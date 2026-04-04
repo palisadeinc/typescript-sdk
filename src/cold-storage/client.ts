@@ -24,13 +24,13 @@ export class ColdStorageClient {
 
   /** Seal a package, finalizing its contents for offline transfer. */
   async sealPackage(packageId: string): Promise<ColdStoragePackage> {
-    const response = await this.request('POST', `/v1/cold-storage/packages/${packageId}/seal`, {});
+    const response = await this.request('POST', `/v1/cold-storage/packages/${encodeURIComponent(packageId)}/seal`, {});
     return this.mapPackage(response);
   }
 
   /** Get the current status and details of a cold storage package. */
   async getPackage(packageId: string): Promise<ColdStoragePackage> {
-    const response = await this.request('GET', `/v1/cold-storage/packages/${packageId}`);
+    const response = await this.request('GET', `/v1/cold-storage/packages/${encodeURIComponent(packageId)}`);
     return this.mapPackage(response);
   }
 
@@ -43,7 +43,7 @@ export class ColdStorageClient {
 
   /** Initiate recall of a cold storage package for online restoration. */
   async recallPackage(packageId: string): Promise<ColdStoragePackage> {
-    const response = await this.request('POST', `/v1/cold-storage/packages/${packageId}/recall`, {});
+    const response = await this.request('POST', `/v1/cold-storage/packages/${encodeURIComponent(packageId)}/recall`, {});
     return this.mapPackage(response);
   }
 
@@ -58,12 +58,18 @@ export class ColdStorageClient {
     const timeoutId = setTimeout(() => controller.abort(), this.timeoutMs);
 
     try {
+      // Only set Content-Type when a body is present. Setting it unconditionally
+      // on GET requests triggers a CORS preflight that may fail when the server
+      // does not handle OPTIONS, and is semantically incorrect per RFC 7231.
+      const headers: Record<string, string> = {
+        'Authorization': `Bearer ${this.authToken}`,
+      };
+      if (body !== undefined) {
+        headers['Content-Type'] = 'application/json';
+      }
       const options: RequestInit = {
         method,
-        headers: {
-          'Authorization': `Bearer ${this.authToken}`,
-          'Content-Type': 'application/json',
-        },
+        headers,
         signal: controller.signal,
       };
       if (body !== undefined) {
