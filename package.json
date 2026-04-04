@@ -3,9 +3,22 @@
   "version": "0.1.0-beta.1",
   "description": "A Typescript SDK for interacting with Palisade MPC based wallet-as-a-service (WaaS) platform.",
   "main": "index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./cold-storage": {
+      "import": "./dist/cold-storage/index.js",
+      "require": "./dist/cold-storage/index.js",
+      "types": "./dist/cold-storage/index.d.ts"
+    }
+  },
   "scripts": {
     "sdk:gen": "openapi-generator-cli generate -c gen.config.json -o sdk/typescript",
-    "sdk:batch": "openapi-generator-cli batch -c openapitools.json -o sdk/typescript"
+    "sdk:batch": "openapi-generator-cli batch -c openapitools.json -o sdk/typescript",
+    "test": "jest"
   },
   "repository": {
     "type": "git",
@@ -24,6 +37,10 @@
   },
   "homepage": "https://github.com/palisadeinc/typescript-sdk#readme",
   "devDependencies": {
-    "@openapitools/openapi-generator-cli": "^2.23.3"
+    "@openapitools/openapi-generator-cli": "^2.23.3",
+    "@types/jest": "^30.0.0",
+    "jest": "^30.3.0",
+    "ts-jest": "^30.0.0",
+    "typescript": "^6.0.2"
   }
 }
