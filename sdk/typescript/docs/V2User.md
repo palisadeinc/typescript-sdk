@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **proposedLastName** | **string** | The proposed last name for the user | [optional] [default to undefined]
 **proposedRoles** | [**Array&lt;V2Role&gt;**](V2Role.md) | The proposed roles for the user | [optional] [default to undefined]
 **proposedBlockedReason** | **string** | The proposed reason the user was blocked | [optional] [default to undefined]
+**lastInvitationSentAt** | **string** | The date and time the last invitation was sent to this user | [optional] [readonly] [default to undefined]
 
 ## Example
 
@@ -58,6 +59,7 @@ const instance: V2User = {
     proposedLastName,
     proposedRoles,
     proposedBlockedReason,
+    lastInvitationSentAt,
 };
 ```
 

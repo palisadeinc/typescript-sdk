@@ -80,6 +80,12 @@ export interface Identityv1Transaction {
      * @memberof Identityv1Transaction
      */
     'signOnly'?: boolean;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof Identityv1Transaction
+     */
+    'reasons'?: Array<string>;
 }
 
 

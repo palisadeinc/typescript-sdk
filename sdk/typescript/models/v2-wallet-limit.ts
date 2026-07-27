@@ -18,6 +18,9 @@
 import type { Commonv2Asset } from './commonv2-asset';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2Blockchain } from './v2-blockchain';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2LimitType } from './v2-limit-type';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -116,6 +119,12 @@ export interface V2WalletLimit {
      * @memberof V2WalletLimit
      */
     'active': boolean;
+    /**
+     * 
+     * @type {V2Blockchain}
+     * @memberof V2WalletLimit
+     */
+    'blockchain'?: V2Blockchain;
 }
 
 

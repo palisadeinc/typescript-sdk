@@ -25,6 +25,9 @@ Name | Type | Description | Notes
 **checksumType** | [**V2ChecksumType**](V2ChecksumType.md) |  | [optional] [default to undefined]
 **blockTime** | **number** | Average block time in seconds | [optional] [default to undefined]
 **confirmationBlocks** | **number** | Recommended number of confirmations for finality | [optional] [default to undefined]
+**addressSpace** | [**V2BlockchainAddressSpace**](V2BlockchainAddressSpace.md) |  | [optional] [default to undefined]
+**supportsConnectorGateway** | **boolean** | Whether this blockchain is served by connector-gateway | [optional] [default to undefined]
+**iconUrl** | **string** | Public URL for the blockchain icon | [optional] [readonly] [default to undefined]
 
 ## Example
 
@@ -52,6 +55,9 @@ const instance: V2BlockchainInfo = {
     checksumType,
     blockTime,
     confirmationBlocks,
+    addressSpace,
+    supportsConnectorGateway,
+    iconUrl,
 };
 ```
 

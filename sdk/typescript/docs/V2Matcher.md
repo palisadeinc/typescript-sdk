@@ -1,6 +1,5 @@
 # V2Matcher
 
-Policies are matched in the following override order: 1. Caller (User / API Credential) 2. Counterparty Address 3. Transaction Type 4. Sign For 5. Counterparty ID 6. Address ID 7. Wallet ID
 
 ## Properties
 

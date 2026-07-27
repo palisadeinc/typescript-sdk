@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { V2Credential } from './v2-credential';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { V2FilterResponse } from './v2-filter-response';
 
 /**
  * 
@@ -29,5 +32,11 @@ export interface V2ListCredentialsResponse {
      * @memberof V2ListCredentialsResponse
      */
     'credentials': Array<V2Credential>;
+    /**
+     * 
+     * @type {V2FilterResponse}
+     * @memberof V2ListCredentialsResponse
+     */
+    'filter'?: V2FilterResponse;
 }
 

@@ -24,7 +24,11 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { RpcStatus } from '../models';
 // @ts-ignore
+import type { SweepServiceUpdateSweepConfigurationRequest } from '../models';
+// @ts-ignore
 import type { V2CreateSweepConfigurationRequest } from '../models';
+// @ts-ignore
+import type { V2ListSweepConfigurationsRequest } from '../models';
 // @ts-ignore
 import type { V2ListSweepConfigurationsResponse } from '../models';
 // @ts-ignore
@@ -227,10 +231,77 @@ export const SweepConfigurationsApiAxiosParamCreator = function (configuration?:
          * @summary List sweep configurations
          * @param {number} [pageSize] The number of results to return per page (default 50, max 100)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {SweepServiceListSweepConfigurationsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {SweepServiceListSweepConfigurationsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {SweepServiceListSweepConfigurationsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<SweepServiceListSweepConfigurationsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<SweepServiceListSweepConfigurationsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {SweepServiceListSweepConfigurationsFilterSweepFrequencyEnum} [filterSweepFrequency] Filter by sweep frequency
+         * @param {SweepServiceListSweepConfigurationsFilterStatusEnum} [filterStatus] Filter by sweep configuration status
+         * @param {boolean} [filterSweepRunningEq] Equals
+         * @param {boolean} [filterSweepRunningIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterLastSweptEq] Exact timestamp match
+         * @param {string} [filterLastSweptNotEq] Not equal to timestamp
+         * @param {string} [filterLastSweptBefore] Before this timestamp
+         * @param {string} [filterLastSweptAfter] After this timestamp
+         * @param {string} [filterLastSweptGte] Greater than or equal to timestamp
+         * @param {string} [filterLastSweptLte] Less than or equal to timestamp
+         * @param {string} [filterLastSweptBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterLastSweptBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterLastSweptIsNull] Check if field is null
+         * @param {number} [filterLastSweptRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over sweep configuration ID, name, and description.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        sweepServiceListSweepConfigurations: async (pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        sweepServiceListSweepConfigurations: async (pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: SweepServiceListSweepConfigurationsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterBlockchainEq?: SweepServiceListSweepConfigurationsFilterBlockchainEqEnum, filterBlockchainNotEq?: SweepServiceListSweepConfigurationsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<SweepServiceListSweepConfigurationsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<SweepServiceListSweepConfigurationsFilterBlockchainNotInEnum>, filterSweepFrequency?: SweepServiceListSweepConfigurationsFilterSweepFrequencyEnum, filterStatus?: SweepServiceListSweepConfigurationsFilterStatusEnum, filterSweepRunningEq?: boolean, filterSweepRunningIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, filterLastSweptEq?: string, filterLastSweptNotEq?: string, filterLastSweptBefore?: string, filterLastSweptAfter?: string, filterLastSweptGte?: string, filterLastSweptLte?: string, filterLastSweptBetweenStart?: string, filterLastSweptBetweenEnd?: string, filterLastSweptIsNull?: boolean, filterLastSweptRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/workflows/sweep`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -254,11 +325,366 @@ export const SweepConfigurationsApiAxiosParamCreator = function (configuration?:
                 localVarQueryParameter['pageToken'] = pageToken;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterNameEq !== undefined) {
+                localVarQueryParameter['filter.name.eq'] = filterNameEq;
+            }
+
+            if (filterNameNotEq !== undefined) {
+                localVarQueryParameter['filter.name.notEq'] = filterNameNotEq;
+            }
+
+            if (filterNameContains !== undefined) {
+                localVarQueryParameter['filter.name.contains'] = filterNameContains;
+            }
+
+            if (filterNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.name.startsWith'] = filterNameStartsWith;
+            }
+
+            if (filterNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.name.endsWith'] = filterNameEndsWith;
+            }
+
+            if (filterNameIn) {
+                localVarQueryParameter['filter.name.in'] = filterNameIn;
+            }
+
+            if (filterNameNotIn) {
+                localVarQueryParameter['filter.name.notIn'] = filterNameNotIn;
+            }
+
+            if (filterNameIsNull !== undefined) {
+                localVarQueryParameter['filter.name.isNull'] = filterNameIsNull;
+            }
+
+            if (filterDescriptionEq !== undefined) {
+                localVarQueryParameter['filter.description.eq'] = filterDescriptionEq;
+            }
+
+            if (filterDescriptionNotEq !== undefined) {
+                localVarQueryParameter['filter.description.notEq'] = filterDescriptionNotEq;
+            }
+
+            if (filterDescriptionContains !== undefined) {
+                localVarQueryParameter['filter.description.contains'] = filterDescriptionContains;
+            }
+
+            if (filterDescriptionStartsWith !== undefined) {
+                localVarQueryParameter['filter.description.startsWith'] = filterDescriptionStartsWith;
+            }
+
+            if (filterDescriptionEndsWith !== undefined) {
+                localVarQueryParameter['filter.description.endsWith'] = filterDescriptionEndsWith;
+            }
+
+            if (filterDescriptionIn) {
+                localVarQueryParameter['filter.description.in'] = filterDescriptionIn;
+            }
+
+            if (filterDescriptionNotIn) {
+                localVarQueryParameter['filter.description.notIn'] = filterDescriptionNotIn;
+            }
+
+            if (filterDescriptionIsNull !== undefined) {
+                localVarQueryParameter['filter.description.isNull'] = filterDescriptionIsNull;
+            }
+
+            if (filterBlockchainEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.eq'] = filterBlockchainEq;
+            }
+
+            if (filterBlockchainNotEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.notEq'] = filterBlockchainNotEq;
+            }
+
+            if (filterBlockchainIn) {
+                localVarQueryParameter['filter.blockchain.in'] = filterBlockchainIn;
+            }
+
+            if (filterBlockchainNotIn) {
+                localVarQueryParameter['filter.blockchain.notIn'] = filterBlockchainNotIn;
+            }
+
+            if (filterSweepFrequency !== undefined) {
+                localVarQueryParameter['filter.sweepFrequency'] = filterSweepFrequency;
+            }
+
+            if (filterStatus !== undefined) {
+                localVarQueryParameter['filter.status'] = filterStatus;
+            }
+
+            if (filterSweepRunningEq !== undefined) {
+                localVarQueryParameter['filter.sweepRunning.eq'] = filterSweepRunningEq;
+            }
+
+            if (filterSweepRunningIsNull !== undefined) {
+                localVarQueryParameter['filter.sweepRunning.isNull'] = filterSweepRunningIsNull;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (filterLastSweptEq !== undefined) {
+                localVarQueryParameter['filter.lastSwept.eq'] = (filterLastSweptEq as any instanceof Date) ?
+                    (filterLastSweptEq as any).toISOString() :
+                    filterLastSweptEq;
+            }
+
+            if (filterLastSweptNotEq !== undefined) {
+                localVarQueryParameter['filter.lastSwept.notEq'] = (filterLastSweptNotEq as any instanceof Date) ?
+                    (filterLastSweptNotEq as any).toISOString() :
+                    filterLastSweptNotEq;
+            }
+
+            if (filterLastSweptBefore !== undefined) {
+                localVarQueryParameter['filter.lastSwept.before'] = (filterLastSweptBefore as any instanceof Date) ?
+                    (filterLastSweptBefore as any).toISOString() :
+                    filterLastSweptBefore;
+            }
+
+            if (filterLastSweptAfter !== undefined) {
+                localVarQueryParameter['filter.lastSwept.after'] = (filterLastSweptAfter as any instanceof Date) ?
+                    (filterLastSweptAfter as any).toISOString() :
+                    filterLastSweptAfter;
+            }
+
+            if (filterLastSweptGte !== undefined) {
+                localVarQueryParameter['filter.lastSwept.gte'] = (filterLastSweptGte as any instanceof Date) ?
+                    (filterLastSweptGte as any).toISOString() :
+                    filterLastSweptGte;
+            }
+
+            if (filterLastSweptLte !== undefined) {
+                localVarQueryParameter['filter.lastSwept.lte'] = (filterLastSweptLte as any instanceof Date) ?
+                    (filterLastSweptLte as any).toISOString() :
+                    filterLastSweptLte;
+            }
+
+            if (filterLastSweptBetweenStart !== undefined) {
+                localVarQueryParameter['filter.lastSwept.between.start'] = (filterLastSweptBetweenStart as any instanceof Date) ?
+                    (filterLastSweptBetweenStart as any).toISOString() :
+                    filterLastSweptBetweenStart;
+            }
+
+            if (filterLastSweptBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.lastSwept.between.end'] = (filterLastSweptBetweenEnd as any instanceof Date) ?
+                    (filterLastSweptBetweenEnd as any).toISOString() :
+                    filterLastSweptBetweenEnd;
+            }
+
+            if (filterLastSweptIsNull !== undefined) {
+                localVarQueryParameter['filter.lastSwept.isNull'] = filterLastSweptIsNull;
+            }
+
+            if (filterLastSweptRelativeDays !== undefined) {
+                localVarQueryParameter['filter.lastSwept.relativeDays'] = filterLastSweptRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List sweep configurations
+         * @summary List sweep configurations
+         * @param {V2ListSweepConfigurationsRequest} v2ListSweepConfigurationsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        sweepServiceListSweepConfigurations2: async (v2ListSweepConfigurationsRequest: V2ListSweepConfigurationsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListSweepConfigurationsRequest' is not null or undefined
+            assertParamExists('sweepServiceListSweepConfigurations2', 'v2ListSweepConfigurationsRequest', v2ListSweepConfigurationsRequest)
+            const localVarPath = `/v2/workflows/sweep:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListSweepConfigurationsRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -296,6 +722,49 @@ export const SweepConfigurationsApiAxiosParamCreator = function (configuration?:
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Update an existing sweep configuration
+         * @summary Update sweep configuration
+         * @param {string} id The ID of the sweep configuration to update
+         * @param {SweepServiceUpdateSweepConfigurationRequest} sweepServiceUpdateSweepConfigurationRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        sweepServiceUpdateSweepConfiguration: async (id: string, sweepServiceUpdateSweepConfigurationRequest: SweepServiceUpdateSweepConfigurationRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('sweepServiceUpdateSweepConfiguration', 'id', id)
+            // verify required parameter 'sweepServiceUpdateSweepConfigurationRequest' is not null or undefined
+            assertParamExists('sweepServiceUpdateSweepConfiguration', 'sweepServiceUpdateSweepConfigurationRequest', sweepServiceUpdateSweepConfigurationRequest)
+            const localVarPath = `/v2/workflows/sweep/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(sweepServiceUpdateSweepConfigurationRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -382,13 +851,93 @@ export const SweepConfigurationsApiFp = function(configuration?: Configuration) 
          * @summary List sweep configurations
          * @param {number} [pageSize] The number of results to return per page (default 50, max 100)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {SweepServiceListSweepConfigurationsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {SweepServiceListSweepConfigurationsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {SweepServiceListSweepConfigurationsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<SweepServiceListSweepConfigurationsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<SweepServiceListSweepConfigurationsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {SweepServiceListSweepConfigurationsFilterSweepFrequencyEnum} [filterSweepFrequency] Filter by sweep frequency
+         * @param {SweepServiceListSweepConfigurationsFilterStatusEnum} [filterStatus] Filter by sweep configuration status
+         * @param {boolean} [filterSweepRunningEq] Equals
+         * @param {boolean} [filterSweepRunningIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterLastSweptEq] Exact timestamp match
+         * @param {string} [filterLastSweptNotEq] Not equal to timestamp
+         * @param {string} [filterLastSweptBefore] Before this timestamp
+         * @param {string} [filterLastSweptAfter] After this timestamp
+         * @param {string} [filterLastSweptGte] Greater than or equal to timestamp
+         * @param {string} [filterLastSweptLte] Less than or equal to timestamp
+         * @param {string} [filterLastSweptBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterLastSweptBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterLastSweptIsNull] Check if field is null
+         * @param {number} [filterLastSweptRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over sweep configuration ID, name, and description.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async sweepServiceListSweepConfigurations(pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListSweepConfigurationsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.sweepServiceListSweepConfigurations(pageSize, pageToken, options);
+        async sweepServiceListSweepConfigurations(pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: SweepServiceListSweepConfigurationsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterBlockchainEq?: SweepServiceListSweepConfigurationsFilterBlockchainEqEnum, filterBlockchainNotEq?: SweepServiceListSweepConfigurationsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<SweepServiceListSweepConfigurationsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<SweepServiceListSweepConfigurationsFilterBlockchainNotInEnum>, filterSweepFrequency?: SweepServiceListSweepConfigurationsFilterSweepFrequencyEnum, filterStatus?: SweepServiceListSweepConfigurationsFilterStatusEnum, filterSweepRunningEq?: boolean, filterSweepRunningIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, filterLastSweptEq?: string, filterLastSweptNotEq?: string, filterLastSweptBefore?: string, filterLastSweptAfter?: string, filterLastSweptGte?: string, filterLastSweptLte?: string, filterLastSweptBetweenStart?: string, filterLastSweptBetweenEnd?: string, filterLastSweptIsNull?: boolean, filterLastSweptRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListSweepConfigurationsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.sweepServiceListSweepConfigurations(pageSize, pageToken, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterNameEq, filterNameNotEq, filterNameContains, filterNameStartsWith, filterNameEndsWith, filterNameIn, filterNameNotIn, filterNameIsNull, filterDescriptionEq, filterDescriptionNotEq, filterDescriptionContains, filterDescriptionStartsWith, filterDescriptionEndsWith, filterDescriptionIn, filterDescriptionNotIn, filterDescriptionIsNull, filterBlockchainEq, filterBlockchainNotEq, filterBlockchainIn, filterBlockchainNotIn, filterSweepFrequency, filterStatus, filterSweepRunningEq, filterSweepRunningIsNull, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, filterLastSweptEq, filterLastSweptNotEq, filterLastSweptBefore, filterLastSweptAfter, filterLastSweptGte, filterLastSweptLte, filterLastSweptBetweenStart, filterLastSweptBetweenEnd, filterLastSweptIsNull, filterLastSweptRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SweepConfigurationsApi.sweepServiceListSweepConfigurations']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List sweep configurations
+         * @summary List sweep configurations
+         * @param {V2ListSweepConfigurationsRequest} v2ListSweepConfigurationsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async sweepServiceListSweepConfigurations2(v2ListSweepConfigurationsRequest: V2ListSweepConfigurationsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListSweepConfigurationsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.sweepServiceListSweepConfigurations2(v2ListSweepConfigurationsRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SweepConfigurationsApi.sweepServiceListSweepConfigurations2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -402,6 +951,20 @@ export const SweepConfigurationsApiFp = function(configuration?: Configuration) 
             const localVarAxiosArgs = await localVarAxiosParamCreator.sweepServiceTriggerSweepConfiguration(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SweepConfigurationsApi.sweepServiceTriggerSweepConfiguration']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Update an existing sweep configuration
+         * @summary Update sweep configuration
+         * @param {string} id The ID of the sweep configuration to update
+         * @param {SweepServiceUpdateSweepConfigurationRequest} sweepServiceUpdateSweepConfigurationRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async sweepServiceUpdateSweepConfiguration(id: string, sweepServiceUpdateSweepConfigurationRequest: SweepServiceUpdateSweepConfigurationRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2SweepConfiguration>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.sweepServiceUpdateSweepConfiguration(id, sweepServiceUpdateSweepConfigurationRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SweepConfigurationsApi.sweepServiceUpdateSweepConfiguration']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -472,7 +1035,17 @@ export const SweepConfigurationsApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         sweepServiceListSweepConfigurations(requestParameters: SweepConfigurationsApiSweepServiceListSweepConfigurationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListSweepConfigurationsResponse> {
-            return localVarFp.sweepServiceListSweepConfigurations(requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+            return localVarFp.sweepServiceListSweepConfigurations(requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterSweepFrequency, requestParameters.filterStatus, requestParameters.filterSweepRunningEq, requestParameters.filterSweepRunningIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.filterLastSweptEq, requestParameters.filterLastSweptNotEq, requestParameters.filterLastSweptBefore, requestParameters.filterLastSweptAfter, requestParameters.filterLastSweptGte, requestParameters.filterLastSweptLte, requestParameters.filterLastSweptBetweenStart, requestParameters.filterLastSweptBetweenEnd, requestParameters.filterLastSweptIsNull, requestParameters.filterLastSweptRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List sweep configurations
+         * @summary List sweep configurations
+         * @param {SweepConfigurationsApiSweepServiceListSweepConfigurations2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        sweepServiceListSweepConfigurations2(requestParameters: SweepConfigurationsApiSweepServiceListSweepConfigurations2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListSweepConfigurationsResponse> {
+            return localVarFp.sweepServiceListSweepConfigurations2(requestParameters.v2ListSweepConfigurationsRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Manually trigger a single sweep configuration based on its ID
@@ -483,6 +1056,16 @@ export const SweepConfigurationsApiFactory = function (configuration?: Configura
          */
         sweepServiceTriggerSweepConfiguration(requestParameters: SweepConfigurationsApiSweepServiceTriggerSweepConfigurationRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
             return localVarFp.sweepServiceTriggerSweepConfiguration(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Update an existing sweep configuration
+         * @summary Update sweep configuration
+         * @param {SweepConfigurationsApiSweepServiceUpdateSweepConfigurationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        sweepServiceUpdateSweepConfiguration(requestParameters: SweepConfigurationsApiSweepServiceUpdateSweepConfigurationRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2SweepConfiguration> {
+            return localVarFp.sweepServiceUpdateSweepConfiguration(requestParameters.id, requestParameters.sweepServiceUpdateSweepConfigurationRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -576,6 +1159,489 @@ export interface SweepConfigurationsApiSweepServiceListSweepConfigurationsReques
      * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
      */
     readonly pageToken?: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly paginationOrder?: SweepServiceListSweepConfigurationsPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterNameIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterDescriptionEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterDescriptionNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterDescriptionContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterDescriptionStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterDescriptionEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterDescriptionIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterDescriptionNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterDescriptionIsNull?: boolean
+
+    /**
+     * Exact blockchain match
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterBlockchainEq?: SweepServiceListSweepConfigurationsFilterBlockchainEqEnum
+
+    /**
+     * Exclude this blockchain
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterBlockchainNotEq?: SweepServiceListSweepConfigurationsFilterBlockchainNotEqEnum
+
+    /**
+     * Blockchain is in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterBlockchainIn?: Array<SweepServiceListSweepConfigurationsFilterBlockchainInEnum>
+
+    /**
+     * Blockchain is not in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterBlockchainNotIn?: Array<SweepServiceListSweepConfigurationsFilterBlockchainNotInEnum>
+
+    /**
+     * Filter by sweep frequency
+     * @type {'SWEEP_FREQUENCY_HOURLY' | 'SWEEP_FREQUENCY_DAILY'}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterSweepFrequency?: SweepServiceListSweepConfigurationsFilterSweepFrequencyEnum
+
+    /**
+     * Filter by sweep configuration status
+     * @type {'SWEEP_STATUS_ENABLED' | 'SWEEP_STATUS_DISABLED'}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterStatus?: SweepServiceListSweepConfigurationsFilterStatusEnum
+
+    /**
+     * Equals
+     * @type {boolean}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterSweepRunningEq?: boolean
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterSweepRunningIsNull?: boolean
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterLastSweptEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterLastSweptNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterLastSweptBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterLastSweptAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterLastSweptGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterLastSweptLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterLastSweptBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterLastSweptBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterLastSweptIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly filterLastSweptRelativeDays?: number
+
+    /**
+     * Case-insensitive search over sweep configuration ID, name, and description.
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for sweepServiceListSweepConfigurations2 operation in SweepConfigurationsApi.
+ * @export
+ * @interface SweepConfigurationsApiSweepServiceListSweepConfigurations2Request
+ */
+export interface SweepConfigurationsApiSweepServiceListSweepConfigurations2Request {
+    /**
+     * 
+     * @type {V2ListSweepConfigurationsRequest}
+     * @memberof SweepConfigurationsApiSweepServiceListSweepConfigurations2
+     */
+    readonly v2ListSweepConfigurationsRequest: V2ListSweepConfigurationsRequest
 }
 
 /**
@@ -590,6 +1656,27 @@ export interface SweepConfigurationsApiSweepServiceTriggerSweepConfigurationRequ
      * @memberof SweepConfigurationsApiSweepServiceTriggerSweepConfiguration
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for sweepServiceUpdateSweepConfiguration operation in SweepConfigurationsApi.
+ * @export
+ * @interface SweepConfigurationsApiSweepServiceUpdateSweepConfigurationRequest
+ */
+export interface SweepConfigurationsApiSweepServiceUpdateSweepConfigurationRequest {
+    /**
+     * The ID of the sweep configuration to update
+     * @type {string}
+     * @memberof SweepConfigurationsApiSweepServiceUpdateSweepConfiguration
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SweepServiceUpdateSweepConfigurationRequest}
+     * @memberof SweepConfigurationsApiSweepServiceUpdateSweepConfiguration
+     */
+    readonly sweepServiceUpdateSweepConfigurationRequest: SweepServiceUpdateSweepConfigurationRequest
 }
 
 /**
@@ -668,7 +1755,19 @@ export class SweepConfigurationsApi extends BaseAPI {
      * @memberof SweepConfigurationsApi
      */
     public sweepServiceListSweepConfigurations(requestParameters: SweepConfigurationsApiSweepServiceListSweepConfigurationsRequest = {}, options?: RawAxiosRequestConfig) {
-        return SweepConfigurationsApiFp(this.configuration).sweepServiceListSweepConfigurations(requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+        return SweepConfigurationsApiFp(this.configuration).sweepServiceListSweepConfigurations(requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterSweepFrequency, requestParameters.filterStatus, requestParameters.filterSweepRunningEq, requestParameters.filterSweepRunningIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.filterLastSweptEq, requestParameters.filterLastSweptNotEq, requestParameters.filterLastSweptBefore, requestParameters.filterLastSweptAfter, requestParameters.filterLastSweptGte, requestParameters.filterLastSweptLte, requestParameters.filterLastSweptBetweenStart, requestParameters.filterLastSweptBetweenEnd, requestParameters.filterLastSweptIsNull, requestParameters.filterLastSweptRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List sweep configurations
+     * @summary List sweep configurations
+     * @param {SweepConfigurationsApiSweepServiceListSweepConfigurations2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SweepConfigurationsApi
+     */
+    public sweepServiceListSweepConfigurations2(requestParameters: SweepConfigurationsApiSweepServiceListSweepConfigurations2Request, options?: RawAxiosRequestConfig) {
+        return SweepConfigurationsApiFp(this.configuration).sweepServiceListSweepConfigurations2(requestParameters.v2ListSweepConfigurationsRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -682,5 +1781,113 @@ export class SweepConfigurationsApi extends BaseAPI {
     public sweepServiceTriggerSweepConfiguration(requestParameters: SweepConfigurationsApiSweepServiceTriggerSweepConfigurationRequest, options?: RawAxiosRequestConfig) {
         return SweepConfigurationsApiFp(this.configuration).sweepServiceTriggerSweepConfiguration(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
+
+    /**
+     * Update an existing sweep configuration
+     * @summary Update sweep configuration
+     * @param {SweepConfigurationsApiSweepServiceUpdateSweepConfigurationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SweepConfigurationsApi
+     */
+    public sweepServiceUpdateSweepConfiguration(requestParameters: SweepConfigurationsApiSweepServiceUpdateSweepConfigurationRequest, options?: RawAxiosRequestConfig) {
+        return SweepConfigurationsApiFp(this.configuration).sweepServiceUpdateSweepConfiguration(requestParameters.id, requestParameters.sweepServiceUpdateSweepConfigurationRequest, options).then((request) => request(this.axios, this.basePath));
+    }
 }
 
+/**
+ * @export
+ */
+export const SweepServiceListSweepConfigurationsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type SweepServiceListSweepConfigurationsPaginationOrderEnum = typeof SweepServiceListSweepConfigurationsPaginationOrderEnum[keyof typeof SweepServiceListSweepConfigurationsPaginationOrderEnum];
+/**
+ * @export
+ */
+export const SweepServiceListSweepConfigurationsFilterBlockchainEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type SweepServiceListSweepConfigurationsFilterBlockchainEqEnum = typeof SweepServiceListSweepConfigurationsFilterBlockchainEqEnum[keyof typeof SweepServiceListSweepConfigurationsFilterBlockchainEqEnum];
+/**
+ * @export
+ */
+export const SweepServiceListSweepConfigurationsFilterBlockchainNotEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type SweepServiceListSweepConfigurationsFilterBlockchainNotEqEnum = typeof SweepServiceListSweepConfigurationsFilterBlockchainNotEqEnum[keyof typeof SweepServiceListSweepConfigurationsFilterBlockchainNotEqEnum];
+/**
+ * @export
+ */
+export const SweepServiceListSweepConfigurationsFilterBlockchainInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type SweepServiceListSweepConfigurationsFilterBlockchainInEnum = typeof SweepServiceListSweepConfigurationsFilterBlockchainInEnum[keyof typeof SweepServiceListSweepConfigurationsFilterBlockchainInEnum];
+/**
+ * @export
+ */
+export const SweepServiceListSweepConfigurationsFilterBlockchainNotInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type SweepServiceListSweepConfigurationsFilterBlockchainNotInEnum = typeof SweepServiceListSweepConfigurationsFilterBlockchainNotInEnum[keyof typeof SweepServiceListSweepConfigurationsFilterBlockchainNotInEnum];
+/**
+ * @export
+ */
+export const SweepServiceListSweepConfigurationsFilterSweepFrequencyEnum = {
+    SweepFrequencyHourly: 'SWEEP_FREQUENCY_HOURLY',
+    SweepFrequencyDaily: 'SWEEP_FREQUENCY_DAILY'
+} as const;
+export type SweepServiceListSweepConfigurationsFilterSweepFrequencyEnum = typeof SweepServiceListSweepConfigurationsFilterSweepFrequencyEnum[keyof typeof SweepServiceListSweepConfigurationsFilterSweepFrequencyEnum];
+/**
+ * @export
+ */
+export const SweepServiceListSweepConfigurationsFilterStatusEnum = {
+    SweepStatusEnabled: 'SWEEP_STATUS_ENABLED',
+    SweepStatusDisabled: 'SWEEP_STATUS_DISABLED'
+} as const;
+export type SweepServiceListSweepConfigurationsFilterStatusEnum = typeof SweepServiceListSweepConfigurationsFilterStatusEnum[keyof typeof SweepServiceListSweepConfigurationsFilterStatusEnum];

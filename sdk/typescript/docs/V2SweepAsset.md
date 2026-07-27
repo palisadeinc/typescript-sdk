@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**contract** | **string** | The contract/issuing address | [optional] [default to undefined]
+**contract** | **string** | The contract or issuing address. Omit for BTC native sweep assets. | [optional] [default to undefined]
 **symbol** | **string** | The asset symbol | [default to undefined]
 **minimumSweepQty** | **string** | The minimum sweep qty | [default to undefined]
 

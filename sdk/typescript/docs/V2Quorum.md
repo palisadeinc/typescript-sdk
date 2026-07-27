@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **type** | [**V2QuorumType**](V2QuorumType.md) |  | [default to undefined]
 **backupStrategyId** | **string** |  | [optional] [default to undefined]
 **modificationRequestJsonBase64** | **string** |  | [optional] [default to undefined]
+**mpcAlgorithm** | [**V2MPCAlgorithm**](V2MPCAlgorithm.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -42,6 +43,7 @@ const instance: V2Quorum = {
     type,
     backupStrategyId,
     modificationRequestJsonBase64,
+    mpcAlgorithm,
 };
 ```
 

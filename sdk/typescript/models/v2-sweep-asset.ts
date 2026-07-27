@@ -21,7 +21,7 @@
  */
 export interface V2SweepAsset {
     /**
-     * The contract/issuing address
+     * The contract or issuing address. Omit for BTC native sweep assets.
      * @type {string}
      * @memberof V2SweepAsset
      */

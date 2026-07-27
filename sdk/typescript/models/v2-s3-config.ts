@@ -38,5 +38,17 @@ export interface V2S3Config {
      * @memberof V2S3Config
      */
     'assumeRoleArn'?: string;
+    /**
+     * External ID for role assumption (optional, for enhanced security)
+     * @type {string}
+     * @memberof V2S3Config
+     */
+    'externalId'?: string;
+    /**
+     * KMS key ARN for server-side encryption (optional)
+     * @type {string}
+     * @memberof V2S3Config
+     */
+    'kmsKeyArn'?: string;
 }
 

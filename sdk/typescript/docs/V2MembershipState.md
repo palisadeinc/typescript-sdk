@@ -1,6 +1,5 @@
 # V2MembershipState
 
-- MEMBERSHIP_STATE_CREATED: Freshly created, but no push notification sent   - MEMBERSHIP_STATE_PENDING: Push notification to member device sent, but not received public key yet  - MEMBERSHIP_STATE_CONFIRMED: Device has confirmed with a public key  - MEMBERSHIP_STATE_REJECTED: Device has rejected membership  - MEMBERSHIP_STATE_FAILED: Generic error state  - MEMBERSHIP_STATE_SUPER: FSM USE ONLY: Super state  - MEMBERSHIP_STATE_INITIAL: FSM USE ONLY: Initial state
 
 ## Enum
 

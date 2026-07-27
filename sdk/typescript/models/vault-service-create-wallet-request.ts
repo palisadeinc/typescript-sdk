@@ -18,7 +18,13 @@
 import type { V2Blockchain } from './v2-blockchain';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2KeyAlgorithm } from './v2-key-algorithm';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2Keystore } from './v2-keystore';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { V2WalletType } from './v2-wallet-type';
 
 /**
  * 
@@ -49,7 +55,7 @@ export interface VaultServiceCreateWalletRequest {
      * @type {V2Blockchain}
      * @memberof VaultServiceCreateWalletRequest
      */
-    'blockchain': V2Blockchain;
+    'blockchain'?: V2Blockchain;
     /**
      * 
      * @type {V2Keystore}
@@ -74,6 +80,18 @@ export interface VaultServiceCreateWalletRequest {
      * @memberof VaultServiceCreateWalletRequest
      */
     'correlationId'?: string;
+    /**
+     * 
+     * @type {V2WalletType}
+     * @memberof VaultServiceCreateWalletRequest
+     */
+    'walletType'?: V2WalletType;
+    /**
+     * 
+     * @type {V2KeyAlgorithm}
+     * @memberof VaultServiceCreateWalletRequest
+     */
+    'keyAlgorithm'?: V2KeyAlgorithm;
 }
 
 

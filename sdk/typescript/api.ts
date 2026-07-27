@@ -24,7 +24,6 @@ export * from './apis/balances-api';
 export * from './apis/compliance-api';
 export * from './apis/counterparties-api';
 export * from './apis/devices-api';
-export * from './apis/information-api';
 export * from './apis/mpcmemberships-api';
 export * from './apis/mpcquorums-api';
 export * from './apis/mpcsessions-api';

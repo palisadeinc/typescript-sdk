@@ -27,7 +27,7 @@ import type { V2Blockchain } from './v2-blockchain';
 import type { V2Standard } from './v2-standard';
 
 /**
- * Asset is any blockchain asset e.g. USDC, XRP etc.
+ * 
  * @export
  * @interface Commonv2Asset
  */
@@ -140,6 +140,12 @@ export interface Commonv2Asset {
      * @memberof Commonv2Asset
      */
     'contractAddressChecksummed'?: string;
+    /**
+     * Public URL for the asset icon. Registry asset REST endpoints populate this when configured; other Asset responses may omit it.
+     * @type {string}
+     * @memberof Commonv2Asset
+     */
+    'iconUrl'?: string;
 }
 
 

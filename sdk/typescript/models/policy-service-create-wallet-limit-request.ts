@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2Blockchain } from './v2-blockchain';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2LimitType } from './v2-limit-type';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -62,6 +65,12 @@ export interface PolicyServiceCreateWalletLimitRequest {
      * @memberof PolicyServiceCreateWalletLimitRequest
      */
     'matchers'?: Array<V2Matcher>;
+    /**
+     * 
+     * @type {V2Blockchain}
+     * @memberof PolicyServiceCreateWalletLimitRequest
+     */
+    'blockchain'?: V2Blockchain;
 }
 
 

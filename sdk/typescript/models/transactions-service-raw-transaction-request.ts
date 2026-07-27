@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { V2Blockchain } from './v2-blockchain';
 
 /**
  * 
@@ -21,7 +24,7 @@
  */
 export interface TransactionsServiceRawTransactionRequest {
     /**
-     * The encoded transaction. Note that this must be encoded in the relevant blockchain format. RLP encoded for EVM chains. Binary codec encoding for XRP.
+     * The encoded transaction. Note that this must be encoded in the relevant blockchain format. RLP encoded for EVM chains. Binary codec encoding for XRP. Maximum size is 200KB.
      * @type {string}
      * @memberof TransactionsServiceRawTransactionRequest
      */
@@ -32,5 +35,19 @@ export interface TransactionsServiceRawTransactionRequest {
      * @memberof TransactionsServiceRawTransactionRequest
      */
     'signOnly': boolean;
+    /**
+     * 
+     * @type {V2Blockchain}
+     * @memberof TransactionsServiceRawTransactionRequest
+     */
+    'blockchain'?: V2Blockchain;
+    /**
+     * External ID of this transaction, unique to the organization
+     * @type {string}
+     * @memberof TransactionsServiceRawTransactionRequest
+     */
+    'externalId'?: string;
 }
+
+
 

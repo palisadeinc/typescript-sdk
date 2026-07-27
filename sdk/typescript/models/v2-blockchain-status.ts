@@ -21,8 +21,8 @@
  */
 
 export const V2BlockchainStatus = {
-    RpcEndpointTypeEnabled: 'RPC_ENDPOINT_TYPE_ENABLED',
-    RpcEndpointTypeDisabled: 'RPC_ENDPOINT_TYPE_DISABLED'
+    BlockchainStatusEnabled: 'BLOCKCHAIN_STATUS_ENABLED',
+    BlockchainStatusDisabled: 'BLOCKCHAIN_STATUS_DISABLED'
 } as const;
 
 export type V2BlockchainStatus = typeof V2BlockchainStatus[keyof typeof V2BlockchainStatus];

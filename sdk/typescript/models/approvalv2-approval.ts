@@ -42,6 +42,12 @@ export interface Approvalv2Approval {
      */
     'userId': string;
     /**
+     * The organization ID
+     * @type {string}
+     * @memberof Approvalv2Approval
+     */
+    'organizationId': string;
+    /**
      * The date and time the approval was created
      * @type {string}
      * @memberof Approvalv2Approval

@@ -121,10 +121,14 @@ export const BalancesApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} vaultId 
          * @param {string} walletId 
          * @param {string} [currencyCode] The currency code to be used for the fiat value. When omitted, \&#39;USD\&#39; will be used.
+         * @param {BalanceServiceGetWalletBalancesFilterSourceEqEnum} [filterSourceEq] Exact asset source match   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
+         * @param {BalanceServiceGetWalletBalancesFilterSourceNotEqEnum} [filterSourceNotEq] Exclude this asset source   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
+         * @param {Array<BalanceServiceGetWalletBalancesFilterSourceInEnum>} [filterSourceIn] Asset source is in this list   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
+         * @param {Array<BalanceServiceGetWalletBalancesFilterSourceNotInEnum>} [filterSourceNotIn] Asset source is not in this list   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        balanceServiceGetWalletBalances: async (vaultId: string, walletId: string, currencyCode?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        balanceServiceGetWalletBalances: async (vaultId: string, walletId: string, currencyCode?: string, filterSourceEq?: BalanceServiceGetWalletBalancesFilterSourceEqEnum, filterSourceNotEq?: BalanceServiceGetWalletBalancesFilterSourceNotEqEnum, filterSourceIn?: Array<BalanceServiceGetWalletBalancesFilterSourceInEnum>, filterSourceNotIn?: Array<BalanceServiceGetWalletBalancesFilterSourceNotInEnum>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vaultId' is not null or undefined
             assertParamExists('balanceServiceGetWalletBalances', 'vaultId', vaultId)
             // verify required parameter 'walletId' is not null or undefined
@@ -149,6 +153,63 @@ export const BalancesApiAxiosParamCreator = function (configuration?: Configurat
             if (currencyCode !== undefined) {
                 localVarQueryParameter['currencyCode'] = currencyCode;
             }
+
+            if (filterSourceEq !== undefined) {
+                localVarQueryParameter['filter.source.eq'] = filterSourceEq;
+            }
+
+            if (filterSourceNotEq !== undefined) {
+                localVarQueryParameter['filter.source.notEq'] = filterSourceNotEq;
+            }
+
+            if (filterSourceIn) {
+                localVarQueryParameter['filter.source.in'] = filterSourceIn;
+            }
+
+            if (filterSourceNotIn) {
+                localVarQueryParameter['filter.source.notIn'] = filterSourceNotIn;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Trigger a refresh of the balances for a wallet. Note: This only syncs balances for assets already known to the system. It will not discover new tokens that were received but not yet tracked.
+         * @summary Sync Wallet Balances
+         * @param {string} vaultId The vault ID
+         * @param {string} walletId The wallet ID
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        balanceServiceSyncWalletBalances: async (vaultId: string, walletId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'vaultId' is not null or undefined
+            assertParamExists('balanceServiceSyncWalletBalances', 'vaultId', vaultId)
+            // verify required parameter 'walletId' is not null or undefined
+            assertParamExists('balanceServiceSyncWalletBalances', 'walletId', walletId)
+            const localVarPath = `/v2/vaults/{vaultId}/wallets/{walletId}/balances/sync`
+                .replace(`{${"vaultId"}}`, encodeURIComponent(String(vaultId)))
+                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
 
 
     
@@ -204,13 +265,31 @@ export const BalancesApiFp = function(configuration?: Configuration) {
          * @param {string} vaultId 
          * @param {string} walletId 
          * @param {string} [currencyCode] The currency code to be used for the fiat value. When omitted, \&#39;USD\&#39; will be used.
+         * @param {BalanceServiceGetWalletBalancesFilterSourceEqEnum} [filterSourceEq] Exact asset source match   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
+         * @param {BalanceServiceGetWalletBalancesFilterSourceNotEqEnum} [filterSourceNotEq] Exclude this asset source   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
+         * @param {Array<BalanceServiceGetWalletBalancesFilterSourceInEnum>} [filterSourceIn] Asset source is in this list   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
+         * @param {Array<BalanceServiceGetWalletBalancesFilterSourceNotInEnum>} [filterSourceNotIn] Asset source is not in this list   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async balanceServiceGetWalletBalances(vaultId: string, walletId: string, currencyCode?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2GetWalletBalancesResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.balanceServiceGetWalletBalances(vaultId, walletId, currencyCode, options);
+        async balanceServiceGetWalletBalances(vaultId: string, walletId: string, currencyCode?: string, filterSourceEq?: BalanceServiceGetWalletBalancesFilterSourceEqEnum, filterSourceNotEq?: BalanceServiceGetWalletBalancesFilterSourceNotEqEnum, filterSourceIn?: Array<BalanceServiceGetWalletBalancesFilterSourceInEnum>, filterSourceNotIn?: Array<BalanceServiceGetWalletBalancesFilterSourceNotInEnum>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2GetWalletBalancesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.balanceServiceGetWalletBalances(vaultId, walletId, currencyCode, filterSourceEq, filterSourceNotEq, filterSourceIn, filterSourceNotIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BalancesApi.balanceServiceGetWalletBalances']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Trigger a refresh of the balances for a wallet. Note: This only syncs balances for assets already known to the system. It will not discover new tokens that were received but not yet tracked.
+         * @summary Sync Wallet Balances
+         * @param {string} vaultId The vault ID
+         * @param {string} walletId The wallet ID
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async balanceServiceSyncWalletBalances(vaultId: string, walletId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.balanceServiceSyncWalletBalances(vaultId, walletId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BalancesApi.balanceServiceSyncWalletBalances']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -251,7 +330,17 @@ export const BalancesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         balanceServiceGetWalletBalances(requestParameters: BalancesApiBalanceServiceGetWalletBalancesRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2GetWalletBalancesResponse> {
-            return localVarFp.balanceServiceGetWalletBalances(requestParameters.vaultId, requestParameters.walletId, requestParameters.currencyCode, options).then((request) => request(axios, basePath));
+            return localVarFp.balanceServiceGetWalletBalances(requestParameters.vaultId, requestParameters.walletId, requestParameters.currencyCode, requestParameters.filterSourceEq, requestParameters.filterSourceNotEq, requestParameters.filterSourceIn, requestParameters.filterSourceNotIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Trigger a refresh of the balances for a wallet. Note: This only syncs balances for assets already known to the system. It will not discover new tokens that were received but not yet tracked.
+         * @summary Sync Wallet Balances
+         * @param {BalancesApiBalanceServiceSyncWalletBalancesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        balanceServiceSyncWalletBalances(requestParameters: BalancesApiBalanceServiceSyncWalletBalancesRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+            return localVarFp.balanceServiceSyncWalletBalances(requestParameters.vaultId, requestParameters.walletId, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -317,6 +406,55 @@ export interface BalancesApiBalanceServiceGetWalletBalancesRequest {
      * @memberof BalancesApiBalanceServiceGetWalletBalances
      */
     readonly currencyCode?: string
+
+    /**
+     * Exact asset source match   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
+     * @type {'ASSET_SOURCE_LEGACY' | 'ASSET_SOURCE_AUTO' | 'ASSET_SOURCE_COINGECKO' | 'ASSET_SOURCE_PALISADE' | 'ASSET_SOURCE_CUSTOMER'}
+     * @memberof BalancesApiBalanceServiceGetWalletBalances
+     */
+    readonly filterSourceEq?: BalanceServiceGetWalletBalancesFilterSourceEqEnum
+
+    /**
+     * Exclude this asset source   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
+     * @type {'ASSET_SOURCE_LEGACY' | 'ASSET_SOURCE_AUTO' | 'ASSET_SOURCE_COINGECKO' | 'ASSET_SOURCE_PALISADE' | 'ASSET_SOURCE_CUSTOMER'}
+     * @memberof BalancesApiBalanceServiceGetWalletBalances
+     */
+    readonly filterSourceNotEq?: BalanceServiceGetWalletBalancesFilterSourceNotEqEnum
+
+    /**
+     * Asset source is in this list   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
+     * @type {Array<'ASSET_SOURCE_LEGACY' | 'ASSET_SOURCE_AUTO' | 'ASSET_SOURCE_COINGECKO' | 'ASSET_SOURCE_PALISADE' | 'ASSET_SOURCE_CUSTOMER'>}
+     * @memberof BalancesApiBalanceServiceGetWalletBalances
+     */
+    readonly filterSourceIn?: Array<BalanceServiceGetWalletBalancesFilterSourceInEnum>
+
+    /**
+     * Asset source is not in this list   - ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
+     * @type {Array<'ASSET_SOURCE_LEGACY' | 'ASSET_SOURCE_AUTO' | 'ASSET_SOURCE_COINGECKO' | 'ASSET_SOURCE_PALISADE' | 'ASSET_SOURCE_CUSTOMER'>}
+     * @memberof BalancesApiBalanceServiceGetWalletBalances
+     */
+    readonly filterSourceNotIn?: Array<BalanceServiceGetWalletBalancesFilterSourceNotInEnum>
+}
+
+/**
+ * Request parameters for balanceServiceSyncWalletBalances operation in BalancesApi.
+ * @export
+ * @interface BalancesApiBalanceServiceSyncWalletBalancesRequest
+ */
+export interface BalancesApiBalanceServiceSyncWalletBalancesRequest {
+    /**
+     * The vault ID
+     * @type {string}
+     * @memberof BalancesApiBalanceServiceSyncWalletBalances
+     */
+    readonly vaultId: string
+
+    /**
+     * The wallet ID
+     * @type {string}
+     * @memberof BalancesApiBalanceServiceSyncWalletBalances
+     */
+    readonly walletId: string
 }
 
 /**
@@ -359,7 +497,63 @@ export class BalancesApi extends BaseAPI {
      * @memberof BalancesApi
      */
     public balanceServiceGetWalletBalances(requestParameters: BalancesApiBalanceServiceGetWalletBalancesRequest, options?: RawAxiosRequestConfig) {
-        return BalancesApiFp(this.configuration).balanceServiceGetWalletBalances(requestParameters.vaultId, requestParameters.walletId, requestParameters.currencyCode, options).then((request) => request(this.axios, this.basePath));
+        return BalancesApiFp(this.configuration).balanceServiceGetWalletBalances(requestParameters.vaultId, requestParameters.walletId, requestParameters.currencyCode, requestParameters.filterSourceEq, requestParameters.filterSourceNotEq, requestParameters.filterSourceIn, requestParameters.filterSourceNotIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Trigger a refresh of the balances for a wallet. Note: This only syncs balances for assets already known to the system. It will not discover new tokens that were received but not yet tracked.
+     * @summary Sync Wallet Balances
+     * @param {BalancesApiBalanceServiceSyncWalletBalancesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BalancesApi
+     */
+    public balanceServiceSyncWalletBalances(requestParameters: BalancesApiBalanceServiceSyncWalletBalancesRequest, options?: RawAxiosRequestConfig) {
+        return BalancesApiFp(this.configuration).balanceServiceSyncWalletBalances(requestParameters.vaultId, requestParameters.walletId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
+/**
+ * @export
+ */
+export const BalanceServiceGetWalletBalancesFilterSourceEqEnum = {
+    AssetSourceLegacy: 'ASSET_SOURCE_LEGACY',
+    AssetSourceAuto: 'ASSET_SOURCE_AUTO',
+    AssetSourceCoingecko: 'ASSET_SOURCE_COINGECKO',
+    AssetSourcePalisade: 'ASSET_SOURCE_PALISADE',
+    AssetSourceCustomer: 'ASSET_SOURCE_CUSTOMER'
+} as const;
+export type BalanceServiceGetWalletBalancesFilterSourceEqEnum = typeof BalanceServiceGetWalletBalancesFilterSourceEqEnum[keyof typeof BalanceServiceGetWalletBalancesFilterSourceEqEnum];
+/**
+ * @export
+ */
+export const BalanceServiceGetWalletBalancesFilterSourceNotEqEnum = {
+    AssetSourceLegacy: 'ASSET_SOURCE_LEGACY',
+    AssetSourceAuto: 'ASSET_SOURCE_AUTO',
+    AssetSourceCoingecko: 'ASSET_SOURCE_COINGECKO',
+    AssetSourcePalisade: 'ASSET_SOURCE_PALISADE',
+    AssetSourceCustomer: 'ASSET_SOURCE_CUSTOMER'
+} as const;
+export type BalanceServiceGetWalletBalancesFilterSourceNotEqEnum = typeof BalanceServiceGetWalletBalancesFilterSourceNotEqEnum[keyof typeof BalanceServiceGetWalletBalancesFilterSourceNotEqEnum];
+/**
+ * @export
+ */
+export const BalanceServiceGetWalletBalancesFilterSourceInEnum = {
+    AssetSourceLegacy: 'ASSET_SOURCE_LEGACY',
+    AssetSourceAuto: 'ASSET_SOURCE_AUTO',
+    AssetSourceCoingecko: 'ASSET_SOURCE_COINGECKO',
+    AssetSourcePalisade: 'ASSET_SOURCE_PALISADE',
+    AssetSourceCustomer: 'ASSET_SOURCE_CUSTOMER'
+} as const;
+export type BalanceServiceGetWalletBalancesFilterSourceInEnum = typeof BalanceServiceGetWalletBalancesFilterSourceInEnum[keyof typeof BalanceServiceGetWalletBalancesFilterSourceInEnum];
+/**
+ * @export
+ */
+export const BalanceServiceGetWalletBalancesFilterSourceNotInEnum = {
+    AssetSourceLegacy: 'ASSET_SOURCE_LEGACY',
+    AssetSourceAuto: 'ASSET_SOURCE_AUTO',
+    AssetSourceCoingecko: 'ASSET_SOURCE_COINGECKO',
+    AssetSourcePalisade: 'ASSET_SOURCE_PALISADE',
+    AssetSourceCustomer: 'ASSET_SOURCE_CUSTOMER'
+} as const;
+export type BalanceServiceGetWalletBalancesFilterSourceNotInEnum = typeof BalanceServiceGetWalletBalancesFilterSourceNotInEnum[keyof typeof BalanceServiceGetWalletBalancesFilterSourceNotInEnum];

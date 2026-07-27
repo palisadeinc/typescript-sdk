@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { V2Blockchain } from './v2-blockchain';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { V2Standard } from './v2-standard';
 
 /**
  * 
@@ -28,13 +31,13 @@ export interface V2CreateAssetRequest {
      * @type {V2Blockchain}
      * @memberof V2CreateAssetRequest
      */
-    'blockchainId': V2Blockchain;
+    'blockchain': V2Blockchain;
     /**
-     * Contract address (empty for native assets)
-     * @type {string}
+     * 
+     * @type {V2Standard}
      * @memberof V2CreateAssetRequest
      */
-    'contractAddress'?: string;
+    'standard': V2Standard;
     /**
      * Asset symbol
      * @type {string}
@@ -42,29 +45,29 @@ export interface V2CreateAssetRequest {
      */
     'symbol': string;
     /**
-     * Asset name
+     * Human-readable asset name
      * @type {string}
      * @memberof V2CreateAssetRequest
      */
     'name'?: string;
     /**
-     * Number of decimal places
+     * Asset decimal places
      * @type {number}
      * @memberof V2CreateAssetRequest
      */
     'decimals'?: number;
     /**
-     * CoinGecko identifier for price data
+     * Token contract address. Omit for native assets.
+     * @type {string}
+     * @memberof V2CreateAssetRequest
+     */
+    'contract'?: string;
+    /**
+     * Optional CoinGecko ID used for pricing
      * @type {string}
      * @memberof V2CreateAssetRequest
      */
     'coingeckoId'?: string;
-    /**
-     * Whether the asset is enabled (default: true)
-     * @type {boolean}
-     * @memberof V2CreateAssetRequest
-     */
-    'enabled'?: boolean;
 }
 
 

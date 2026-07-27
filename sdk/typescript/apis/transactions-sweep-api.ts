@@ -24,6 +24,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { RpcStatus } from '../models';
 // @ts-ignore
+import type { TransactionsServiceListSweepInstanceTransactions2Request } from '../models';
+// @ts-ignore
 import type { V2ListSweepInstanceTransactionsResponse } from '../models';
 /**
  * TransactionsSweepApi - axios parameter creator
@@ -38,10 +40,14 @@ export const TransactionsSweepApiAxiosParamCreator = function (configuration?: C
          * @param {string} [correlationId] Correlation ID for this request, used to correlate multiple actions
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {TransactionsServiceListSweepInstanceTransactionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        transactionsServiceListSweepInstanceTransactions: async (sweepId: string, correlationId?: string, pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        transactionsServiceListSweepInstanceTransactions: async (sweepId: string, correlationId?: string, pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: TransactionsServiceListSweepInstanceTransactionsPaginationOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'sweepId' is not null or undefined
             assertParamExists('transactionsServiceListSweepInstanceTransactions', 'sweepId', sweepId)
             const localVarPath = `/v2/transactions/sweep/{sweepId}`
@@ -72,11 +78,70 @@ export const TransactionsSweepApiAxiosParamCreator = function (configuration?: C
                 localVarQueryParameter['pageToken'] = pageToken;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List all transactions for a given sweep instance
+         * @summary List transactions for a sweep instance
+         * @param {string} sweepId 
+         * @param {TransactionsServiceListSweepInstanceTransactions2Request} transactionsServiceListSweepInstanceTransactions2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsServiceListSweepInstanceTransactions2: async (sweepId: string, transactionsServiceListSweepInstanceTransactions2Request: TransactionsServiceListSweepInstanceTransactions2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sweepId' is not null or undefined
+            assertParamExists('transactionsServiceListSweepInstanceTransactions2', 'sweepId', sweepId)
+            // verify required parameter 'transactionsServiceListSweepInstanceTransactions2Request' is not null or undefined
+            assertParamExists('transactionsServiceListSweepInstanceTransactions2', 'transactionsServiceListSweepInstanceTransactions2Request', transactionsServiceListSweepInstanceTransactions2Request)
+            const localVarPath = `/v2/transactions/sweep/{sweepId}:list`
+                .replace(`{${"sweepId"}}`, encodeURIComponent(String(sweepId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(transactionsServiceListSweepInstanceTransactions2Request, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -100,13 +165,31 @@ export const TransactionsSweepApiFp = function(configuration?: Configuration) {
          * @param {string} [correlationId] Correlation ID for this request, used to correlate multiple actions
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {TransactionsServiceListSweepInstanceTransactionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async transactionsServiceListSweepInstanceTransactions(sweepId: string, correlationId?: string, pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListSweepInstanceTransactionsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsServiceListSweepInstanceTransactions(sweepId, correlationId, pageSize, pageToken, options);
+        async transactionsServiceListSweepInstanceTransactions(sweepId: string, correlationId?: string, pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: TransactionsServiceListSweepInstanceTransactionsPaginationOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListSweepInstanceTransactionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsServiceListSweepInstanceTransactions(sweepId, correlationId, pageSize, pageToken, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TransactionsSweepApi.transactionsServiceListSweepInstanceTransactions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all transactions for a given sweep instance
+         * @summary List transactions for a sweep instance
+         * @param {string} sweepId 
+         * @param {TransactionsServiceListSweepInstanceTransactions2Request} transactionsServiceListSweepInstanceTransactions2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsServiceListSweepInstanceTransactions2(sweepId: string, transactionsServiceListSweepInstanceTransactions2Request: TransactionsServiceListSweepInstanceTransactions2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListSweepInstanceTransactionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsServiceListSweepInstanceTransactions2(sweepId, transactionsServiceListSweepInstanceTransactions2Request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransactionsSweepApi.transactionsServiceListSweepInstanceTransactions2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -127,7 +210,17 @@ export const TransactionsSweepApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         transactionsServiceListSweepInstanceTransactions(requestParameters: TransactionsSweepApiTransactionsServiceListSweepInstanceTransactionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2ListSweepInstanceTransactionsResponse> {
-            return localVarFp.transactionsServiceListSweepInstanceTransactions(requestParameters.sweepId, requestParameters.correlationId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+            return localVarFp.transactionsServiceListSweepInstanceTransactions(requestParameters.sweepId, requestParameters.correlationId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all transactions for a given sweep instance
+         * @summary List transactions for a sweep instance
+         * @param {TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsServiceListSweepInstanceTransactions2(requestParameters: TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListSweepInstanceTransactionsResponse> {
+            return localVarFp.transactionsServiceListSweepInstanceTransactions2(requestParameters.sweepId, requestParameters.transactionsServiceListSweepInstanceTransactions2Request, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -165,6 +258,55 @@ export interface TransactionsSweepApiTransactionsServiceListSweepInstanceTransac
      * @memberof TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions
      */
     readonly pageToken?: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions
+     */
+    readonly paginationOrder?: TransactionsServiceListSweepInstanceTransactionsPaginationOrderEnum
+}
+
+/**
+ * Request parameters for transactionsServiceListSweepInstanceTransactions2 operation in TransactionsSweepApi.
+ * @export
+ * @interface TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions2Request
+ */
+export interface TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions2Request {
+    /**
+     * 
+     * @type {string}
+     * @memberof TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions2
+     */
+    readonly sweepId: string
+
+    /**
+     * 
+     * @type {TransactionsServiceListSweepInstanceTransactions2Request}
+     * @memberof TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions2
+     */
+    readonly transactionsServiceListSweepInstanceTransactions2Request: TransactionsServiceListSweepInstanceTransactions2Request
 }
 
 /**
@@ -183,7 +325,27 @@ export class TransactionsSweepApi extends BaseAPI {
      * @memberof TransactionsSweepApi
      */
     public transactionsServiceListSweepInstanceTransactions(requestParameters: TransactionsSweepApiTransactionsServiceListSweepInstanceTransactionsRequest, options?: RawAxiosRequestConfig) {
-        return TransactionsSweepApiFp(this.configuration).transactionsServiceListSweepInstanceTransactions(requestParameters.sweepId, requestParameters.correlationId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+        return TransactionsSweepApiFp(this.configuration).transactionsServiceListSweepInstanceTransactions(requestParameters.sweepId, requestParameters.correlationId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all transactions for a given sweep instance
+     * @summary List transactions for a sweep instance
+     * @param {TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsSweepApi
+     */
+    public transactionsServiceListSweepInstanceTransactions2(requestParameters: TransactionsSweepApiTransactionsServiceListSweepInstanceTransactions2Request, options?: RawAxiosRequestConfig) {
+        return TransactionsSweepApiFp(this.configuration).transactionsServiceListSweepInstanceTransactions2(requestParameters.sweepId, requestParameters.transactionsServiceListSweepInstanceTransactions2Request, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
+/**
+ * @export
+ */
+export const TransactionsServiceListSweepInstanceTransactionsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type TransactionsServiceListSweepInstanceTransactionsPaginationOrderEnum = typeof TransactionsServiceListSweepInstanceTransactionsPaginationOrderEnum[keyof typeof TransactionsServiceListSweepInstanceTransactionsPaginationOrderEnum];

@@ -18,7 +18,7 @@
 import type { V2BlockchainInfo } from './v2-blockchain-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { V2PaginationResponse } from './v2-pagination-response';
+import type { V2FilterResponse } from './v2-filter-response';
 
 /**
  * 
@@ -34,9 +34,9 @@ export interface V2InternalListBlockchainsResponse {
     'blockchains'?: Array<V2BlockchainInfo>;
     /**
      * 
-     * @type {V2PaginationResponse}
+     * @type {V2FilterResponse}
      * @memberof V2InternalListBlockchainsResponse
      */
-    'pagination'?: V2PaginationResponse;
+    'pagination'?: V2FilterResponse;
 }
 

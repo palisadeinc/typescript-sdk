@@ -27,7 +27,7 @@ export interface V2CreateRecoveryPublicKeyRequest {
      */
     'name'?: string;
     /**
-     * The DER formatted, hex encoded RSA public key
+     * The DER formatted RSA public key. Accepts both binary DER and hex-encoded formats (with optional 0x prefix). Will be normalized to hex for storage.
      * @type {string}
      * @memberof V2CreateRecoveryPublicKeyRequest
      */

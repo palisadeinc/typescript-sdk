@@ -24,6 +24,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { RpcStatus } from '../models';
 // @ts-ignore
+import type { TransactionsServiceListWalletTransactions2Request } from '../models';
+// @ts-ignore
 import type { TransactionsServiceRawTransactionRequest } from '../models';
 // @ts-ignore
 import type { TransactionsServiceSignPlaintextRequest } from '../models';
@@ -36,7 +38,9 @@ import type { V2EstimateTransferFeeRequest } from '../models';
 // @ts-ignore
 import type { V2FeeEstimate } from '../models';
 // @ts-ignore
-import type { V2GetFreezeHistoryResponse } from '../models';
+import type { V2ListTransactionsRequest } from '../models';
+// @ts-ignore
+import type { V2ListTransactionsResponse } from '../models';
 // @ts-ignore
 import type { V2ListWalletTransactionsResponse } from '../models';
 /**
@@ -137,51 +141,6 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Get the complete freeze/unfreeze history for a transaction
-         * @summary Get freeze history for a transaction
-         * @param {string} vaultId The vault ID
-         * @param {string} walletId The wallet ID
-         * @param {string} transactionId The transaction ID
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        transactionsServiceGetFreezeHistory: async (vaultId: string, walletId: string, transactionId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'vaultId' is not null or undefined
-            assertParamExists('transactionsServiceGetFreezeHistory', 'vaultId', vaultId)
-            // verify required parameter 'walletId' is not null or undefined
-            assertParamExists('transactionsServiceGetFreezeHistory', 'walletId', walletId)
-            // verify required parameter 'transactionId' is not null or undefined
-            assertParamExists('transactionsServiceGetFreezeHistory', 'transactionId', transactionId)
-            const localVarPath = `/v2/vaults/{vaultId}/wallets/{walletId}/transactions/{transactionId}/freeze-history`
-                .replace(`{${"vaultId"}}`, encodeURIComponent(String(vaultId)))
-                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)))
-                .replace(`{${"transactionId"}}`, encodeURIComponent(String(transactionId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication TokenAuth required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Get a transaction by ID
          * @summary Get a transaction
          * @param {string} vaultId The vault ID
@@ -227,17 +186,733 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * List all transactions for a given wallet
-         * @summary List wallet transactions
-         * @param {string} vaultId The vault ID
-         * @param {string} walletId The wallet ID
-         * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
-         * @param {string} [pageToken] The token to retrieve the next page of results
-         * @param {string} [correlationId] Correlation ID for this request, used to correlate multiple actions
+         * List organization transactions with optional filtering, search, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List transactions
+         * @param {TransactionsServiceListTransactionsFilterStatusEqEnum} [filterStatusEq] Exact transaction status match
+         * @param {TransactionsServiceListTransactionsFilterStatusNotEqEnum} [filterStatusNotEq] Exclude this transaction status
+         * @param {Array<TransactionsServiceListTransactionsFilterStatusInEnum>} [filterStatusIn] Transaction status is in this list
+         * @param {Array<TransactionsServiceListTransactionsFilterStatusNotInEnum>} [filterStatusNotIn] Transaction status is not in this list
+         * @param {TransactionsServiceListTransactionsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {TransactionsServiceListTransactionsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<TransactionsServiceListTransactionsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<TransactionsServiceListTransactionsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {string} [filterAssetSymbolEq] Exact match
+         * @param {string} [filterAssetSymbolNotEq] Not equal to
+         * @param {string} [filterAssetSymbolContains] Contains substring (case-insensitive)
+         * @param {string} [filterAssetSymbolStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAssetSymbolEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAssetSymbolIn] Value is in the list
+         * @param {Array<string>} [filterAssetSymbolNotIn] Value is not in the list
+         * @param {boolean} [filterAssetSymbolIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterQtyEq] Equals
+         * @param {string} [filterQtyNotEq] Not equal to
+         * @param {Array<string>} [filterQtyIn] Value is in the list
+         * @param {Array<string>} [filterQtyNotIn] Value is not in the list
+         * @param {boolean} [filterQtyIsNull] Check if field is null
+         * @param {string} [filterQtyGt] Greater than
+         * @param {string} [filterQtyGte] Greater than or equal to
+         * @param {string} [filterQtyLt] Less than
+         * @param {string} [filterQtyLte] Less than or equal to
+         * @param {string} [filterOriginAddressEq] Exact match
+         * @param {string} [filterOriginAddressNotEq] Not equal to
+         * @param {string} [filterOriginAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterOriginAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterOriginAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterOriginAddressIn] Value is in the list
+         * @param {Array<string>} [filterOriginAddressNotIn] Value is not in the list
+         * @param {boolean} [filterOriginAddressIsNull] Check if field is null
+         * @param {string} [filterDestinationAddressEq] Exact match
+         * @param {string} [filterDestinationAddressNotEq] Not equal to
+         * @param {string} [filterDestinationAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterDestinationAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDestinationAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDestinationAddressIn] Value is in the list
+         * @param {Array<string>} [filterDestinationAddressNotIn] Value is not in the list
+         * @param {boolean} [filterDestinationAddressIsNull] Check if field is null
+         * @param {string} [filterTransactionIdEq] Exact match
+         * @param {string} [filterTransactionIdNotEq] Not equal to
+         * @param {string} [filterTransactionIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterTransactionIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterTransactionIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterTransactionIdIn] Value is in the list
+         * @param {Array<string>} [filterTransactionIdNotIn] Value is not in the list
+         * @param {boolean} [filterTransactionIdIsNull] Check if field is null
+         * @param {string} [filterTransactionHashEq] Exact match
+         * @param {string} [filterTransactionHashNotEq] Not equal to
+         * @param {string} [filterTransactionHashContains] Contains substring (case-insensitive)
+         * @param {string} [filterTransactionHashStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterTransactionHashEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterTransactionHashIn] Value is in the list
+         * @param {Array<string>} [filterTransactionHashNotIn] Value is not in the list
+         * @param {boolean} [filterTransactionHashIsNull] Check if field is null
+         * @param {string} [filterExternalIdEq] Exact match
+         * @param {string} [filterExternalIdNotEq] Not equal to
+         * @param {string} [filterExternalIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterExternalIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterExternalIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterExternalIdIn] Value is in the list
+         * @param {Array<string>} [filterExternalIdNotIn] Value is not in the list
+         * @param {boolean} [filterExternalIdIsNull] Check if field is null
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterCorrelationIdEq] Exact match
+         * @param {string} [filterCorrelationIdNotEq] Not equal to
+         * @param {string} [filterCorrelationIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCorrelationIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCorrelationIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCorrelationIdIn] Value is in the list
+         * @param {Array<string>} [filterCorrelationIdNotIn] Value is not in the list
+         * @param {boolean} [filterCorrelationIdIsNull] Check if field is null
+         * @param {TransactionsServiceListTransactionsFilterTypeEqEnum} [filterTypeEq] Exact transaction type match
+         * @param {TransactionsServiceListTransactionsFilterTypeNotEqEnum} [filterTypeNotEq] Exclude this transaction type
+         * @param {Array<TransactionsServiceListTransactionsFilterTypeInEnum>} [filterTypeIn] Transaction type is in this list
+         * @param {Array<TransactionsServiceListTransactionsFilterTypeNotInEnum>} [filterTypeNotIn] Transaction type is not in this list
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {TransactionsServiceListTransactionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [search] Case-insensitive free-text search over transaction ID, transaction hash, external ID, correlation ID, asset symbol, origin address, and destination address.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        transactionsServiceListWalletTransactions: async (vaultId: string, walletId: string, pageSize?: number, pageToken?: string, correlationId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        transactionsServiceListTransactions: async (filterStatusEq?: TransactionsServiceListTransactionsFilterStatusEqEnum, filterStatusNotEq?: TransactionsServiceListTransactionsFilterStatusNotEqEnum, filterStatusIn?: Array<TransactionsServiceListTransactionsFilterStatusInEnum>, filterStatusNotIn?: Array<TransactionsServiceListTransactionsFilterStatusNotInEnum>, filterBlockchainEq?: TransactionsServiceListTransactionsFilterBlockchainEqEnum, filterBlockchainNotEq?: TransactionsServiceListTransactionsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<TransactionsServiceListTransactionsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<TransactionsServiceListTransactionsFilterBlockchainNotInEnum>, filterAssetSymbolEq?: string, filterAssetSymbolNotEq?: string, filterAssetSymbolContains?: string, filterAssetSymbolStartsWith?: string, filterAssetSymbolEndsWith?: string, filterAssetSymbolIn?: Array<string>, filterAssetSymbolNotIn?: Array<string>, filterAssetSymbolIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterQtyEq?: string, filterQtyNotEq?: string, filterQtyIn?: Array<string>, filterQtyNotIn?: Array<string>, filterQtyIsNull?: boolean, filterQtyGt?: string, filterQtyGte?: string, filterQtyLt?: string, filterQtyLte?: string, filterOriginAddressEq?: string, filterOriginAddressNotEq?: string, filterOriginAddressContains?: string, filterOriginAddressStartsWith?: string, filterOriginAddressEndsWith?: string, filterOriginAddressIn?: Array<string>, filterOriginAddressNotIn?: Array<string>, filterOriginAddressIsNull?: boolean, filterDestinationAddressEq?: string, filterDestinationAddressNotEq?: string, filterDestinationAddressContains?: string, filterDestinationAddressStartsWith?: string, filterDestinationAddressEndsWith?: string, filterDestinationAddressIn?: Array<string>, filterDestinationAddressNotIn?: Array<string>, filterDestinationAddressIsNull?: boolean, filterTransactionIdEq?: string, filterTransactionIdNotEq?: string, filterTransactionIdContains?: string, filterTransactionIdStartsWith?: string, filterTransactionIdEndsWith?: string, filterTransactionIdIn?: Array<string>, filterTransactionIdNotIn?: Array<string>, filterTransactionIdIsNull?: boolean, filterTransactionHashEq?: string, filterTransactionHashNotEq?: string, filterTransactionHashContains?: string, filterTransactionHashStartsWith?: string, filterTransactionHashEndsWith?: string, filterTransactionHashIn?: Array<string>, filterTransactionHashNotIn?: Array<string>, filterTransactionHashIsNull?: boolean, filterExternalIdEq?: string, filterExternalIdNotEq?: string, filterExternalIdContains?: string, filterExternalIdStartsWith?: string, filterExternalIdEndsWith?: string, filterExternalIdIn?: Array<string>, filterExternalIdNotIn?: Array<string>, filterExternalIdIsNull?: boolean, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, filterCorrelationIdEq?: string, filterCorrelationIdNotEq?: string, filterCorrelationIdContains?: string, filterCorrelationIdStartsWith?: string, filterCorrelationIdEndsWith?: string, filterCorrelationIdIn?: Array<string>, filterCorrelationIdNotIn?: Array<string>, filterCorrelationIdIsNull?: boolean, filterTypeEq?: TransactionsServiceListTransactionsFilterTypeEqEnum, filterTypeNotEq?: TransactionsServiceListTransactionsFilterTypeNotEqEnum, filterTypeIn?: Array<TransactionsServiceListTransactionsFilterTypeInEnum>, filterTypeNotIn?: Array<TransactionsServiceListTransactionsFilterTypeNotInEnum>, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: TransactionsServiceListTransactionsPaginationOrderEnum, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v2/transactions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+            if (filterStatusEq !== undefined) {
+                localVarQueryParameter['filter.status.eq'] = filterStatusEq;
+            }
+
+            if (filterStatusNotEq !== undefined) {
+                localVarQueryParameter['filter.status.notEq'] = filterStatusNotEq;
+            }
+
+            if (filterStatusIn) {
+                localVarQueryParameter['filter.status.in'] = filterStatusIn;
+            }
+
+            if (filterStatusNotIn) {
+                localVarQueryParameter['filter.status.notIn'] = filterStatusNotIn;
+            }
+
+            if (filterBlockchainEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.eq'] = filterBlockchainEq;
+            }
+
+            if (filterBlockchainNotEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.notEq'] = filterBlockchainNotEq;
+            }
+
+            if (filterBlockchainIn) {
+                localVarQueryParameter['filter.blockchain.in'] = filterBlockchainIn;
+            }
+
+            if (filterBlockchainNotIn) {
+                localVarQueryParameter['filter.blockchain.notIn'] = filterBlockchainNotIn;
+            }
+
+            if (filterAssetSymbolEq !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.eq'] = filterAssetSymbolEq;
+            }
+
+            if (filterAssetSymbolNotEq !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.notEq'] = filterAssetSymbolNotEq;
+            }
+
+            if (filterAssetSymbolContains !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.contains'] = filterAssetSymbolContains;
+            }
+
+            if (filterAssetSymbolStartsWith !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.startsWith'] = filterAssetSymbolStartsWith;
+            }
+
+            if (filterAssetSymbolEndsWith !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.endsWith'] = filterAssetSymbolEndsWith;
+            }
+
+            if (filterAssetSymbolIn) {
+                localVarQueryParameter['filter.assetSymbol.in'] = filterAssetSymbolIn;
+            }
+
+            if (filterAssetSymbolNotIn) {
+                localVarQueryParameter['filter.assetSymbol.notIn'] = filterAssetSymbolNotIn;
+            }
+
+            if (filterAssetSymbolIsNull !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.isNull'] = filterAssetSymbolIsNull;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterQtyEq !== undefined) {
+                localVarQueryParameter['filter.qty.eq'] = filterQtyEq;
+            }
+
+            if (filterQtyNotEq !== undefined) {
+                localVarQueryParameter['filter.qty.notEq'] = filterQtyNotEq;
+            }
+
+            if (filterQtyIn) {
+                localVarQueryParameter['filter.qty.in'] = filterQtyIn;
+            }
+
+            if (filterQtyNotIn) {
+                localVarQueryParameter['filter.qty.notIn'] = filterQtyNotIn;
+            }
+
+            if (filterQtyIsNull !== undefined) {
+                localVarQueryParameter['filter.qty.isNull'] = filterQtyIsNull;
+            }
+
+            if (filterQtyGt !== undefined) {
+                localVarQueryParameter['filter.qty.gt'] = filterQtyGt;
+            }
+
+            if (filterQtyGte !== undefined) {
+                localVarQueryParameter['filter.qty.gte'] = filterQtyGte;
+            }
+
+            if (filterQtyLt !== undefined) {
+                localVarQueryParameter['filter.qty.lt'] = filterQtyLt;
+            }
+
+            if (filterQtyLte !== undefined) {
+                localVarQueryParameter['filter.qty.lte'] = filterQtyLte;
+            }
+
+            if (filterOriginAddressEq !== undefined) {
+                localVarQueryParameter['filter.originAddress.eq'] = filterOriginAddressEq;
+            }
+
+            if (filterOriginAddressNotEq !== undefined) {
+                localVarQueryParameter['filter.originAddress.notEq'] = filterOriginAddressNotEq;
+            }
+
+            if (filterOriginAddressContains !== undefined) {
+                localVarQueryParameter['filter.originAddress.contains'] = filterOriginAddressContains;
+            }
+
+            if (filterOriginAddressStartsWith !== undefined) {
+                localVarQueryParameter['filter.originAddress.startsWith'] = filterOriginAddressStartsWith;
+            }
+
+            if (filterOriginAddressEndsWith !== undefined) {
+                localVarQueryParameter['filter.originAddress.endsWith'] = filterOriginAddressEndsWith;
+            }
+
+            if (filterOriginAddressIn) {
+                localVarQueryParameter['filter.originAddress.in'] = filterOriginAddressIn;
+            }
+
+            if (filterOriginAddressNotIn) {
+                localVarQueryParameter['filter.originAddress.notIn'] = filterOriginAddressNotIn;
+            }
+
+            if (filterOriginAddressIsNull !== undefined) {
+                localVarQueryParameter['filter.originAddress.isNull'] = filterOriginAddressIsNull;
+            }
+
+            if (filterDestinationAddressEq !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.eq'] = filterDestinationAddressEq;
+            }
+
+            if (filterDestinationAddressNotEq !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.notEq'] = filterDestinationAddressNotEq;
+            }
+
+            if (filterDestinationAddressContains !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.contains'] = filterDestinationAddressContains;
+            }
+
+            if (filterDestinationAddressStartsWith !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.startsWith'] = filterDestinationAddressStartsWith;
+            }
+
+            if (filterDestinationAddressEndsWith !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.endsWith'] = filterDestinationAddressEndsWith;
+            }
+
+            if (filterDestinationAddressIn) {
+                localVarQueryParameter['filter.destinationAddress.in'] = filterDestinationAddressIn;
+            }
+
+            if (filterDestinationAddressNotIn) {
+                localVarQueryParameter['filter.destinationAddress.notIn'] = filterDestinationAddressNotIn;
+            }
+
+            if (filterDestinationAddressIsNull !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.isNull'] = filterDestinationAddressIsNull;
+            }
+
+            if (filterTransactionIdEq !== undefined) {
+                localVarQueryParameter['filter.transactionId.eq'] = filterTransactionIdEq;
+            }
+
+            if (filterTransactionIdNotEq !== undefined) {
+                localVarQueryParameter['filter.transactionId.notEq'] = filterTransactionIdNotEq;
+            }
+
+            if (filterTransactionIdContains !== undefined) {
+                localVarQueryParameter['filter.transactionId.contains'] = filterTransactionIdContains;
+            }
+
+            if (filterTransactionIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.transactionId.startsWith'] = filterTransactionIdStartsWith;
+            }
+
+            if (filterTransactionIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.transactionId.endsWith'] = filterTransactionIdEndsWith;
+            }
+
+            if (filterTransactionIdIn) {
+                localVarQueryParameter['filter.transactionId.in'] = filterTransactionIdIn;
+            }
+
+            if (filterTransactionIdNotIn) {
+                localVarQueryParameter['filter.transactionId.notIn'] = filterTransactionIdNotIn;
+            }
+
+            if (filterTransactionIdIsNull !== undefined) {
+                localVarQueryParameter['filter.transactionId.isNull'] = filterTransactionIdIsNull;
+            }
+
+            if (filterTransactionHashEq !== undefined) {
+                localVarQueryParameter['filter.transactionHash.eq'] = filterTransactionHashEq;
+            }
+
+            if (filterTransactionHashNotEq !== undefined) {
+                localVarQueryParameter['filter.transactionHash.notEq'] = filterTransactionHashNotEq;
+            }
+
+            if (filterTransactionHashContains !== undefined) {
+                localVarQueryParameter['filter.transactionHash.contains'] = filterTransactionHashContains;
+            }
+
+            if (filterTransactionHashStartsWith !== undefined) {
+                localVarQueryParameter['filter.transactionHash.startsWith'] = filterTransactionHashStartsWith;
+            }
+
+            if (filterTransactionHashEndsWith !== undefined) {
+                localVarQueryParameter['filter.transactionHash.endsWith'] = filterTransactionHashEndsWith;
+            }
+
+            if (filterTransactionHashIn) {
+                localVarQueryParameter['filter.transactionHash.in'] = filterTransactionHashIn;
+            }
+
+            if (filterTransactionHashNotIn) {
+                localVarQueryParameter['filter.transactionHash.notIn'] = filterTransactionHashNotIn;
+            }
+
+            if (filterTransactionHashIsNull !== undefined) {
+                localVarQueryParameter['filter.transactionHash.isNull'] = filterTransactionHashIsNull;
+            }
+
+            if (filterExternalIdEq !== undefined) {
+                localVarQueryParameter['filter.externalId.eq'] = filterExternalIdEq;
+            }
+
+            if (filterExternalIdNotEq !== undefined) {
+                localVarQueryParameter['filter.externalId.notEq'] = filterExternalIdNotEq;
+            }
+
+            if (filterExternalIdContains !== undefined) {
+                localVarQueryParameter['filter.externalId.contains'] = filterExternalIdContains;
+            }
+
+            if (filterExternalIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.externalId.startsWith'] = filterExternalIdStartsWith;
+            }
+
+            if (filterExternalIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.externalId.endsWith'] = filterExternalIdEndsWith;
+            }
+
+            if (filterExternalIdIn) {
+                localVarQueryParameter['filter.externalId.in'] = filterExternalIdIn;
+            }
+
+            if (filterExternalIdNotIn) {
+                localVarQueryParameter['filter.externalId.notIn'] = filterExternalIdNotIn;
+            }
+
+            if (filterExternalIdIsNull !== undefined) {
+                localVarQueryParameter['filter.externalId.isNull'] = filterExternalIdIsNull;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (filterCorrelationIdEq !== undefined) {
+                localVarQueryParameter['filter.correlationId.eq'] = filterCorrelationIdEq;
+            }
+
+            if (filterCorrelationIdNotEq !== undefined) {
+                localVarQueryParameter['filter.correlationId.notEq'] = filterCorrelationIdNotEq;
+            }
+
+            if (filterCorrelationIdContains !== undefined) {
+                localVarQueryParameter['filter.correlationId.contains'] = filterCorrelationIdContains;
+            }
+
+            if (filterCorrelationIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.correlationId.startsWith'] = filterCorrelationIdStartsWith;
+            }
+
+            if (filterCorrelationIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.correlationId.endsWith'] = filterCorrelationIdEndsWith;
+            }
+
+            if (filterCorrelationIdIn) {
+                localVarQueryParameter['filter.correlationId.in'] = filterCorrelationIdIn;
+            }
+
+            if (filterCorrelationIdNotIn) {
+                localVarQueryParameter['filter.correlationId.notIn'] = filterCorrelationIdNotIn;
+            }
+
+            if (filterCorrelationIdIsNull !== undefined) {
+                localVarQueryParameter['filter.correlationId.isNull'] = filterCorrelationIdIsNull;
+            }
+
+            if (filterTypeEq !== undefined) {
+                localVarQueryParameter['filter.type.eq'] = filterTypeEq;
+            }
+
+            if (filterTypeNotEq !== undefined) {
+                localVarQueryParameter['filter.type.notEq'] = filterTypeNotEq;
+            }
+
+            if (filterTypeIn) {
+                localVarQueryParameter['filter.type.in'] = filterTypeIn;
+            }
+
+            if (filterTypeNotIn) {
+                localVarQueryParameter['filter.type.notIn'] = filterTypeNotIn;
+            }
+
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List organization transactions with optional filtering, search, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List transactions
+         * @param {V2ListTransactionsRequest} v2ListTransactionsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsServiceListTransactions2: async (v2ListTransactionsRequest: V2ListTransactionsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListTransactionsRequest' is not null or undefined
+            assertParamExists('transactionsServiceListTransactions2', 'v2ListTransactionsRequest', v2ListTransactionsRequest)
+            const localVarPath = `/v2/transactions:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListTransactionsRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List wallet transactions with optional filtering, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List wallet transactions
+         * @param {string} vaultId The vault ID
+         * @param {string} walletId The wallet ID
+         * @param {number} [pageSize] DEPRECATED: use pagination.page_size instead. The number of results to return per page (default 50, max 1000).
+         * @param {string} [pageToken] DEPRECATED: use pagination.page_token instead. The token to retrieve the next page of results.
+         * @param {string} [correlationId] DEPRECATED: use filter.correlation_id instead. Correlation ID for this request, used to correlate multiple actions.
+         * @param {TransactionsServiceListWalletTransactionsFilterStatusEqEnum} [filterStatusEq] Exact transaction status match
+         * @param {TransactionsServiceListWalletTransactionsFilterStatusNotEqEnum} [filterStatusNotEq] Exclude this transaction status
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterStatusInEnum>} [filterStatusIn] Transaction status is in this list
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterStatusNotInEnum>} [filterStatusNotIn] Transaction status is not in this list
+         * @param {TransactionsServiceListWalletTransactionsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {TransactionsServiceListWalletTransactionsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {string} [filterAssetSymbolEq] Exact match
+         * @param {string} [filterAssetSymbolNotEq] Not equal to
+         * @param {string} [filterAssetSymbolContains] Contains substring (case-insensitive)
+         * @param {string} [filterAssetSymbolStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAssetSymbolEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAssetSymbolIn] Value is in the list
+         * @param {Array<string>} [filterAssetSymbolNotIn] Value is not in the list
+         * @param {boolean} [filterAssetSymbolIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterQtyEq] Equals
+         * @param {string} [filterQtyNotEq] Not equal to
+         * @param {Array<string>} [filterQtyIn] Value is in the list
+         * @param {Array<string>} [filterQtyNotIn] Value is not in the list
+         * @param {boolean} [filterQtyIsNull] Check if field is null
+         * @param {string} [filterQtyGt] Greater than
+         * @param {string} [filterQtyGte] Greater than or equal to
+         * @param {string} [filterQtyLt] Less than
+         * @param {string} [filterQtyLte] Less than or equal to
+         * @param {string} [filterOriginAddressEq] Exact match
+         * @param {string} [filterOriginAddressNotEq] Not equal to
+         * @param {string} [filterOriginAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterOriginAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterOriginAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterOriginAddressIn] Value is in the list
+         * @param {Array<string>} [filterOriginAddressNotIn] Value is not in the list
+         * @param {boolean} [filterOriginAddressIsNull] Check if field is null
+         * @param {string} [filterDestinationAddressEq] Exact match
+         * @param {string} [filterDestinationAddressNotEq] Not equal to
+         * @param {string} [filterDestinationAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterDestinationAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDestinationAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDestinationAddressIn] Value is in the list
+         * @param {Array<string>} [filterDestinationAddressNotIn] Value is not in the list
+         * @param {boolean} [filterDestinationAddressIsNull] Check if field is null
+         * @param {string} [filterTransactionIdEq] Exact match
+         * @param {string} [filterTransactionIdNotEq] Not equal to
+         * @param {string} [filterTransactionIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterTransactionIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterTransactionIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterTransactionIdIn] Value is in the list
+         * @param {Array<string>} [filterTransactionIdNotIn] Value is not in the list
+         * @param {boolean} [filterTransactionIdIsNull] Check if field is null
+         * @param {string} [filterTransactionHashEq] Exact match
+         * @param {string} [filterTransactionHashNotEq] Not equal to
+         * @param {string} [filterTransactionHashContains] Contains substring (case-insensitive)
+         * @param {string} [filterTransactionHashStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterTransactionHashEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterTransactionHashIn] Value is in the list
+         * @param {Array<string>} [filterTransactionHashNotIn] Value is not in the list
+         * @param {boolean} [filterTransactionHashIsNull] Check if field is null
+         * @param {string} [filterExternalIdEq] Exact match
+         * @param {string} [filterExternalIdNotEq] Not equal to
+         * @param {string} [filterExternalIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterExternalIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterExternalIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterExternalIdIn] Value is in the list
+         * @param {Array<string>} [filterExternalIdNotIn] Value is not in the list
+         * @param {boolean} [filterExternalIdIsNull] Check if field is null
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterCorrelationIdEq] Exact match
+         * @param {string} [filterCorrelationIdNotEq] Not equal to
+         * @param {string} [filterCorrelationIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCorrelationIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCorrelationIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCorrelationIdIn] Value is in the list
+         * @param {Array<string>} [filterCorrelationIdNotIn] Value is not in the list
+         * @param {boolean} [filterCorrelationIdIsNull] Check if field is null
+         * @param {TransactionsServiceListWalletTransactionsFilterTypeEqEnum} [filterTypeEq] Exact transaction type match
+         * @param {TransactionsServiceListWalletTransactionsFilterTypeNotEqEnum} [filterTypeNotEq] Exclude this transaction type
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterTypeInEnum>} [filterTypeIn] Transaction type is in this list
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterTypeNotInEnum>} [filterTypeNotIn] Transaction type is not in this list
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {TransactionsServiceListWalletTransactionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [search] Case-insensitive free-text search over transaction ID, transaction hash, external ID, correlation ID, asset symbol, origin address, and destination address.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsServiceListWalletTransactions: async (vaultId: string, walletId: string, pageSize?: number, pageToken?: string, correlationId?: string, filterStatusEq?: TransactionsServiceListWalletTransactionsFilterStatusEqEnum, filterStatusNotEq?: TransactionsServiceListWalletTransactionsFilterStatusNotEqEnum, filterStatusIn?: Array<TransactionsServiceListWalletTransactionsFilterStatusInEnum>, filterStatusNotIn?: Array<TransactionsServiceListWalletTransactionsFilterStatusNotInEnum>, filterBlockchainEq?: TransactionsServiceListWalletTransactionsFilterBlockchainEqEnum, filterBlockchainNotEq?: TransactionsServiceListWalletTransactionsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<TransactionsServiceListWalletTransactionsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<TransactionsServiceListWalletTransactionsFilterBlockchainNotInEnum>, filterAssetSymbolEq?: string, filterAssetSymbolNotEq?: string, filterAssetSymbolContains?: string, filterAssetSymbolStartsWith?: string, filterAssetSymbolEndsWith?: string, filterAssetSymbolIn?: Array<string>, filterAssetSymbolNotIn?: Array<string>, filterAssetSymbolIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterQtyEq?: string, filterQtyNotEq?: string, filterQtyIn?: Array<string>, filterQtyNotIn?: Array<string>, filterQtyIsNull?: boolean, filterQtyGt?: string, filterQtyGte?: string, filterQtyLt?: string, filterQtyLte?: string, filterOriginAddressEq?: string, filterOriginAddressNotEq?: string, filterOriginAddressContains?: string, filterOriginAddressStartsWith?: string, filterOriginAddressEndsWith?: string, filterOriginAddressIn?: Array<string>, filterOriginAddressNotIn?: Array<string>, filterOriginAddressIsNull?: boolean, filterDestinationAddressEq?: string, filterDestinationAddressNotEq?: string, filterDestinationAddressContains?: string, filterDestinationAddressStartsWith?: string, filterDestinationAddressEndsWith?: string, filterDestinationAddressIn?: Array<string>, filterDestinationAddressNotIn?: Array<string>, filterDestinationAddressIsNull?: boolean, filterTransactionIdEq?: string, filterTransactionIdNotEq?: string, filterTransactionIdContains?: string, filterTransactionIdStartsWith?: string, filterTransactionIdEndsWith?: string, filterTransactionIdIn?: Array<string>, filterTransactionIdNotIn?: Array<string>, filterTransactionIdIsNull?: boolean, filterTransactionHashEq?: string, filterTransactionHashNotEq?: string, filterTransactionHashContains?: string, filterTransactionHashStartsWith?: string, filterTransactionHashEndsWith?: string, filterTransactionHashIn?: Array<string>, filterTransactionHashNotIn?: Array<string>, filterTransactionHashIsNull?: boolean, filterExternalIdEq?: string, filterExternalIdNotEq?: string, filterExternalIdContains?: string, filterExternalIdStartsWith?: string, filterExternalIdEndsWith?: string, filterExternalIdIn?: Array<string>, filterExternalIdNotIn?: Array<string>, filterExternalIdIsNull?: boolean, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, filterCorrelationIdEq?: string, filterCorrelationIdNotEq?: string, filterCorrelationIdContains?: string, filterCorrelationIdStartsWith?: string, filterCorrelationIdEndsWith?: string, filterCorrelationIdIn?: Array<string>, filterCorrelationIdNotIn?: Array<string>, filterCorrelationIdIsNull?: boolean, filterTypeEq?: TransactionsServiceListWalletTransactionsFilterTypeEqEnum, filterTypeNotEq?: TransactionsServiceListWalletTransactionsFilterTypeNotEqEnum, filterTypeIn?: Array<TransactionsServiceListWalletTransactionsFilterTypeInEnum>, filterTypeNotIn?: Array<TransactionsServiceListWalletTransactionsFilterTypeNotInEnum>, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: TransactionsServiceListWalletTransactionsPaginationOrderEnum, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vaultId' is not null or undefined
             assertParamExists('transactionsServiceListWalletTransactions', 'vaultId', vaultId)
             // verify required parameter 'walletId' is not null or undefined
@@ -271,11 +946,498 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['correlationId'] = correlationId;
             }
 
+            if (filterStatusEq !== undefined) {
+                localVarQueryParameter['filter.status.eq'] = filterStatusEq;
+            }
+
+            if (filterStatusNotEq !== undefined) {
+                localVarQueryParameter['filter.status.notEq'] = filterStatusNotEq;
+            }
+
+            if (filterStatusIn) {
+                localVarQueryParameter['filter.status.in'] = filterStatusIn;
+            }
+
+            if (filterStatusNotIn) {
+                localVarQueryParameter['filter.status.notIn'] = filterStatusNotIn;
+            }
+
+            if (filterBlockchainEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.eq'] = filterBlockchainEq;
+            }
+
+            if (filterBlockchainNotEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.notEq'] = filterBlockchainNotEq;
+            }
+
+            if (filterBlockchainIn) {
+                localVarQueryParameter['filter.blockchain.in'] = filterBlockchainIn;
+            }
+
+            if (filterBlockchainNotIn) {
+                localVarQueryParameter['filter.blockchain.notIn'] = filterBlockchainNotIn;
+            }
+
+            if (filterAssetSymbolEq !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.eq'] = filterAssetSymbolEq;
+            }
+
+            if (filterAssetSymbolNotEq !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.notEq'] = filterAssetSymbolNotEq;
+            }
+
+            if (filterAssetSymbolContains !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.contains'] = filterAssetSymbolContains;
+            }
+
+            if (filterAssetSymbolStartsWith !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.startsWith'] = filterAssetSymbolStartsWith;
+            }
+
+            if (filterAssetSymbolEndsWith !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.endsWith'] = filterAssetSymbolEndsWith;
+            }
+
+            if (filterAssetSymbolIn) {
+                localVarQueryParameter['filter.assetSymbol.in'] = filterAssetSymbolIn;
+            }
+
+            if (filterAssetSymbolNotIn) {
+                localVarQueryParameter['filter.assetSymbol.notIn'] = filterAssetSymbolNotIn;
+            }
+
+            if (filterAssetSymbolIsNull !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.isNull'] = filterAssetSymbolIsNull;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterQtyEq !== undefined) {
+                localVarQueryParameter['filter.qty.eq'] = filterQtyEq;
+            }
+
+            if (filterQtyNotEq !== undefined) {
+                localVarQueryParameter['filter.qty.notEq'] = filterQtyNotEq;
+            }
+
+            if (filterQtyIn) {
+                localVarQueryParameter['filter.qty.in'] = filterQtyIn;
+            }
+
+            if (filterQtyNotIn) {
+                localVarQueryParameter['filter.qty.notIn'] = filterQtyNotIn;
+            }
+
+            if (filterQtyIsNull !== undefined) {
+                localVarQueryParameter['filter.qty.isNull'] = filterQtyIsNull;
+            }
+
+            if (filterQtyGt !== undefined) {
+                localVarQueryParameter['filter.qty.gt'] = filterQtyGt;
+            }
+
+            if (filterQtyGte !== undefined) {
+                localVarQueryParameter['filter.qty.gte'] = filterQtyGte;
+            }
+
+            if (filterQtyLt !== undefined) {
+                localVarQueryParameter['filter.qty.lt'] = filterQtyLt;
+            }
+
+            if (filterQtyLte !== undefined) {
+                localVarQueryParameter['filter.qty.lte'] = filterQtyLte;
+            }
+
+            if (filterOriginAddressEq !== undefined) {
+                localVarQueryParameter['filter.originAddress.eq'] = filterOriginAddressEq;
+            }
+
+            if (filterOriginAddressNotEq !== undefined) {
+                localVarQueryParameter['filter.originAddress.notEq'] = filterOriginAddressNotEq;
+            }
+
+            if (filterOriginAddressContains !== undefined) {
+                localVarQueryParameter['filter.originAddress.contains'] = filterOriginAddressContains;
+            }
+
+            if (filterOriginAddressStartsWith !== undefined) {
+                localVarQueryParameter['filter.originAddress.startsWith'] = filterOriginAddressStartsWith;
+            }
+
+            if (filterOriginAddressEndsWith !== undefined) {
+                localVarQueryParameter['filter.originAddress.endsWith'] = filterOriginAddressEndsWith;
+            }
+
+            if (filterOriginAddressIn) {
+                localVarQueryParameter['filter.originAddress.in'] = filterOriginAddressIn;
+            }
+
+            if (filterOriginAddressNotIn) {
+                localVarQueryParameter['filter.originAddress.notIn'] = filterOriginAddressNotIn;
+            }
+
+            if (filterOriginAddressIsNull !== undefined) {
+                localVarQueryParameter['filter.originAddress.isNull'] = filterOriginAddressIsNull;
+            }
+
+            if (filterDestinationAddressEq !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.eq'] = filterDestinationAddressEq;
+            }
+
+            if (filterDestinationAddressNotEq !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.notEq'] = filterDestinationAddressNotEq;
+            }
+
+            if (filterDestinationAddressContains !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.contains'] = filterDestinationAddressContains;
+            }
+
+            if (filterDestinationAddressStartsWith !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.startsWith'] = filterDestinationAddressStartsWith;
+            }
+
+            if (filterDestinationAddressEndsWith !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.endsWith'] = filterDestinationAddressEndsWith;
+            }
+
+            if (filterDestinationAddressIn) {
+                localVarQueryParameter['filter.destinationAddress.in'] = filterDestinationAddressIn;
+            }
+
+            if (filterDestinationAddressNotIn) {
+                localVarQueryParameter['filter.destinationAddress.notIn'] = filterDestinationAddressNotIn;
+            }
+
+            if (filterDestinationAddressIsNull !== undefined) {
+                localVarQueryParameter['filter.destinationAddress.isNull'] = filterDestinationAddressIsNull;
+            }
+
+            if (filterTransactionIdEq !== undefined) {
+                localVarQueryParameter['filter.transactionId.eq'] = filterTransactionIdEq;
+            }
+
+            if (filterTransactionIdNotEq !== undefined) {
+                localVarQueryParameter['filter.transactionId.notEq'] = filterTransactionIdNotEq;
+            }
+
+            if (filterTransactionIdContains !== undefined) {
+                localVarQueryParameter['filter.transactionId.contains'] = filterTransactionIdContains;
+            }
+
+            if (filterTransactionIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.transactionId.startsWith'] = filterTransactionIdStartsWith;
+            }
+
+            if (filterTransactionIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.transactionId.endsWith'] = filterTransactionIdEndsWith;
+            }
+
+            if (filterTransactionIdIn) {
+                localVarQueryParameter['filter.transactionId.in'] = filterTransactionIdIn;
+            }
+
+            if (filterTransactionIdNotIn) {
+                localVarQueryParameter['filter.transactionId.notIn'] = filterTransactionIdNotIn;
+            }
+
+            if (filterTransactionIdIsNull !== undefined) {
+                localVarQueryParameter['filter.transactionId.isNull'] = filterTransactionIdIsNull;
+            }
+
+            if (filterTransactionHashEq !== undefined) {
+                localVarQueryParameter['filter.transactionHash.eq'] = filterTransactionHashEq;
+            }
+
+            if (filterTransactionHashNotEq !== undefined) {
+                localVarQueryParameter['filter.transactionHash.notEq'] = filterTransactionHashNotEq;
+            }
+
+            if (filterTransactionHashContains !== undefined) {
+                localVarQueryParameter['filter.transactionHash.contains'] = filterTransactionHashContains;
+            }
+
+            if (filterTransactionHashStartsWith !== undefined) {
+                localVarQueryParameter['filter.transactionHash.startsWith'] = filterTransactionHashStartsWith;
+            }
+
+            if (filterTransactionHashEndsWith !== undefined) {
+                localVarQueryParameter['filter.transactionHash.endsWith'] = filterTransactionHashEndsWith;
+            }
+
+            if (filterTransactionHashIn) {
+                localVarQueryParameter['filter.transactionHash.in'] = filterTransactionHashIn;
+            }
+
+            if (filterTransactionHashNotIn) {
+                localVarQueryParameter['filter.transactionHash.notIn'] = filterTransactionHashNotIn;
+            }
+
+            if (filterTransactionHashIsNull !== undefined) {
+                localVarQueryParameter['filter.transactionHash.isNull'] = filterTransactionHashIsNull;
+            }
+
+            if (filterExternalIdEq !== undefined) {
+                localVarQueryParameter['filter.externalId.eq'] = filterExternalIdEq;
+            }
+
+            if (filterExternalIdNotEq !== undefined) {
+                localVarQueryParameter['filter.externalId.notEq'] = filterExternalIdNotEq;
+            }
+
+            if (filterExternalIdContains !== undefined) {
+                localVarQueryParameter['filter.externalId.contains'] = filterExternalIdContains;
+            }
+
+            if (filterExternalIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.externalId.startsWith'] = filterExternalIdStartsWith;
+            }
+
+            if (filterExternalIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.externalId.endsWith'] = filterExternalIdEndsWith;
+            }
+
+            if (filterExternalIdIn) {
+                localVarQueryParameter['filter.externalId.in'] = filterExternalIdIn;
+            }
+
+            if (filterExternalIdNotIn) {
+                localVarQueryParameter['filter.externalId.notIn'] = filterExternalIdNotIn;
+            }
+
+            if (filterExternalIdIsNull !== undefined) {
+                localVarQueryParameter['filter.externalId.isNull'] = filterExternalIdIsNull;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (filterCorrelationIdEq !== undefined) {
+                localVarQueryParameter['filter.correlationId.eq'] = filterCorrelationIdEq;
+            }
+
+            if (filterCorrelationIdNotEq !== undefined) {
+                localVarQueryParameter['filter.correlationId.notEq'] = filterCorrelationIdNotEq;
+            }
+
+            if (filterCorrelationIdContains !== undefined) {
+                localVarQueryParameter['filter.correlationId.contains'] = filterCorrelationIdContains;
+            }
+
+            if (filterCorrelationIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.correlationId.startsWith'] = filterCorrelationIdStartsWith;
+            }
+
+            if (filterCorrelationIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.correlationId.endsWith'] = filterCorrelationIdEndsWith;
+            }
+
+            if (filterCorrelationIdIn) {
+                localVarQueryParameter['filter.correlationId.in'] = filterCorrelationIdIn;
+            }
+
+            if (filterCorrelationIdNotIn) {
+                localVarQueryParameter['filter.correlationId.notIn'] = filterCorrelationIdNotIn;
+            }
+
+            if (filterCorrelationIdIsNull !== undefined) {
+                localVarQueryParameter['filter.correlationId.isNull'] = filterCorrelationIdIsNull;
+            }
+
+            if (filterTypeEq !== undefined) {
+                localVarQueryParameter['filter.type.eq'] = filterTypeEq;
+            }
+
+            if (filterTypeNotEq !== undefined) {
+                localVarQueryParameter['filter.type.notEq'] = filterTypeNotEq;
+            }
+
+            if (filterTypeIn) {
+                localVarQueryParameter['filter.type.in'] = filterTypeIn;
+            }
+
+            if (filterTypeNotIn) {
+                localVarQueryParameter['filter.type.notIn'] = filterTypeNotIn;
+            }
+
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List wallet transactions with optional filtering, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List wallet transactions
+         * @param {string} vaultId The vault ID
+         * @param {string} walletId The wallet ID
+         * @param {TransactionsServiceListWalletTransactions2Request} transactionsServiceListWalletTransactions2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsServiceListWalletTransactions2: async (vaultId: string, walletId: string, transactionsServiceListWalletTransactions2Request: TransactionsServiceListWalletTransactions2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'vaultId' is not null or undefined
+            assertParamExists('transactionsServiceListWalletTransactions2', 'vaultId', vaultId)
+            // verify required parameter 'walletId' is not null or undefined
+            assertParamExists('transactionsServiceListWalletTransactions2', 'walletId', walletId)
+            // verify required parameter 'transactionsServiceListWalletTransactions2Request' is not null or undefined
+            assertParamExists('transactionsServiceListWalletTransactions2', 'transactionsServiceListWalletTransactions2Request', transactionsServiceListWalletTransactions2Request)
+            const localVarPath = `/v2/vaults/{vaultId}/wallets/{walletId}/transactions:list`
+                .replace(`{${"vaultId"}}`, encodeURIComponent(String(vaultId)))
+                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(transactionsServiceListWalletTransactions2Request, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -515,21 +1677,6 @@ export const TransactionsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Get the complete freeze/unfreeze history for a transaction
-         * @summary Get freeze history for a transaction
-         * @param {string} vaultId The vault ID
-         * @param {string} walletId The wallet ID
-         * @param {string} transactionId The transaction ID
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async transactionsServiceGetFreezeHistory(vaultId: string, walletId: string, transactionId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2GetFreezeHistoryResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsServiceGetFreezeHistory(vaultId, walletId, transactionId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TransactionsApi.transactionsServiceGetFreezeHistory']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Get a transaction by ID
          * @summary Get a transaction
          * @param {string} vaultId The vault ID
@@ -545,20 +1692,264 @@ export const TransactionsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * List all transactions for a given wallet
-         * @summary List wallet transactions
-         * @param {string} vaultId The vault ID
-         * @param {string} walletId The wallet ID
-         * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
-         * @param {string} [pageToken] The token to retrieve the next page of results
-         * @param {string} [correlationId] Correlation ID for this request, used to correlate multiple actions
+         * List organization transactions with optional filtering, search, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List transactions
+         * @param {TransactionsServiceListTransactionsFilterStatusEqEnum} [filterStatusEq] Exact transaction status match
+         * @param {TransactionsServiceListTransactionsFilterStatusNotEqEnum} [filterStatusNotEq] Exclude this transaction status
+         * @param {Array<TransactionsServiceListTransactionsFilterStatusInEnum>} [filterStatusIn] Transaction status is in this list
+         * @param {Array<TransactionsServiceListTransactionsFilterStatusNotInEnum>} [filterStatusNotIn] Transaction status is not in this list
+         * @param {TransactionsServiceListTransactionsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {TransactionsServiceListTransactionsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<TransactionsServiceListTransactionsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<TransactionsServiceListTransactionsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {string} [filterAssetSymbolEq] Exact match
+         * @param {string} [filterAssetSymbolNotEq] Not equal to
+         * @param {string} [filterAssetSymbolContains] Contains substring (case-insensitive)
+         * @param {string} [filterAssetSymbolStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAssetSymbolEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAssetSymbolIn] Value is in the list
+         * @param {Array<string>} [filterAssetSymbolNotIn] Value is not in the list
+         * @param {boolean} [filterAssetSymbolIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterQtyEq] Equals
+         * @param {string} [filterQtyNotEq] Not equal to
+         * @param {Array<string>} [filterQtyIn] Value is in the list
+         * @param {Array<string>} [filterQtyNotIn] Value is not in the list
+         * @param {boolean} [filterQtyIsNull] Check if field is null
+         * @param {string} [filterQtyGt] Greater than
+         * @param {string} [filterQtyGte] Greater than or equal to
+         * @param {string} [filterQtyLt] Less than
+         * @param {string} [filterQtyLte] Less than or equal to
+         * @param {string} [filterOriginAddressEq] Exact match
+         * @param {string} [filterOriginAddressNotEq] Not equal to
+         * @param {string} [filterOriginAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterOriginAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterOriginAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterOriginAddressIn] Value is in the list
+         * @param {Array<string>} [filterOriginAddressNotIn] Value is not in the list
+         * @param {boolean} [filterOriginAddressIsNull] Check if field is null
+         * @param {string} [filterDestinationAddressEq] Exact match
+         * @param {string} [filterDestinationAddressNotEq] Not equal to
+         * @param {string} [filterDestinationAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterDestinationAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDestinationAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDestinationAddressIn] Value is in the list
+         * @param {Array<string>} [filterDestinationAddressNotIn] Value is not in the list
+         * @param {boolean} [filterDestinationAddressIsNull] Check if field is null
+         * @param {string} [filterTransactionIdEq] Exact match
+         * @param {string} [filterTransactionIdNotEq] Not equal to
+         * @param {string} [filterTransactionIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterTransactionIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterTransactionIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterTransactionIdIn] Value is in the list
+         * @param {Array<string>} [filterTransactionIdNotIn] Value is not in the list
+         * @param {boolean} [filterTransactionIdIsNull] Check if field is null
+         * @param {string} [filterTransactionHashEq] Exact match
+         * @param {string} [filterTransactionHashNotEq] Not equal to
+         * @param {string} [filterTransactionHashContains] Contains substring (case-insensitive)
+         * @param {string} [filterTransactionHashStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterTransactionHashEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterTransactionHashIn] Value is in the list
+         * @param {Array<string>} [filterTransactionHashNotIn] Value is not in the list
+         * @param {boolean} [filterTransactionHashIsNull] Check if field is null
+         * @param {string} [filterExternalIdEq] Exact match
+         * @param {string} [filterExternalIdNotEq] Not equal to
+         * @param {string} [filterExternalIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterExternalIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterExternalIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterExternalIdIn] Value is in the list
+         * @param {Array<string>} [filterExternalIdNotIn] Value is not in the list
+         * @param {boolean} [filterExternalIdIsNull] Check if field is null
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterCorrelationIdEq] Exact match
+         * @param {string} [filterCorrelationIdNotEq] Not equal to
+         * @param {string} [filterCorrelationIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCorrelationIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCorrelationIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCorrelationIdIn] Value is in the list
+         * @param {Array<string>} [filterCorrelationIdNotIn] Value is not in the list
+         * @param {boolean} [filterCorrelationIdIsNull] Check if field is null
+         * @param {TransactionsServiceListTransactionsFilterTypeEqEnum} [filterTypeEq] Exact transaction type match
+         * @param {TransactionsServiceListTransactionsFilterTypeNotEqEnum} [filterTypeNotEq] Exclude this transaction type
+         * @param {Array<TransactionsServiceListTransactionsFilterTypeInEnum>} [filterTypeIn] Transaction type is in this list
+         * @param {Array<TransactionsServiceListTransactionsFilterTypeNotInEnum>} [filterTypeNotIn] Transaction type is not in this list
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {TransactionsServiceListTransactionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [search] Case-insensitive free-text search over transaction ID, transaction hash, external ID, correlation ID, asset symbol, origin address, and destination address.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async transactionsServiceListWalletTransactions(vaultId: string, walletId: string, pageSize?: number, pageToken?: string, correlationId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListWalletTransactionsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsServiceListWalletTransactions(vaultId, walletId, pageSize, pageToken, correlationId, options);
+        async transactionsServiceListTransactions(filterStatusEq?: TransactionsServiceListTransactionsFilterStatusEqEnum, filterStatusNotEq?: TransactionsServiceListTransactionsFilterStatusNotEqEnum, filterStatusIn?: Array<TransactionsServiceListTransactionsFilterStatusInEnum>, filterStatusNotIn?: Array<TransactionsServiceListTransactionsFilterStatusNotInEnum>, filterBlockchainEq?: TransactionsServiceListTransactionsFilterBlockchainEqEnum, filterBlockchainNotEq?: TransactionsServiceListTransactionsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<TransactionsServiceListTransactionsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<TransactionsServiceListTransactionsFilterBlockchainNotInEnum>, filterAssetSymbolEq?: string, filterAssetSymbolNotEq?: string, filterAssetSymbolContains?: string, filterAssetSymbolStartsWith?: string, filterAssetSymbolEndsWith?: string, filterAssetSymbolIn?: Array<string>, filterAssetSymbolNotIn?: Array<string>, filterAssetSymbolIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterQtyEq?: string, filterQtyNotEq?: string, filterQtyIn?: Array<string>, filterQtyNotIn?: Array<string>, filterQtyIsNull?: boolean, filterQtyGt?: string, filterQtyGte?: string, filterQtyLt?: string, filterQtyLte?: string, filterOriginAddressEq?: string, filterOriginAddressNotEq?: string, filterOriginAddressContains?: string, filterOriginAddressStartsWith?: string, filterOriginAddressEndsWith?: string, filterOriginAddressIn?: Array<string>, filterOriginAddressNotIn?: Array<string>, filterOriginAddressIsNull?: boolean, filterDestinationAddressEq?: string, filterDestinationAddressNotEq?: string, filterDestinationAddressContains?: string, filterDestinationAddressStartsWith?: string, filterDestinationAddressEndsWith?: string, filterDestinationAddressIn?: Array<string>, filterDestinationAddressNotIn?: Array<string>, filterDestinationAddressIsNull?: boolean, filterTransactionIdEq?: string, filterTransactionIdNotEq?: string, filterTransactionIdContains?: string, filterTransactionIdStartsWith?: string, filterTransactionIdEndsWith?: string, filterTransactionIdIn?: Array<string>, filterTransactionIdNotIn?: Array<string>, filterTransactionIdIsNull?: boolean, filterTransactionHashEq?: string, filterTransactionHashNotEq?: string, filterTransactionHashContains?: string, filterTransactionHashStartsWith?: string, filterTransactionHashEndsWith?: string, filterTransactionHashIn?: Array<string>, filterTransactionHashNotIn?: Array<string>, filterTransactionHashIsNull?: boolean, filterExternalIdEq?: string, filterExternalIdNotEq?: string, filterExternalIdContains?: string, filterExternalIdStartsWith?: string, filterExternalIdEndsWith?: string, filterExternalIdIn?: Array<string>, filterExternalIdNotIn?: Array<string>, filterExternalIdIsNull?: boolean, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, filterCorrelationIdEq?: string, filterCorrelationIdNotEq?: string, filterCorrelationIdContains?: string, filterCorrelationIdStartsWith?: string, filterCorrelationIdEndsWith?: string, filterCorrelationIdIn?: Array<string>, filterCorrelationIdNotIn?: Array<string>, filterCorrelationIdIsNull?: boolean, filterTypeEq?: TransactionsServiceListTransactionsFilterTypeEqEnum, filterTypeNotEq?: TransactionsServiceListTransactionsFilterTypeNotEqEnum, filterTypeIn?: Array<TransactionsServiceListTransactionsFilterTypeInEnum>, filterTypeNotIn?: Array<TransactionsServiceListTransactionsFilterTypeNotInEnum>, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: TransactionsServiceListTransactionsPaginationOrderEnum, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListTransactionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsServiceListTransactions(filterStatusEq, filterStatusNotEq, filterStatusIn, filterStatusNotIn, filterBlockchainEq, filterBlockchainNotEq, filterBlockchainIn, filterBlockchainNotIn, filterAssetSymbolEq, filterAssetSymbolNotEq, filterAssetSymbolContains, filterAssetSymbolStartsWith, filterAssetSymbolEndsWith, filterAssetSymbolIn, filterAssetSymbolNotIn, filterAssetSymbolIsNull, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterQtyEq, filterQtyNotEq, filterQtyIn, filterQtyNotIn, filterQtyIsNull, filterQtyGt, filterQtyGte, filterQtyLt, filterQtyLte, filterOriginAddressEq, filterOriginAddressNotEq, filterOriginAddressContains, filterOriginAddressStartsWith, filterOriginAddressEndsWith, filterOriginAddressIn, filterOriginAddressNotIn, filterOriginAddressIsNull, filterDestinationAddressEq, filterDestinationAddressNotEq, filterDestinationAddressContains, filterDestinationAddressStartsWith, filterDestinationAddressEndsWith, filterDestinationAddressIn, filterDestinationAddressNotIn, filterDestinationAddressIsNull, filterTransactionIdEq, filterTransactionIdNotEq, filterTransactionIdContains, filterTransactionIdStartsWith, filterTransactionIdEndsWith, filterTransactionIdIn, filterTransactionIdNotIn, filterTransactionIdIsNull, filterTransactionHashEq, filterTransactionHashNotEq, filterTransactionHashContains, filterTransactionHashStartsWith, filterTransactionHashEndsWith, filterTransactionHashIn, filterTransactionHashNotIn, filterTransactionHashIsNull, filterExternalIdEq, filterExternalIdNotEq, filterExternalIdContains, filterExternalIdStartsWith, filterExternalIdEndsWith, filterExternalIdIn, filterExternalIdNotIn, filterExternalIdIsNull, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, filterCorrelationIdEq, filterCorrelationIdNotEq, filterCorrelationIdContains, filterCorrelationIdStartsWith, filterCorrelationIdEndsWith, filterCorrelationIdIn, filterCorrelationIdNotIn, filterCorrelationIdIsNull, filterTypeEq, filterTypeNotEq, filterTypeIn, filterTypeNotIn, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, search, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransactionsApi.transactionsServiceListTransactions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List organization transactions with optional filtering, search, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List transactions
+         * @param {V2ListTransactionsRequest} v2ListTransactionsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsServiceListTransactions2(v2ListTransactionsRequest: V2ListTransactionsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListTransactionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsServiceListTransactions2(v2ListTransactionsRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransactionsApi.transactionsServiceListTransactions2']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List wallet transactions with optional filtering, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List wallet transactions
+         * @param {string} vaultId The vault ID
+         * @param {string} walletId The wallet ID
+         * @param {number} [pageSize] DEPRECATED: use pagination.page_size instead. The number of results to return per page (default 50, max 1000).
+         * @param {string} [pageToken] DEPRECATED: use pagination.page_token instead. The token to retrieve the next page of results.
+         * @param {string} [correlationId] DEPRECATED: use filter.correlation_id instead. Correlation ID for this request, used to correlate multiple actions.
+         * @param {TransactionsServiceListWalletTransactionsFilterStatusEqEnum} [filterStatusEq] Exact transaction status match
+         * @param {TransactionsServiceListWalletTransactionsFilterStatusNotEqEnum} [filterStatusNotEq] Exclude this transaction status
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterStatusInEnum>} [filterStatusIn] Transaction status is in this list
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterStatusNotInEnum>} [filterStatusNotIn] Transaction status is not in this list
+         * @param {TransactionsServiceListWalletTransactionsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {TransactionsServiceListWalletTransactionsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {string} [filterAssetSymbolEq] Exact match
+         * @param {string} [filterAssetSymbolNotEq] Not equal to
+         * @param {string} [filterAssetSymbolContains] Contains substring (case-insensitive)
+         * @param {string} [filterAssetSymbolStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAssetSymbolEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAssetSymbolIn] Value is in the list
+         * @param {Array<string>} [filterAssetSymbolNotIn] Value is not in the list
+         * @param {boolean} [filterAssetSymbolIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterQtyEq] Equals
+         * @param {string} [filterQtyNotEq] Not equal to
+         * @param {Array<string>} [filterQtyIn] Value is in the list
+         * @param {Array<string>} [filterQtyNotIn] Value is not in the list
+         * @param {boolean} [filterQtyIsNull] Check if field is null
+         * @param {string} [filterQtyGt] Greater than
+         * @param {string} [filterQtyGte] Greater than or equal to
+         * @param {string} [filterQtyLt] Less than
+         * @param {string} [filterQtyLte] Less than or equal to
+         * @param {string} [filterOriginAddressEq] Exact match
+         * @param {string} [filterOriginAddressNotEq] Not equal to
+         * @param {string} [filterOriginAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterOriginAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterOriginAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterOriginAddressIn] Value is in the list
+         * @param {Array<string>} [filterOriginAddressNotIn] Value is not in the list
+         * @param {boolean} [filterOriginAddressIsNull] Check if field is null
+         * @param {string} [filterDestinationAddressEq] Exact match
+         * @param {string} [filterDestinationAddressNotEq] Not equal to
+         * @param {string} [filterDestinationAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterDestinationAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDestinationAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDestinationAddressIn] Value is in the list
+         * @param {Array<string>} [filterDestinationAddressNotIn] Value is not in the list
+         * @param {boolean} [filterDestinationAddressIsNull] Check if field is null
+         * @param {string} [filterTransactionIdEq] Exact match
+         * @param {string} [filterTransactionIdNotEq] Not equal to
+         * @param {string} [filterTransactionIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterTransactionIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterTransactionIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterTransactionIdIn] Value is in the list
+         * @param {Array<string>} [filterTransactionIdNotIn] Value is not in the list
+         * @param {boolean} [filterTransactionIdIsNull] Check if field is null
+         * @param {string} [filterTransactionHashEq] Exact match
+         * @param {string} [filterTransactionHashNotEq] Not equal to
+         * @param {string} [filterTransactionHashContains] Contains substring (case-insensitive)
+         * @param {string} [filterTransactionHashStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterTransactionHashEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterTransactionHashIn] Value is in the list
+         * @param {Array<string>} [filterTransactionHashNotIn] Value is not in the list
+         * @param {boolean} [filterTransactionHashIsNull] Check if field is null
+         * @param {string} [filterExternalIdEq] Exact match
+         * @param {string} [filterExternalIdNotEq] Not equal to
+         * @param {string} [filterExternalIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterExternalIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterExternalIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterExternalIdIn] Value is in the list
+         * @param {Array<string>} [filterExternalIdNotIn] Value is not in the list
+         * @param {boolean} [filterExternalIdIsNull] Check if field is null
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterCorrelationIdEq] Exact match
+         * @param {string} [filterCorrelationIdNotEq] Not equal to
+         * @param {string} [filterCorrelationIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCorrelationIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCorrelationIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCorrelationIdIn] Value is in the list
+         * @param {Array<string>} [filterCorrelationIdNotIn] Value is not in the list
+         * @param {boolean} [filterCorrelationIdIsNull] Check if field is null
+         * @param {TransactionsServiceListWalletTransactionsFilterTypeEqEnum} [filterTypeEq] Exact transaction type match
+         * @param {TransactionsServiceListWalletTransactionsFilterTypeNotEqEnum} [filterTypeNotEq] Exclude this transaction type
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterTypeInEnum>} [filterTypeIn] Transaction type is in this list
+         * @param {Array<TransactionsServiceListWalletTransactionsFilterTypeNotInEnum>} [filterTypeNotIn] Transaction type is not in this list
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {TransactionsServiceListWalletTransactionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [search] Case-insensitive free-text search over transaction ID, transaction hash, external ID, correlation ID, asset symbol, origin address, and destination address.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsServiceListWalletTransactions(vaultId: string, walletId: string, pageSize?: number, pageToken?: string, correlationId?: string, filterStatusEq?: TransactionsServiceListWalletTransactionsFilterStatusEqEnum, filterStatusNotEq?: TransactionsServiceListWalletTransactionsFilterStatusNotEqEnum, filterStatusIn?: Array<TransactionsServiceListWalletTransactionsFilterStatusInEnum>, filterStatusNotIn?: Array<TransactionsServiceListWalletTransactionsFilterStatusNotInEnum>, filterBlockchainEq?: TransactionsServiceListWalletTransactionsFilterBlockchainEqEnum, filterBlockchainNotEq?: TransactionsServiceListWalletTransactionsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<TransactionsServiceListWalletTransactionsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<TransactionsServiceListWalletTransactionsFilterBlockchainNotInEnum>, filterAssetSymbolEq?: string, filterAssetSymbolNotEq?: string, filterAssetSymbolContains?: string, filterAssetSymbolStartsWith?: string, filterAssetSymbolEndsWith?: string, filterAssetSymbolIn?: Array<string>, filterAssetSymbolNotIn?: Array<string>, filterAssetSymbolIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterQtyEq?: string, filterQtyNotEq?: string, filterQtyIn?: Array<string>, filterQtyNotIn?: Array<string>, filterQtyIsNull?: boolean, filterQtyGt?: string, filterQtyGte?: string, filterQtyLt?: string, filterQtyLte?: string, filterOriginAddressEq?: string, filterOriginAddressNotEq?: string, filterOriginAddressContains?: string, filterOriginAddressStartsWith?: string, filterOriginAddressEndsWith?: string, filterOriginAddressIn?: Array<string>, filterOriginAddressNotIn?: Array<string>, filterOriginAddressIsNull?: boolean, filterDestinationAddressEq?: string, filterDestinationAddressNotEq?: string, filterDestinationAddressContains?: string, filterDestinationAddressStartsWith?: string, filterDestinationAddressEndsWith?: string, filterDestinationAddressIn?: Array<string>, filterDestinationAddressNotIn?: Array<string>, filterDestinationAddressIsNull?: boolean, filterTransactionIdEq?: string, filterTransactionIdNotEq?: string, filterTransactionIdContains?: string, filterTransactionIdStartsWith?: string, filterTransactionIdEndsWith?: string, filterTransactionIdIn?: Array<string>, filterTransactionIdNotIn?: Array<string>, filterTransactionIdIsNull?: boolean, filterTransactionHashEq?: string, filterTransactionHashNotEq?: string, filterTransactionHashContains?: string, filterTransactionHashStartsWith?: string, filterTransactionHashEndsWith?: string, filterTransactionHashIn?: Array<string>, filterTransactionHashNotIn?: Array<string>, filterTransactionHashIsNull?: boolean, filterExternalIdEq?: string, filterExternalIdNotEq?: string, filterExternalIdContains?: string, filterExternalIdStartsWith?: string, filterExternalIdEndsWith?: string, filterExternalIdIn?: Array<string>, filterExternalIdNotIn?: Array<string>, filterExternalIdIsNull?: boolean, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, filterCorrelationIdEq?: string, filterCorrelationIdNotEq?: string, filterCorrelationIdContains?: string, filterCorrelationIdStartsWith?: string, filterCorrelationIdEndsWith?: string, filterCorrelationIdIn?: Array<string>, filterCorrelationIdNotIn?: Array<string>, filterCorrelationIdIsNull?: boolean, filterTypeEq?: TransactionsServiceListWalletTransactionsFilterTypeEqEnum, filterTypeNotEq?: TransactionsServiceListWalletTransactionsFilterTypeNotEqEnum, filterTypeIn?: Array<TransactionsServiceListWalletTransactionsFilterTypeInEnum>, filterTypeNotIn?: Array<TransactionsServiceListWalletTransactionsFilterTypeNotInEnum>, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: TransactionsServiceListWalletTransactionsPaginationOrderEnum, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListWalletTransactionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsServiceListWalletTransactions(vaultId, walletId, pageSize, pageToken, correlationId, filterStatusEq, filterStatusNotEq, filterStatusIn, filterStatusNotIn, filterBlockchainEq, filterBlockchainNotEq, filterBlockchainIn, filterBlockchainNotIn, filterAssetSymbolEq, filterAssetSymbolNotEq, filterAssetSymbolContains, filterAssetSymbolStartsWith, filterAssetSymbolEndsWith, filterAssetSymbolIn, filterAssetSymbolNotIn, filterAssetSymbolIsNull, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterQtyEq, filterQtyNotEq, filterQtyIn, filterQtyNotIn, filterQtyIsNull, filterQtyGt, filterQtyGte, filterQtyLt, filterQtyLte, filterOriginAddressEq, filterOriginAddressNotEq, filterOriginAddressContains, filterOriginAddressStartsWith, filterOriginAddressEndsWith, filterOriginAddressIn, filterOriginAddressNotIn, filterOriginAddressIsNull, filterDestinationAddressEq, filterDestinationAddressNotEq, filterDestinationAddressContains, filterDestinationAddressStartsWith, filterDestinationAddressEndsWith, filterDestinationAddressIn, filterDestinationAddressNotIn, filterDestinationAddressIsNull, filterTransactionIdEq, filterTransactionIdNotEq, filterTransactionIdContains, filterTransactionIdStartsWith, filterTransactionIdEndsWith, filterTransactionIdIn, filterTransactionIdNotIn, filterTransactionIdIsNull, filterTransactionHashEq, filterTransactionHashNotEq, filterTransactionHashContains, filterTransactionHashStartsWith, filterTransactionHashEndsWith, filterTransactionHashIn, filterTransactionHashNotIn, filterTransactionHashIsNull, filterExternalIdEq, filterExternalIdNotEq, filterExternalIdContains, filterExternalIdStartsWith, filterExternalIdEndsWith, filterExternalIdIn, filterExternalIdNotIn, filterExternalIdIsNull, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, filterCorrelationIdEq, filterCorrelationIdNotEq, filterCorrelationIdContains, filterCorrelationIdStartsWith, filterCorrelationIdEndsWith, filterCorrelationIdIn, filterCorrelationIdNotIn, filterCorrelationIdIsNull, filterTypeEq, filterTypeNotEq, filterTypeIn, filterTypeNotIn, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TransactionsApi.transactionsServiceListWalletTransactions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List wallet transactions with optional filtering, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List wallet transactions
+         * @param {string} vaultId The vault ID
+         * @param {string} walletId The wallet ID
+         * @param {TransactionsServiceListWalletTransactions2Request} transactionsServiceListWalletTransactions2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsServiceListWalletTransactions2(vaultId: string, walletId: string, transactionsServiceListWalletTransactions2Request: TransactionsServiceListWalletTransactions2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListWalletTransactionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsServiceListWalletTransactions2(vaultId, walletId, transactionsServiceListWalletTransactions2Request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransactionsApi.transactionsServiceListWalletTransactions2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -653,16 +2044,6 @@ export const TransactionsApiFactory = function (configuration?: Configuration, b
             return localVarFp.transactionsServiceFreezeTransaction(requestParameters.vaultId, requestParameters.walletId, requestParameters.transactionId, requestParameters.reason, options).then((request) => request(axios, basePath));
         },
         /**
-         * Get the complete freeze/unfreeze history for a transaction
-         * @summary Get freeze history for a transaction
-         * @param {TransactionsApiTransactionsServiceGetFreezeHistoryRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        transactionsServiceGetFreezeHistory(requestParameters: TransactionsApiTransactionsServiceGetFreezeHistoryRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2GetFreezeHistoryResponse> {
-            return localVarFp.transactionsServiceGetFreezeHistory(requestParameters.vaultId, requestParameters.walletId, requestParameters.transactionId, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Get a transaction by ID
          * @summary Get a transaction
          * @param {TransactionsApiTransactionsServiceGetTransactionRequest} requestParameters Request parameters.
@@ -673,14 +2054,44 @@ export const TransactionsApiFactory = function (configuration?: Configuration, b
             return localVarFp.transactionsServiceGetTransaction(requestParameters.vaultId, requestParameters.walletId, requestParameters.transactionId, options).then((request) => request(axios, basePath));
         },
         /**
-         * List all transactions for a given wallet
+         * List organization transactions with optional filtering, search, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List transactions
+         * @param {TransactionsApiTransactionsServiceListTransactionsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsServiceListTransactions(requestParameters: TransactionsApiTransactionsServiceListTransactionsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListTransactionsResponse> {
+            return localVarFp.transactionsServiceListTransactions(requestParameters.filterStatusEq, requestParameters.filterStatusNotEq, requestParameters.filterStatusIn, requestParameters.filterStatusNotIn, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterAssetSymbolEq, requestParameters.filterAssetSymbolNotEq, requestParameters.filterAssetSymbolContains, requestParameters.filterAssetSymbolStartsWith, requestParameters.filterAssetSymbolEndsWith, requestParameters.filterAssetSymbolIn, requestParameters.filterAssetSymbolNotIn, requestParameters.filterAssetSymbolIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterQtyEq, requestParameters.filterQtyNotEq, requestParameters.filterQtyIn, requestParameters.filterQtyNotIn, requestParameters.filterQtyIsNull, requestParameters.filterQtyGt, requestParameters.filterQtyGte, requestParameters.filterQtyLt, requestParameters.filterQtyLte, requestParameters.filterOriginAddressEq, requestParameters.filterOriginAddressNotEq, requestParameters.filterOriginAddressContains, requestParameters.filterOriginAddressStartsWith, requestParameters.filterOriginAddressEndsWith, requestParameters.filterOriginAddressIn, requestParameters.filterOriginAddressNotIn, requestParameters.filterOriginAddressIsNull, requestParameters.filterDestinationAddressEq, requestParameters.filterDestinationAddressNotEq, requestParameters.filterDestinationAddressContains, requestParameters.filterDestinationAddressStartsWith, requestParameters.filterDestinationAddressEndsWith, requestParameters.filterDestinationAddressIn, requestParameters.filterDestinationAddressNotIn, requestParameters.filterDestinationAddressIsNull, requestParameters.filterTransactionIdEq, requestParameters.filterTransactionIdNotEq, requestParameters.filterTransactionIdContains, requestParameters.filterTransactionIdStartsWith, requestParameters.filterTransactionIdEndsWith, requestParameters.filterTransactionIdIn, requestParameters.filterTransactionIdNotIn, requestParameters.filterTransactionIdIsNull, requestParameters.filterTransactionHashEq, requestParameters.filterTransactionHashNotEq, requestParameters.filterTransactionHashContains, requestParameters.filterTransactionHashStartsWith, requestParameters.filterTransactionHashEndsWith, requestParameters.filterTransactionHashIn, requestParameters.filterTransactionHashNotIn, requestParameters.filterTransactionHashIsNull, requestParameters.filterExternalIdEq, requestParameters.filterExternalIdNotEq, requestParameters.filterExternalIdContains, requestParameters.filterExternalIdStartsWith, requestParameters.filterExternalIdEndsWith, requestParameters.filterExternalIdIn, requestParameters.filterExternalIdNotIn, requestParameters.filterExternalIdIsNull, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.filterCorrelationIdEq, requestParameters.filterCorrelationIdNotEq, requestParameters.filterCorrelationIdContains, requestParameters.filterCorrelationIdStartsWith, requestParameters.filterCorrelationIdEndsWith, requestParameters.filterCorrelationIdIn, requestParameters.filterCorrelationIdNotIn, requestParameters.filterCorrelationIdIsNull, requestParameters.filterTypeEq, requestParameters.filterTypeNotEq, requestParameters.filterTypeIn, requestParameters.filterTypeNotIn, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List organization transactions with optional filtering, search, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List transactions
+         * @param {TransactionsApiTransactionsServiceListTransactions2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsServiceListTransactions2(requestParameters: TransactionsApiTransactionsServiceListTransactions2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListTransactionsResponse> {
+            return localVarFp.transactionsServiceListTransactions2(requestParameters.v2ListTransactionsRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List wallet transactions with optional filtering, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
          * @summary List wallet transactions
          * @param {TransactionsApiTransactionsServiceListWalletTransactionsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         transactionsServiceListWalletTransactions(requestParameters: TransactionsApiTransactionsServiceListWalletTransactionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2ListWalletTransactionsResponse> {
-            return localVarFp.transactionsServiceListWalletTransactions(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.correlationId, options).then((request) => request(axios, basePath));
+            return localVarFp.transactionsServiceListWalletTransactions(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.correlationId, requestParameters.filterStatusEq, requestParameters.filterStatusNotEq, requestParameters.filterStatusIn, requestParameters.filterStatusNotIn, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterAssetSymbolEq, requestParameters.filterAssetSymbolNotEq, requestParameters.filterAssetSymbolContains, requestParameters.filterAssetSymbolStartsWith, requestParameters.filterAssetSymbolEndsWith, requestParameters.filterAssetSymbolIn, requestParameters.filterAssetSymbolNotIn, requestParameters.filterAssetSymbolIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterQtyEq, requestParameters.filterQtyNotEq, requestParameters.filterQtyIn, requestParameters.filterQtyNotIn, requestParameters.filterQtyIsNull, requestParameters.filterQtyGt, requestParameters.filterQtyGte, requestParameters.filterQtyLt, requestParameters.filterQtyLte, requestParameters.filterOriginAddressEq, requestParameters.filterOriginAddressNotEq, requestParameters.filterOriginAddressContains, requestParameters.filterOriginAddressStartsWith, requestParameters.filterOriginAddressEndsWith, requestParameters.filterOriginAddressIn, requestParameters.filterOriginAddressNotIn, requestParameters.filterOriginAddressIsNull, requestParameters.filterDestinationAddressEq, requestParameters.filterDestinationAddressNotEq, requestParameters.filterDestinationAddressContains, requestParameters.filterDestinationAddressStartsWith, requestParameters.filterDestinationAddressEndsWith, requestParameters.filterDestinationAddressIn, requestParameters.filterDestinationAddressNotIn, requestParameters.filterDestinationAddressIsNull, requestParameters.filterTransactionIdEq, requestParameters.filterTransactionIdNotEq, requestParameters.filterTransactionIdContains, requestParameters.filterTransactionIdStartsWith, requestParameters.filterTransactionIdEndsWith, requestParameters.filterTransactionIdIn, requestParameters.filterTransactionIdNotIn, requestParameters.filterTransactionIdIsNull, requestParameters.filterTransactionHashEq, requestParameters.filterTransactionHashNotEq, requestParameters.filterTransactionHashContains, requestParameters.filterTransactionHashStartsWith, requestParameters.filterTransactionHashEndsWith, requestParameters.filterTransactionHashIn, requestParameters.filterTransactionHashNotIn, requestParameters.filterTransactionHashIsNull, requestParameters.filterExternalIdEq, requestParameters.filterExternalIdNotEq, requestParameters.filterExternalIdContains, requestParameters.filterExternalIdStartsWith, requestParameters.filterExternalIdEndsWith, requestParameters.filterExternalIdIn, requestParameters.filterExternalIdNotIn, requestParameters.filterExternalIdIsNull, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.filterCorrelationIdEq, requestParameters.filterCorrelationIdNotEq, requestParameters.filterCorrelationIdContains, requestParameters.filterCorrelationIdStartsWith, requestParameters.filterCorrelationIdEndsWith, requestParameters.filterCorrelationIdIn, requestParameters.filterCorrelationIdNotIn, requestParameters.filterCorrelationIdIsNull, requestParameters.filterTypeEq, requestParameters.filterTypeNotEq, requestParameters.filterTypeIn, requestParameters.filterTypeNotIn, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List wallet transactions with optional filtering, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+         * @summary List wallet transactions
+         * @param {TransactionsApiTransactionsServiceListWalletTransactions2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsServiceListWalletTransactions2(requestParameters: TransactionsApiTransactionsServiceListWalletTransactions2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListWalletTransactionsResponse> {
+            return localVarFp.transactionsServiceListWalletTransactions2(requestParameters.vaultId, requestParameters.walletId, requestParameters.transactionsServiceListWalletTransactions2Request, options).then((request) => request(axios, basePath));
         },
         /**
          * Create a new raw transaction, and optionally publish it to the blockchain
@@ -775,34 +2186,6 @@ export interface TransactionsApiTransactionsServiceFreezeTransactionRequest {
 }
 
 /**
- * Request parameters for transactionsServiceGetFreezeHistory operation in TransactionsApi.
- * @export
- * @interface TransactionsApiTransactionsServiceGetFreezeHistoryRequest
- */
-export interface TransactionsApiTransactionsServiceGetFreezeHistoryRequest {
-    /**
-     * The vault ID
-     * @type {string}
-     * @memberof TransactionsApiTransactionsServiceGetFreezeHistory
-     */
-    readonly vaultId: string
-
-    /**
-     * The wallet ID
-     * @type {string}
-     * @memberof TransactionsApiTransactionsServiceGetFreezeHistory
-     */
-    readonly walletId: string
-
-    /**
-     * The transaction ID
-     * @type {string}
-     * @memberof TransactionsApiTransactionsServiceGetFreezeHistory
-     */
-    readonly transactionId: string
-}
-
-/**
  * Request parameters for transactionsServiceGetTransaction operation in TransactionsApi.
  * @export
  * @interface TransactionsApiTransactionsServiceGetTransactionRequest
@@ -831,6 +2214,741 @@ export interface TransactionsApiTransactionsServiceGetTransactionRequest {
 }
 
 /**
+ * Request parameters for transactionsServiceListTransactions operation in TransactionsApi.
+ * @export
+ * @interface TransactionsApiTransactionsServiceListTransactionsRequest
+ */
+export interface TransactionsApiTransactionsServiceListTransactionsRequest {
+    /**
+     * Exact transaction status match
+     * @type {'REQUESTED' | 'POLICY_CHECK_PENDING' | 'POLICY_CHECK_PASSED' | 'APPROVAL_CHECK_PENDING' | 'APPROVAL_CHECK_PASSED' | 'COMPILATION_PENDING' | 'COMPILED' | 'SIGNATURE_PENDING' | 'SIGNED' | 'PUBLISH_PENDING' | 'PUBLISHED' | 'CONFIRMATION_PENDING' | 'CONFIRMED' | 'REJECTED' | 'FAILED'}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterStatusEq?: TransactionsServiceListTransactionsFilterStatusEqEnum
+
+    /**
+     * Exclude this transaction status
+     * @type {'REQUESTED' | 'POLICY_CHECK_PENDING' | 'POLICY_CHECK_PASSED' | 'APPROVAL_CHECK_PENDING' | 'APPROVAL_CHECK_PASSED' | 'COMPILATION_PENDING' | 'COMPILED' | 'SIGNATURE_PENDING' | 'SIGNED' | 'PUBLISH_PENDING' | 'PUBLISHED' | 'CONFIRMATION_PENDING' | 'CONFIRMED' | 'REJECTED' | 'FAILED'}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterStatusNotEq?: TransactionsServiceListTransactionsFilterStatusNotEqEnum
+
+    /**
+     * Transaction status is in this list
+     * @type {Array<'REQUESTED' | 'POLICY_CHECK_PENDING' | 'POLICY_CHECK_PASSED' | 'APPROVAL_CHECK_PENDING' | 'APPROVAL_CHECK_PASSED' | 'COMPILATION_PENDING' | 'COMPILED' | 'SIGNATURE_PENDING' | 'SIGNED' | 'PUBLISH_PENDING' | 'PUBLISHED' | 'CONFIRMATION_PENDING' | 'CONFIRMED' | 'REJECTED' | 'FAILED'>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterStatusIn?: Array<TransactionsServiceListTransactionsFilterStatusInEnum>
+
+    /**
+     * Transaction status is not in this list
+     * @type {Array<'REQUESTED' | 'POLICY_CHECK_PENDING' | 'POLICY_CHECK_PASSED' | 'APPROVAL_CHECK_PENDING' | 'APPROVAL_CHECK_PASSED' | 'COMPILATION_PENDING' | 'COMPILED' | 'SIGNATURE_PENDING' | 'SIGNED' | 'PUBLISH_PENDING' | 'PUBLISHED' | 'CONFIRMATION_PENDING' | 'CONFIRMED' | 'REJECTED' | 'FAILED'>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterStatusNotIn?: Array<TransactionsServiceListTransactionsFilterStatusNotInEnum>
+
+    /**
+     * Exact blockchain match
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterBlockchainEq?: TransactionsServiceListTransactionsFilterBlockchainEqEnum
+
+    /**
+     * Exclude this blockchain
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterBlockchainNotEq?: TransactionsServiceListTransactionsFilterBlockchainNotEqEnum
+
+    /**
+     * Blockchain is in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterBlockchainIn?: Array<TransactionsServiceListTransactionsFilterBlockchainInEnum>
+
+    /**
+     * Blockchain is not in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterBlockchainNotIn?: Array<TransactionsServiceListTransactionsFilterBlockchainNotInEnum>
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterAssetSymbolEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterAssetSymbolNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterAssetSymbolContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterAssetSymbolStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterAssetSymbolEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterAssetSymbolIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterAssetSymbolNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterAssetSymbolIsNull?: boolean
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Equals
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterQtyEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterQtyNotEq?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterQtyIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterQtyNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterQtyIsNull?: boolean
+
+    /**
+     * Greater than
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterQtyGt?: string
+
+    /**
+     * Greater than or equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterQtyGte?: string
+
+    /**
+     * Less than
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterQtyLt?: string
+
+    /**
+     * Less than or equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterQtyLte?: string
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterOriginAddressEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterOriginAddressNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterOriginAddressContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterOriginAddressStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterOriginAddressEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterOriginAddressIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterOriginAddressNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterOriginAddressIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterDestinationAddressEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterDestinationAddressNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterDestinationAddressContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterDestinationAddressStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterDestinationAddressEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterDestinationAddressIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterDestinationAddressNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterDestinationAddressIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionHashEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionHashNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionHashContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionHashStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionHashEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionHashIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionHashNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTransactionHashIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterExternalIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterExternalIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterExternalIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterExternalIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterExternalIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterExternalIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterExternalIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterExternalIdIsNull?: boolean
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCorrelationIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCorrelationIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCorrelationIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCorrelationIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCorrelationIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCorrelationIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCorrelationIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterCorrelationIdIsNull?: boolean
+
+    /**
+     * Exact transaction type match
+     * @type {'DEPOSIT' | 'WITHDRAWAL' | 'WEB3_RAW' | 'WEB3_SIGN' | 'PASSKEY_RAW' | 'PASSKEY_SIGN' | 'PALISADE_TRANSFER' | 'PALISADE_RAW' | 'PALISADE_MANAGED' | 'PALISADE_SIGN_PLAINTEXT' | 'PALISADE_SWEEP'}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTypeEq?: TransactionsServiceListTransactionsFilterTypeEqEnum
+
+    /**
+     * Exclude this transaction type
+     * @type {'DEPOSIT' | 'WITHDRAWAL' | 'WEB3_RAW' | 'WEB3_SIGN' | 'PASSKEY_RAW' | 'PASSKEY_SIGN' | 'PALISADE_TRANSFER' | 'PALISADE_RAW' | 'PALISADE_MANAGED' | 'PALISADE_SIGN_PLAINTEXT' | 'PALISADE_SWEEP'}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTypeNotEq?: TransactionsServiceListTransactionsFilterTypeNotEqEnum
+
+    /**
+     * Transaction type is in this list
+     * @type {Array<'DEPOSIT' | 'WITHDRAWAL' | 'WEB3_RAW' | 'WEB3_SIGN' | 'PASSKEY_RAW' | 'PASSKEY_SIGN' | 'PALISADE_TRANSFER' | 'PALISADE_RAW' | 'PALISADE_MANAGED' | 'PALISADE_SIGN_PLAINTEXT' | 'PALISADE_SWEEP'>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTypeIn?: Array<TransactionsServiceListTransactionsFilterTypeInEnum>
+
+    /**
+     * Transaction type is not in this list
+     * @type {Array<'DEPOSIT' | 'WITHDRAWAL' | 'WEB3_RAW' | 'WEB3_SIGN' | 'PASSKEY_RAW' | 'PASSKEY_SIGN' | 'PALISADE_TRANSFER' | 'PALISADE_RAW' | 'PALISADE_MANAGED' | 'PALISADE_SIGN_PLAINTEXT' | 'PALISADE_SWEEP'>}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly filterTypeNotIn?: Array<TransactionsServiceListTransactionsFilterTypeNotInEnum>
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly paginationOrder?: TransactionsServiceListTransactionsPaginationOrderEnum
+
+    /**
+     * Case-insensitive free-text search over transaction ID, transaction hash, external ID, correlation ID, asset symbol, origin address, and destination address.
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListTransactions
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for transactionsServiceListTransactions2 operation in TransactionsApi.
+ * @export
+ * @interface TransactionsApiTransactionsServiceListTransactions2Request
+ */
+export interface TransactionsApiTransactionsServiceListTransactions2Request {
+    /**
+     * 
+     * @type {V2ListTransactionsRequest}
+     * @memberof TransactionsApiTransactionsServiceListTransactions2
+     */
+    readonly v2ListTransactionsRequest: V2ListTransactionsRequest
+}
+
+/**
  * Request parameters for transactionsServiceListWalletTransactions operation in TransactionsApi.
  * @export
  * @interface TransactionsApiTransactionsServiceListWalletTransactionsRequest
@@ -851,25 +2969,767 @@ export interface TransactionsApiTransactionsServiceListWalletTransactionsRequest
     readonly walletId: string
 
     /**
-     * The number of results to return per page (default 50, max 1000)
+     * DEPRECATED: use pagination.page_size instead. The number of results to return per page (default 50, max 1000).
      * @type {number}
      * @memberof TransactionsApiTransactionsServiceListWalletTransactions
      */
     readonly pageSize?: number
 
     /**
-     * The token to retrieve the next page of results
+     * DEPRECATED: use pagination.page_token instead. The token to retrieve the next page of results.
      * @type {string}
      * @memberof TransactionsApiTransactionsServiceListWalletTransactions
      */
     readonly pageToken?: string
 
     /**
-     * Correlation ID for this request, used to correlate multiple actions
+     * DEPRECATED: use filter.correlation_id instead. Correlation ID for this request, used to correlate multiple actions.
      * @type {string}
      * @memberof TransactionsApiTransactionsServiceListWalletTransactions
      */
     readonly correlationId?: string
+
+    /**
+     * Exact transaction status match
+     * @type {'REQUESTED' | 'POLICY_CHECK_PENDING' | 'POLICY_CHECK_PASSED' | 'APPROVAL_CHECK_PENDING' | 'APPROVAL_CHECK_PASSED' | 'COMPILATION_PENDING' | 'COMPILED' | 'SIGNATURE_PENDING' | 'SIGNED' | 'PUBLISH_PENDING' | 'PUBLISHED' | 'CONFIRMATION_PENDING' | 'CONFIRMED' | 'REJECTED' | 'FAILED'}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterStatusEq?: TransactionsServiceListWalletTransactionsFilterStatusEqEnum
+
+    /**
+     * Exclude this transaction status
+     * @type {'REQUESTED' | 'POLICY_CHECK_PENDING' | 'POLICY_CHECK_PASSED' | 'APPROVAL_CHECK_PENDING' | 'APPROVAL_CHECK_PASSED' | 'COMPILATION_PENDING' | 'COMPILED' | 'SIGNATURE_PENDING' | 'SIGNED' | 'PUBLISH_PENDING' | 'PUBLISHED' | 'CONFIRMATION_PENDING' | 'CONFIRMED' | 'REJECTED' | 'FAILED'}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterStatusNotEq?: TransactionsServiceListWalletTransactionsFilterStatusNotEqEnum
+
+    /**
+     * Transaction status is in this list
+     * @type {Array<'REQUESTED' | 'POLICY_CHECK_PENDING' | 'POLICY_CHECK_PASSED' | 'APPROVAL_CHECK_PENDING' | 'APPROVAL_CHECK_PASSED' | 'COMPILATION_PENDING' | 'COMPILED' | 'SIGNATURE_PENDING' | 'SIGNED' | 'PUBLISH_PENDING' | 'PUBLISHED' | 'CONFIRMATION_PENDING' | 'CONFIRMED' | 'REJECTED' | 'FAILED'>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterStatusIn?: Array<TransactionsServiceListWalletTransactionsFilterStatusInEnum>
+
+    /**
+     * Transaction status is not in this list
+     * @type {Array<'REQUESTED' | 'POLICY_CHECK_PENDING' | 'POLICY_CHECK_PASSED' | 'APPROVAL_CHECK_PENDING' | 'APPROVAL_CHECK_PASSED' | 'COMPILATION_PENDING' | 'COMPILED' | 'SIGNATURE_PENDING' | 'SIGNED' | 'PUBLISH_PENDING' | 'PUBLISHED' | 'CONFIRMATION_PENDING' | 'CONFIRMED' | 'REJECTED' | 'FAILED'>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterStatusNotIn?: Array<TransactionsServiceListWalletTransactionsFilterStatusNotInEnum>
+
+    /**
+     * Exact blockchain match
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterBlockchainEq?: TransactionsServiceListWalletTransactionsFilterBlockchainEqEnum
+
+    /**
+     * Exclude this blockchain
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterBlockchainNotEq?: TransactionsServiceListWalletTransactionsFilterBlockchainNotEqEnum
+
+    /**
+     * Blockchain is in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterBlockchainIn?: Array<TransactionsServiceListWalletTransactionsFilterBlockchainInEnum>
+
+    /**
+     * Blockchain is not in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterBlockchainNotIn?: Array<TransactionsServiceListWalletTransactionsFilterBlockchainNotInEnum>
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterAssetSymbolEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterAssetSymbolNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterAssetSymbolContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterAssetSymbolStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterAssetSymbolEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterAssetSymbolIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterAssetSymbolNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterAssetSymbolIsNull?: boolean
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Equals
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterQtyEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterQtyNotEq?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterQtyIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterQtyNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterQtyIsNull?: boolean
+
+    /**
+     * Greater than
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterQtyGt?: string
+
+    /**
+     * Greater than or equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterQtyGte?: string
+
+    /**
+     * Less than
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterQtyLt?: string
+
+    /**
+     * Less than or equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterQtyLte?: string
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterOriginAddressEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterOriginAddressNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterOriginAddressContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterOriginAddressStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterOriginAddressEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterOriginAddressIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterOriginAddressNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterOriginAddressIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterDestinationAddressEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterDestinationAddressNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterDestinationAddressContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterDestinationAddressStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterDestinationAddressEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterDestinationAddressIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterDestinationAddressNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterDestinationAddressIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionHashEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionHashNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionHashContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionHashStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionHashEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionHashIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionHashNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTransactionHashIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterExternalIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterExternalIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterExternalIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterExternalIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterExternalIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterExternalIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterExternalIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterExternalIdIsNull?: boolean
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCorrelationIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCorrelationIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCorrelationIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCorrelationIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCorrelationIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCorrelationIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCorrelationIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterCorrelationIdIsNull?: boolean
+
+    /**
+     * Exact transaction type match
+     * @type {'DEPOSIT' | 'WITHDRAWAL' | 'WEB3_RAW' | 'WEB3_SIGN' | 'PASSKEY_RAW' | 'PASSKEY_SIGN' | 'PALISADE_TRANSFER' | 'PALISADE_RAW' | 'PALISADE_MANAGED' | 'PALISADE_SIGN_PLAINTEXT' | 'PALISADE_SWEEP'}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTypeEq?: TransactionsServiceListWalletTransactionsFilterTypeEqEnum
+
+    /**
+     * Exclude this transaction type
+     * @type {'DEPOSIT' | 'WITHDRAWAL' | 'WEB3_RAW' | 'WEB3_SIGN' | 'PASSKEY_RAW' | 'PASSKEY_SIGN' | 'PALISADE_TRANSFER' | 'PALISADE_RAW' | 'PALISADE_MANAGED' | 'PALISADE_SIGN_PLAINTEXT' | 'PALISADE_SWEEP'}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTypeNotEq?: TransactionsServiceListWalletTransactionsFilterTypeNotEqEnum
+
+    /**
+     * Transaction type is in this list
+     * @type {Array<'DEPOSIT' | 'WITHDRAWAL' | 'WEB3_RAW' | 'WEB3_SIGN' | 'PASSKEY_RAW' | 'PASSKEY_SIGN' | 'PALISADE_TRANSFER' | 'PALISADE_RAW' | 'PALISADE_MANAGED' | 'PALISADE_SIGN_PLAINTEXT' | 'PALISADE_SWEEP'>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTypeIn?: Array<TransactionsServiceListWalletTransactionsFilterTypeInEnum>
+
+    /**
+     * Transaction type is not in this list
+     * @type {Array<'DEPOSIT' | 'WITHDRAWAL' | 'WEB3_RAW' | 'WEB3_SIGN' | 'PASSKEY_RAW' | 'PASSKEY_SIGN' | 'PALISADE_TRANSFER' | 'PALISADE_RAW' | 'PALISADE_MANAGED' | 'PALISADE_SIGN_PLAINTEXT' | 'PALISADE_SWEEP'>}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly filterTypeNotIn?: Array<TransactionsServiceListWalletTransactionsFilterTypeNotInEnum>
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly paginationOrder?: TransactionsServiceListWalletTransactionsPaginationOrderEnum
+
+    /**
+     * Case-insensitive free-text search over transaction ID, transaction hash, external ID, correlation ID, asset symbol, origin address, and destination address.
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for transactionsServiceListWalletTransactions2 operation in TransactionsApi.
+ * @export
+ * @interface TransactionsApiTransactionsServiceListWalletTransactions2Request
+ */
+export interface TransactionsApiTransactionsServiceListWalletTransactions2Request {
+    /**
+     * The vault ID
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions2
+     */
+    readonly vaultId: string
+
+    /**
+     * The wallet ID
+     * @type {string}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions2
+     */
+    readonly walletId: string
+
+    /**
+     * 
+     * @type {TransactionsServiceListWalletTransactions2Request}
+     * @memberof TransactionsApiTransactionsServiceListWalletTransactions2
+     */
+    readonly transactionsServiceListWalletTransactions2Request: TransactionsServiceListWalletTransactions2Request
 }
 
 /**
@@ -1023,18 +3883,6 @@ export class TransactionsApi extends BaseAPI {
     }
 
     /**
-     * Get the complete freeze/unfreeze history for a transaction
-     * @summary Get freeze history for a transaction
-     * @param {TransactionsApiTransactionsServiceGetFreezeHistoryRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof TransactionsApi
-     */
-    public transactionsServiceGetFreezeHistory(requestParameters: TransactionsApiTransactionsServiceGetFreezeHistoryRequest, options?: RawAxiosRequestConfig) {
-        return TransactionsApiFp(this.configuration).transactionsServiceGetFreezeHistory(requestParameters.vaultId, requestParameters.walletId, requestParameters.transactionId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Get a transaction by ID
      * @summary Get a transaction
      * @param {TransactionsApiTransactionsServiceGetTransactionRequest} requestParameters Request parameters.
@@ -1047,7 +3895,31 @@ export class TransactionsApi extends BaseAPI {
     }
 
     /**
-     * List all transactions for a given wallet
+     * List organization transactions with optional filtering, search, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+     * @summary List transactions
+     * @param {TransactionsApiTransactionsServiceListTransactionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public transactionsServiceListTransactions(requestParameters: TransactionsApiTransactionsServiceListTransactionsRequest = {}, options?: RawAxiosRequestConfig) {
+        return TransactionsApiFp(this.configuration).transactionsServiceListTransactions(requestParameters.filterStatusEq, requestParameters.filterStatusNotEq, requestParameters.filterStatusIn, requestParameters.filterStatusNotIn, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterAssetSymbolEq, requestParameters.filterAssetSymbolNotEq, requestParameters.filterAssetSymbolContains, requestParameters.filterAssetSymbolStartsWith, requestParameters.filterAssetSymbolEndsWith, requestParameters.filterAssetSymbolIn, requestParameters.filterAssetSymbolNotIn, requestParameters.filterAssetSymbolIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterQtyEq, requestParameters.filterQtyNotEq, requestParameters.filterQtyIn, requestParameters.filterQtyNotIn, requestParameters.filterQtyIsNull, requestParameters.filterQtyGt, requestParameters.filterQtyGte, requestParameters.filterQtyLt, requestParameters.filterQtyLte, requestParameters.filterOriginAddressEq, requestParameters.filterOriginAddressNotEq, requestParameters.filterOriginAddressContains, requestParameters.filterOriginAddressStartsWith, requestParameters.filterOriginAddressEndsWith, requestParameters.filterOriginAddressIn, requestParameters.filterOriginAddressNotIn, requestParameters.filterOriginAddressIsNull, requestParameters.filterDestinationAddressEq, requestParameters.filterDestinationAddressNotEq, requestParameters.filterDestinationAddressContains, requestParameters.filterDestinationAddressStartsWith, requestParameters.filterDestinationAddressEndsWith, requestParameters.filterDestinationAddressIn, requestParameters.filterDestinationAddressNotIn, requestParameters.filterDestinationAddressIsNull, requestParameters.filterTransactionIdEq, requestParameters.filterTransactionIdNotEq, requestParameters.filterTransactionIdContains, requestParameters.filterTransactionIdStartsWith, requestParameters.filterTransactionIdEndsWith, requestParameters.filterTransactionIdIn, requestParameters.filterTransactionIdNotIn, requestParameters.filterTransactionIdIsNull, requestParameters.filterTransactionHashEq, requestParameters.filterTransactionHashNotEq, requestParameters.filterTransactionHashContains, requestParameters.filterTransactionHashStartsWith, requestParameters.filterTransactionHashEndsWith, requestParameters.filterTransactionHashIn, requestParameters.filterTransactionHashNotIn, requestParameters.filterTransactionHashIsNull, requestParameters.filterExternalIdEq, requestParameters.filterExternalIdNotEq, requestParameters.filterExternalIdContains, requestParameters.filterExternalIdStartsWith, requestParameters.filterExternalIdEndsWith, requestParameters.filterExternalIdIn, requestParameters.filterExternalIdNotIn, requestParameters.filterExternalIdIsNull, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.filterCorrelationIdEq, requestParameters.filterCorrelationIdNotEq, requestParameters.filterCorrelationIdContains, requestParameters.filterCorrelationIdStartsWith, requestParameters.filterCorrelationIdEndsWith, requestParameters.filterCorrelationIdIn, requestParameters.filterCorrelationIdNotIn, requestParameters.filterCorrelationIdIsNull, requestParameters.filterTypeEq, requestParameters.filterTypeNotEq, requestParameters.filterTypeIn, requestParameters.filterTypeNotIn, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List organization transactions with optional filtering, search, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+     * @summary List transactions
+     * @param {TransactionsApiTransactionsServiceListTransactions2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public transactionsServiceListTransactions2(requestParameters: TransactionsApiTransactionsServiceListTransactions2Request, options?: RawAxiosRequestConfig) {
+        return TransactionsApiFp(this.configuration).transactionsServiceListTransactions2(requestParameters.v2ListTransactionsRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List wallet transactions with optional filtering, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
      * @summary List wallet transactions
      * @param {TransactionsApiTransactionsServiceListWalletTransactionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1055,7 +3927,19 @@ export class TransactionsApi extends BaseAPI {
      * @memberof TransactionsApi
      */
     public transactionsServiceListWalletTransactions(requestParameters: TransactionsApiTransactionsServiceListWalletTransactionsRequest, options?: RawAxiosRequestConfig) {
-        return TransactionsApiFp(this.configuration).transactionsServiceListWalletTransactions(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.correlationId, options).then((request) => request(this.axios, this.basePath));
+        return TransactionsApiFp(this.configuration).transactionsServiceListWalletTransactions(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.correlationId, requestParameters.filterStatusEq, requestParameters.filterStatusNotEq, requestParameters.filterStatusIn, requestParameters.filterStatusNotIn, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterAssetSymbolEq, requestParameters.filterAssetSymbolNotEq, requestParameters.filterAssetSymbolContains, requestParameters.filterAssetSymbolStartsWith, requestParameters.filterAssetSymbolEndsWith, requestParameters.filterAssetSymbolIn, requestParameters.filterAssetSymbolNotIn, requestParameters.filterAssetSymbolIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterQtyEq, requestParameters.filterQtyNotEq, requestParameters.filterQtyIn, requestParameters.filterQtyNotIn, requestParameters.filterQtyIsNull, requestParameters.filterQtyGt, requestParameters.filterQtyGte, requestParameters.filterQtyLt, requestParameters.filterQtyLte, requestParameters.filterOriginAddressEq, requestParameters.filterOriginAddressNotEq, requestParameters.filterOriginAddressContains, requestParameters.filterOriginAddressStartsWith, requestParameters.filterOriginAddressEndsWith, requestParameters.filterOriginAddressIn, requestParameters.filterOriginAddressNotIn, requestParameters.filterOriginAddressIsNull, requestParameters.filterDestinationAddressEq, requestParameters.filterDestinationAddressNotEq, requestParameters.filterDestinationAddressContains, requestParameters.filterDestinationAddressStartsWith, requestParameters.filterDestinationAddressEndsWith, requestParameters.filterDestinationAddressIn, requestParameters.filterDestinationAddressNotIn, requestParameters.filterDestinationAddressIsNull, requestParameters.filterTransactionIdEq, requestParameters.filterTransactionIdNotEq, requestParameters.filterTransactionIdContains, requestParameters.filterTransactionIdStartsWith, requestParameters.filterTransactionIdEndsWith, requestParameters.filterTransactionIdIn, requestParameters.filterTransactionIdNotIn, requestParameters.filterTransactionIdIsNull, requestParameters.filterTransactionHashEq, requestParameters.filterTransactionHashNotEq, requestParameters.filterTransactionHashContains, requestParameters.filterTransactionHashStartsWith, requestParameters.filterTransactionHashEndsWith, requestParameters.filterTransactionHashIn, requestParameters.filterTransactionHashNotIn, requestParameters.filterTransactionHashIsNull, requestParameters.filterExternalIdEq, requestParameters.filterExternalIdNotEq, requestParameters.filterExternalIdContains, requestParameters.filterExternalIdStartsWith, requestParameters.filterExternalIdEndsWith, requestParameters.filterExternalIdIn, requestParameters.filterExternalIdNotIn, requestParameters.filterExternalIdIsNull, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.filterCorrelationIdEq, requestParameters.filterCorrelationIdNotEq, requestParameters.filterCorrelationIdContains, requestParameters.filterCorrelationIdStartsWith, requestParameters.filterCorrelationIdEndsWith, requestParameters.filterCorrelationIdIn, requestParameters.filterCorrelationIdNotIn, requestParameters.filterCorrelationIdIsNull, requestParameters.filterTypeEq, requestParameters.filterTypeNotEq, requestParameters.filterTypeIn, requestParameters.filterTypeNotIn, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List wallet transactions with optional filtering, sorting, and pagination. Supports both GET (bookmarkable, simple queries) and POST :list (complex filter objects as a JSON body).
+     * @summary List wallet transactions
+     * @param {TransactionsApiTransactionsServiceListWalletTransactions2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public transactionsServiceListWalletTransactions2(requestParameters: TransactionsApiTransactionsServiceListWalletTransactions2Request, options?: RawAxiosRequestConfig) {
+        return TransactionsApiFp(this.configuration).transactionsServiceListWalletTransactions2(requestParameters.vaultId, requestParameters.walletId, requestParameters.transactionsServiceListWalletTransactions2Request, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1107,3 +3991,467 @@ export class TransactionsApi extends BaseAPI {
     }
 }
 
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterStatusEqEnum = {
+    Requested: 'REQUESTED',
+    PolicyCheckPending: 'POLICY_CHECK_PENDING',
+    PolicyCheckPassed: 'POLICY_CHECK_PASSED',
+    ApprovalCheckPending: 'APPROVAL_CHECK_PENDING',
+    ApprovalCheckPassed: 'APPROVAL_CHECK_PASSED',
+    CompilationPending: 'COMPILATION_PENDING',
+    Compiled: 'COMPILED',
+    SignaturePending: 'SIGNATURE_PENDING',
+    Signed: 'SIGNED',
+    PublishPending: 'PUBLISH_PENDING',
+    Published: 'PUBLISHED',
+    ConfirmationPending: 'CONFIRMATION_PENDING',
+    Confirmed: 'CONFIRMED',
+    Rejected: 'REJECTED',
+    Failed: 'FAILED'
+} as const;
+export type TransactionsServiceListTransactionsFilterStatusEqEnum = typeof TransactionsServiceListTransactionsFilterStatusEqEnum[keyof typeof TransactionsServiceListTransactionsFilterStatusEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterStatusNotEqEnum = {
+    Requested: 'REQUESTED',
+    PolicyCheckPending: 'POLICY_CHECK_PENDING',
+    PolicyCheckPassed: 'POLICY_CHECK_PASSED',
+    ApprovalCheckPending: 'APPROVAL_CHECK_PENDING',
+    ApprovalCheckPassed: 'APPROVAL_CHECK_PASSED',
+    CompilationPending: 'COMPILATION_PENDING',
+    Compiled: 'COMPILED',
+    SignaturePending: 'SIGNATURE_PENDING',
+    Signed: 'SIGNED',
+    PublishPending: 'PUBLISH_PENDING',
+    Published: 'PUBLISHED',
+    ConfirmationPending: 'CONFIRMATION_PENDING',
+    Confirmed: 'CONFIRMED',
+    Rejected: 'REJECTED',
+    Failed: 'FAILED'
+} as const;
+export type TransactionsServiceListTransactionsFilterStatusNotEqEnum = typeof TransactionsServiceListTransactionsFilterStatusNotEqEnum[keyof typeof TransactionsServiceListTransactionsFilterStatusNotEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterStatusInEnum = {
+    Requested: 'REQUESTED',
+    PolicyCheckPending: 'POLICY_CHECK_PENDING',
+    PolicyCheckPassed: 'POLICY_CHECK_PASSED',
+    ApprovalCheckPending: 'APPROVAL_CHECK_PENDING',
+    ApprovalCheckPassed: 'APPROVAL_CHECK_PASSED',
+    CompilationPending: 'COMPILATION_PENDING',
+    Compiled: 'COMPILED',
+    SignaturePending: 'SIGNATURE_PENDING',
+    Signed: 'SIGNED',
+    PublishPending: 'PUBLISH_PENDING',
+    Published: 'PUBLISHED',
+    ConfirmationPending: 'CONFIRMATION_PENDING',
+    Confirmed: 'CONFIRMED',
+    Rejected: 'REJECTED',
+    Failed: 'FAILED'
+} as const;
+export type TransactionsServiceListTransactionsFilterStatusInEnum = typeof TransactionsServiceListTransactionsFilterStatusInEnum[keyof typeof TransactionsServiceListTransactionsFilterStatusInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterStatusNotInEnum = {
+    Requested: 'REQUESTED',
+    PolicyCheckPending: 'POLICY_CHECK_PENDING',
+    PolicyCheckPassed: 'POLICY_CHECK_PASSED',
+    ApprovalCheckPending: 'APPROVAL_CHECK_PENDING',
+    ApprovalCheckPassed: 'APPROVAL_CHECK_PASSED',
+    CompilationPending: 'COMPILATION_PENDING',
+    Compiled: 'COMPILED',
+    SignaturePending: 'SIGNATURE_PENDING',
+    Signed: 'SIGNED',
+    PublishPending: 'PUBLISH_PENDING',
+    Published: 'PUBLISHED',
+    ConfirmationPending: 'CONFIRMATION_PENDING',
+    Confirmed: 'CONFIRMED',
+    Rejected: 'REJECTED',
+    Failed: 'FAILED'
+} as const;
+export type TransactionsServiceListTransactionsFilterStatusNotInEnum = typeof TransactionsServiceListTransactionsFilterStatusNotInEnum[keyof typeof TransactionsServiceListTransactionsFilterStatusNotInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterBlockchainEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type TransactionsServiceListTransactionsFilterBlockchainEqEnum = typeof TransactionsServiceListTransactionsFilterBlockchainEqEnum[keyof typeof TransactionsServiceListTransactionsFilterBlockchainEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterBlockchainNotEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type TransactionsServiceListTransactionsFilterBlockchainNotEqEnum = typeof TransactionsServiceListTransactionsFilterBlockchainNotEqEnum[keyof typeof TransactionsServiceListTransactionsFilterBlockchainNotEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterBlockchainInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type TransactionsServiceListTransactionsFilterBlockchainInEnum = typeof TransactionsServiceListTransactionsFilterBlockchainInEnum[keyof typeof TransactionsServiceListTransactionsFilterBlockchainInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterBlockchainNotInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type TransactionsServiceListTransactionsFilterBlockchainNotInEnum = typeof TransactionsServiceListTransactionsFilterBlockchainNotInEnum[keyof typeof TransactionsServiceListTransactionsFilterBlockchainNotInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterTypeEqEnum = {
+    Deposit: 'DEPOSIT',
+    Withdrawal: 'WITHDRAWAL',
+    Web3Raw: 'WEB3_RAW',
+    Web3Sign: 'WEB3_SIGN',
+    PasskeyRaw: 'PASSKEY_RAW',
+    PasskeySign: 'PASSKEY_SIGN',
+    PalisadeTransfer: 'PALISADE_TRANSFER',
+    PalisadeRaw: 'PALISADE_RAW',
+    PalisadeManaged: 'PALISADE_MANAGED',
+    PalisadeSignPlaintext: 'PALISADE_SIGN_PLAINTEXT',
+    PalisadeSweep: 'PALISADE_SWEEP'
+} as const;
+export type TransactionsServiceListTransactionsFilterTypeEqEnum = typeof TransactionsServiceListTransactionsFilterTypeEqEnum[keyof typeof TransactionsServiceListTransactionsFilterTypeEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterTypeNotEqEnum = {
+    Deposit: 'DEPOSIT',
+    Withdrawal: 'WITHDRAWAL',
+    Web3Raw: 'WEB3_RAW',
+    Web3Sign: 'WEB3_SIGN',
+    PasskeyRaw: 'PASSKEY_RAW',
+    PasskeySign: 'PASSKEY_SIGN',
+    PalisadeTransfer: 'PALISADE_TRANSFER',
+    PalisadeRaw: 'PALISADE_RAW',
+    PalisadeManaged: 'PALISADE_MANAGED',
+    PalisadeSignPlaintext: 'PALISADE_SIGN_PLAINTEXT',
+    PalisadeSweep: 'PALISADE_SWEEP'
+} as const;
+export type TransactionsServiceListTransactionsFilterTypeNotEqEnum = typeof TransactionsServiceListTransactionsFilterTypeNotEqEnum[keyof typeof TransactionsServiceListTransactionsFilterTypeNotEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterTypeInEnum = {
+    Deposit: 'DEPOSIT',
+    Withdrawal: 'WITHDRAWAL',
+    Web3Raw: 'WEB3_RAW',
+    Web3Sign: 'WEB3_SIGN',
+    PasskeyRaw: 'PASSKEY_RAW',
+    PasskeySign: 'PASSKEY_SIGN',
+    PalisadeTransfer: 'PALISADE_TRANSFER',
+    PalisadeRaw: 'PALISADE_RAW',
+    PalisadeManaged: 'PALISADE_MANAGED',
+    PalisadeSignPlaintext: 'PALISADE_SIGN_PLAINTEXT',
+    PalisadeSweep: 'PALISADE_SWEEP'
+} as const;
+export type TransactionsServiceListTransactionsFilterTypeInEnum = typeof TransactionsServiceListTransactionsFilterTypeInEnum[keyof typeof TransactionsServiceListTransactionsFilterTypeInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsFilterTypeNotInEnum = {
+    Deposit: 'DEPOSIT',
+    Withdrawal: 'WITHDRAWAL',
+    Web3Raw: 'WEB3_RAW',
+    Web3Sign: 'WEB3_SIGN',
+    PasskeyRaw: 'PASSKEY_RAW',
+    PasskeySign: 'PASSKEY_SIGN',
+    PalisadeTransfer: 'PALISADE_TRANSFER',
+    PalisadeRaw: 'PALISADE_RAW',
+    PalisadeManaged: 'PALISADE_MANAGED',
+    PalisadeSignPlaintext: 'PALISADE_SIGN_PLAINTEXT',
+    PalisadeSweep: 'PALISADE_SWEEP'
+} as const;
+export type TransactionsServiceListTransactionsFilterTypeNotInEnum = typeof TransactionsServiceListTransactionsFilterTypeNotInEnum[keyof typeof TransactionsServiceListTransactionsFilterTypeNotInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListTransactionsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type TransactionsServiceListTransactionsPaginationOrderEnum = typeof TransactionsServiceListTransactionsPaginationOrderEnum[keyof typeof TransactionsServiceListTransactionsPaginationOrderEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterStatusEqEnum = {
+    Requested: 'REQUESTED',
+    PolicyCheckPending: 'POLICY_CHECK_PENDING',
+    PolicyCheckPassed: 'POLICY_CHECK_PASSED',
+    ApprovalCheckPending: 'APPROVAL_CHECK_PENDING',
+    ApprovalCheckPassed: 'APPROVAL_CHECK_PASSED',
+    CompilationPending: 'COMPILATION_PENDING',
+    Compiled: 'COMPILED',
+    SignaturePending: 'SIGNATURE_PENDING',
+    Signed: 'SIGNED',
+    PublishPending: 'PUBLISH_PENDING',
+    Published: 'PUBLISHED',
+    ConfirmationPending: 'CONFIRMATION_PENDING',
+    Confirmed: 'CONFIRMED',
+    Rejected: 'REJECTED',
+    Failed: 'FAILED'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterStatusEqEnum = typeof TransactionsServiceListWalletTransactionsFilterStatusEqEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterStatusEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterStatusNotEqEnum = {
+    Requested: 'REQUESTED',
+    PolicyCheckPending: 'POLICY_CHECK_PENDING',
+    PolicyCheckPassed: 'POLICY_CHECK_PASSED',
+    ApprovalCheckPending: 'APPROVAL_CHECK_PENDING',
+    ApprovalCheckPassed: 'APPROVAL_CHECK_PASSED',
+    CompilationPending: 'COMPILATION_PENDING',
+    Compiled: 'COMPILED',
+    SignaturePending: 'SIGNATURE_PENDING',
+    Signed: 'SIGNED',
+    PublishPending: 'PUBLISH_PENDING',
+    Published: 'PUBLISHED',
+    ConfirmationPending: 'CONFIRMATION_PENDING',
+    Confirmed: 'CONFIRMED',
+    Rejected: 'REJECTED',
+    Failed: 'FAILED'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterStatusNotEqEnum = typeof TransactionsServiceListWalletTransactionsFilterStatusNotEqEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterStatusNotEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterStatusInEnum = {
+    Requested: 'REQUESTED',
+    PolicyCheckPending: 'POLICY_CHECK_PENDING',
+    PolicyCheckPassed: 'POLICY_CHECK_PASSED',
+    ApprovalCheckPending: 'APPROVAL_CHECK_PENDING',
+    ApprovalCheckPassed: 'APPROVAL_CHECK_PASSED',
+    CompilationPending: 'COMPILATION_PENDING',
+    Compiled: 'COMPILED',
+    SignaturePending: 'SIGNATURE_PENDING',
+    Signed: 'SIGNED',
+    PublishPending: 'PUBLISH_PENDING',
+    Published: 'PUBLISHED',
+    ConfirmationPending: 'CONFIRMATION_PENDING',
+    Confirmed: 'CONFIRMED',
+    Rejected: 'REJECTED',
+    Failed: 'FAILED'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterStatusInEnum = typeof TransactionsServiceListWalletTransactionsFilterStatusInEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterStatusInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterStatusNotInEnum = {
+    Requested: 'REQUESTED',
+    PolicyCheckPending: 'POLICY_CHECK_PENDING',
+    PolicyCheckPassed: 'POLICY_CHECK_PASSED',
+    ApprovalCheckPending: 'APPROVAL_CHECK_PENDING',
+    ApprovalCheckPassed: 'APPROVAL_CHECK_PASSED',
+    CompilationPending: 'COMPILATION_PENDING',
+    Compiled: 'COMPILED',
+    SignaturePending: 'SIGNATURE_PENDING',
+    Signed: 'SIGNED',
+    PublishPending: 'PUBLISH_PENDING',
+    Published: 'PUBLISHED',
+    ConfirmationPending: 'CONFIRMATION_PENDING',
+    Confirmed: 'CONFIRMED',
+    Rejected: 'REJECTED',
+    Failed: 'FAILED'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterStatusNotInEnum = typeof TransactionsServiceListWalletTransactionsFilterStatusNotInEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterStatusNotInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterBlockchainEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterBlockchainEqEnum = typeof TransactionsServiceListWalletTransactionsFilterBlockchainEqEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterBlockchainEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterBlockchainNotEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterBlockchainNotEqEnum = typeof TransactionsServiceListWalletTransactionsFilterBlockchainNotEqEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterBlockchainNotEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterBlockchainInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterBlockchainInEnum = typeof TransactionsServiceListWalletTransactionsFilterBlockchainInEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterBlockchainInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterBlockchainNotInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterBlockchainNotInEnum = typeof TransactionsServiceListWalletTransactionsFilterBlockchainNotInEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterBlockchainNotInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterTypeEqEnum = {
+    Deposit: 'DEPOSIT',
+    Withdrawal: 'WITHDRAWAL',
+    Web3Raw: 'WEB3_RAW',
+    Web3Sign: 'WEB3_SIGN',
+    PasskeyRaw: 'PASSKEY_RAW',
+    PasskeySign: 'PASSKEY_SIGN',
+    PalisadeTransfer: 'PALISADE_TRANSFER',
+    PalisadeRaw: 'PALISADE_RAW',
+    PalisadeManaged: 'PALISADE_MANAGED',
+    PalisadeSignPlaintext: 'PALISADE_SIGN_PLAINTEXT',
+    PalisadeSweep: 'PALISADE_SWEEP'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterTypeEqEnum = typeof TransactionsServiceListWalletTransactionsFilterTypeEqEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterTypeEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterTypeNotEqEnum = {
+    Deposit: 'DEPOSIT',
+    Withdrawal: 'WITHDRAWAL',
+    Web3Raw: 'WEB3_RAW',
+    Web3Sign: 'WEB3_SIGN',
+    PasskeyRaw: 'PASSKEY_RAW',
+    PasskeySign: 'PASSKEY_SIGN',
+    PalisadeTransfer: 'PALISADE_TRANSFER',
+    PalisadeRaw: 'PALISADE_RAW',
+    PalisadeManaged: 'PALISADE_MANAGED',
+    PalisadeSignPlaintext: 'PALISADE_SIGN_PLAINTEXT',
+    PalisadeSweep: 'PALISADE_SWEEP'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterTypeNotEqEnum = typeof TransactionsServiceListWalletTransactionsFilterTypeNotEqEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterTypeNotEqEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterTypeInEnum = {
+    Deposit: 'DEPOSIT',
+    Withdrawal: 'WITHDRAWAL',
+    Web3Raw: 'WEB3_RAW',
+    Web3Sign: 'WEB3_SIGN',
+    PasskeyRaw: 'PASSKEY_RAW',
+    PasskeySign: 'PASSKEY_SIGN',
+    PalisadeTransfer: 'PALISADE_TRANSFER',
+    PalisadeRaw: 'PALISADE_RAW',
+    PalisadeManaged: 'PALISADE_MANAGED',
+    PalisadeSignPlaintext: 'PALISADE_SIGN_PLAINTEXT',
+    PalisadeSweep: 'PALISADE_SWEEP'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterTypeInEnum = typeof TransactionsServiceListWalletTransactionsFilterTypeInEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterTypeInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsFilterTypeNotInEnum = {
+    Deposit: 'DEPOSIT',
+    Withdrawal: 'WITHDRAWAL',
+    Web3Raw: 'WEB3_RAW',
+    Web3Sign: 'WEB3_SIGN',
+    PasskeyRaw: 'PASSKEY_RAW',
+    PasskeySign: 'PASSKEY_SIGN',
+    PalisadeTransfer: 'PALISADE_TRANSFER',
+    PalisadeRaw: 'PALISADE_RAW',
+    PalisadeManaged: 'PALISADE_MANAGED',
+    PalisadeSignPlaintext: 'PALISADE_SIGN_PLAINTEXT',
+    PalisadeSweep: 'PALISADE_SWEEP'
+} as const;
+export type TransactionsServiceListWalletTransactionsFilterTypeNotInEnum = typeof TransactionsServiceListWalletTransactionsFilterTypeNotInEnum[keyof typeof TransactionsServiceListWalletTransactionsFilterTypeNotInEnum];
+/**
+ * @export
+ */
+export const TransactionsServiceListWalletTransactionsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type TransactionsServiceListWalletTransactionsPaginationOrderEnum = typeof TransactionsServiceListWalletTransactionsPaginationOrderEnum[keyof typeof TransactionsServiceListWalletTransactionsPaginationOrderEnum];

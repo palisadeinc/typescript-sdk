@@ -5,11 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | [**V2IntFilter**](V2IntFilter.md) |  | [optional] [default to undefined]
-**name** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
-**chainId** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
-**checksumType** | [**V2IntFilter**](V2IntFilter.md) |  | [optional] [default to undefined]
-**chain** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
+**eq** | [**V2Blockchain**](V2Blockchain.md) |  | [optional] [default to undefined]
+**notEq** | [**V2Blockchain**](V2Blockchain.md) |  | [optional] [default to undefined]
+**_in** | [**Array&lt;V2Blockchain&gt;**](V2Blockchain.md) | Blockchain is in this list | [optional] [default to undefined]
+**notIn** | [**Array&lt;V2Blockchain&gt;**](V2Blockchain.md) | Blockchain is not in this list | [optional] [default to undefined]
 
 ## Example
 
@@ -17,11 +16,10 @@ Name | Type | Description | Notes
 import { V2BlockchainFilter } from '@palisade-inc/typescript-sdk';
 
 const instance: V2BlockchainFilter = {
-    status,
-    name,
-    chainId,
-    checksumType,
-    chain,
+    eq,
+    notEq,
+    _in,
+    notIn,
 };
 ```
 

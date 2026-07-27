@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **users** | [**Array&lt;V2User&gt;**](V2User.md) |  | [optional] [default to undefined]
+**filter** | [**V2FilterResponse**](V2FilterResponse.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -14,6 +15,7 @@ import { V2ListUsersResponse } from '@palisade-inc/typescript-sdk';
 
 const instance: V2ListUsersResponse = {
     users,
+    filter,
 };
 ```
 

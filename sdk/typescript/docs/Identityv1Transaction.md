@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **canonicalSignature** | **string** |  | [optional] [default to undefined]
 **signedTransaction** | **string** |  | [optional] [default to undefined]
 **signOnly** | **boolean** |  | [optional] [default to undefined]
+**reasons** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -30,6 +31,7 @@ const instance: Identityv1Transaction = {
     canonicalSignature,
     signedTransaction,
     signOnly,
+    reasons,
 };
 ```
 

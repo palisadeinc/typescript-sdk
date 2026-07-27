@@ -18,6 +18,9 @@
 import type { V2Blockchain } from './v2-blockchain';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2BlockchainAddressSpace } from './v2-blockchain-address-space';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2BlockchainStatus } from './v2-blockchain-status';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -161,6 +164,24 @@ export interface V2BlockchainInfo {
      * @memberof V2BlockchainInfo
      */
     'confirmationBlocks'?: number;
+    /**
+     * 
+     * @type {V2BlockchainAddressSpace}
+     * @memberof V2BlockchainInfo
+     */
+    'addressSpace'?: V2BlockchainAddressSpace;
+    /**
+     * Whether this blockchain is served by connector-gateway
+     * @type {boolean}
+     * @memberof V2BlockchainInfo
+     */
+    'supportsConnectorGateway'?: boolean;
+    /**
+     * Public URL for the blockchain icon
+     * @type {string}
+     * @memberof V2BlockchainInfo
+     */
+    'iconUrl'?: string;
 }
 
 

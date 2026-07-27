@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **streamName** | **string** | Firehose stream name | [default to undefined]
 **region** | **string** | Firehose region | [default to undefined]
 **assumeRoleArn** | **string** | ARN of the role for the Palisade auditor to assume for Firehose access. Must have &#x60;firehose:PutRecordBatch&#x60; permissions on the stream. | [default to undefined]
-**status** | [**V2FirehoseConfigurationStatus**](V2FirehoseConfigurationStatus.md) |  | [optional] [default to undefined]
+**status** | [**V2FirehoseConfigurationStatus**](V2FirehoseConfigurationStatus.md) |  | [default to undefined]
 
 ## Example
 

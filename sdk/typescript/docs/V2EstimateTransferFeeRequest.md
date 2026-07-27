@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **contract** | **string** | The contract/issuing address | [optional] [default to undefined]
 **symbol** | **string** | The asset symbol | [default to undefined]
 **originAddress** | **string** | The origin address | [default to undefined]
+**destinationAddress** | **string** | Optional destination address. When provided, allows for more accurate fee estimation on chains where transfer costs vary based on recipient state (e.g., TRON, Solana). | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +21,7 @@ const instance: V2EstimateTransferFeeRequest = {
     contract,
     symbol,
     originAddress,
+    destinationAddress,
 };
 ```
 

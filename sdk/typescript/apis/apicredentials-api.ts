@@ -38,6 +38,10 @@ import type { V2ExchangeCredentialRequest } from '../models';
 // @ts-ignore
 import type { V2ExchangeCredentialResponse } from '../models';
 // @ts-ignore
+import type { V2ListCredentialsRequest } from '../models';
+// @ts-ignore
+import type { V2ListCredentialsResponse } from '../models';
+// @ts-ignore
 import type { V2ListVariantsResponse } from '../models';
 /**
  * APICredentialsApi - axios parameter creator
@@ -267,10 +271,71 @@ export const APICredentialsApiAxiosParamCreator = function (configuration?: Conf
         /**
          * List all credentials
          * @summary List all credentials
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {CredentialServiceListCredentialsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {string} [filterClientIdEq] Exact match
+         * @param {string} [filterClientIdNotEq] Not equal to
+         * @param {string} [filterClientIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterClientIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterClientIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterClientIdIn] Value is in the list
+         * @param {Array<string>} [filterClientIdNotIn] Value is not in the list
+         * @param {boolean} [filterClientIdIsNull] Check if field is null
+         * @param {CredentialServiceListCredentialsFilterCategoryEnum} [filterCategory] Filter by credential category
+         * @param {CredentialServiceListCredentialsFilterStatusEnum} [filterStatus] Filter by credential status
+         * @param {boolean} [filterActiveEq] Equals
+         * @param {boolean} [filterActiveIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over non-secret credential metadata: ID, name, description, and client ID.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        credentialServiceListCredentials: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        credentialServiceListCredentials: async (paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: CredentialServiceListCredentialsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterClientIdEq?: string, filterClientIdNotEq?: string, filterClientIdContains?: string, filterClientIdStartsWith?: string, filterClientIdEndsWith?: string, filterClientIdIn?: Array<string>, filterClientIdNotIn?: Array<string>, filterClientIdIsNull?: boolean, filterCategory?: CredentialServiceListCredentialsFilterCategoryEnum, filterStatus?: CredentialServiceListCredentialsFilterStatusEnum, filterActiveEq?: boolean, filterActiveIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/credentials`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -286,11 +351,326 @@ export const APICredentialsApiAxiosParamCreator = function (configuration?: Conf
             // authentication TokenAuth required
             await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterNameEq !== undefined) {
+                localVarQueryParameter['filter.name.eq'] = filterNameEq;
+            }
+
+            if (filterNameNotEq !== undefined) {
+                localVarQueryParameter['filter.name.notEq'] = filterNameNotEq;
+            }
+
+            if (filterNameContains !== undefined) {
+                localVarQueryParameter['filter.name.contains'] = filterNameContains;
+            }
+
+            if (filterNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.name.startsWith'] = filterNameStartsWith;
+            }
+
+            if (filterNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.name.endsWith'] = filterNameEndsWith;
+            }
+
+            if (filterNameIn) {
+                localVarQueryParameter['filter.name.in'] = filterNameIn;
+            }
+
+            if (filterNameNotIn) {
+                localVarQueryParameter['filter.name.notIn'] = filterNameNotIn;
+            }
+
+            if (filterNameIsNull !== undefined) {
+                localVarQueryParameter['filter.name.isNull'] = filterNameIsNull;
+            }
+
+            if (filterDescriptionEq !== undefined) {
+                localVarQueryParameter['filter.description.eq'] = filterDescriptionEq;
+            }
+
+            if (filterDescriptionNotEq !== undefined) {
+                localVarQueryParameter['filter.description.notEq'] = filterDescriptionNotEq;
+            }
+
+            if (filterDescriptionContains !== undefined) {
+                localVarQueryParameter['filter.description.contains'] = filterDescriptionContains;
+            }
+
+            if (filterDescriptionStartsWith !== undefined) {
+                localVarQueryParameter['filter.description.startsWith'] = filterDescriptionStartsWith;
+            }
+
+            if (filterDescriptionEndsWith !== undefined) {
+                localVarQueryParameter['filter.description.endsWith'] = filterDescriptionEndsWith;
+            }
+
+            if (filterDescriptionIn) {
+                localVarQueryParameter['filter.description.in'] = filterDescriptionIn;
+            }
+
+            if (filterDescriptionNotIn) {
+                localVarQueryParameter['filter.description.notIn'] = filterDescriptionNotIn;
+            }
+
+            if (filterDescriptionIsNull !== undefined) {
+                localVarQueryParameter['filter.description.isNull'] = filterDescriptionIsNull;
+            }
+
+            if (filterClientIdEq !== undefined) {
+                localVarQueryParameter['filter.clientId.eq'] = filterClientIdEq;
+            }
+
+            if (filterClientIdNotEq !== undefined) {
+                localVarQueryParameter['filter.clientId.notEq'] = filterClientIdNotEq;
+            }
+
+            if (filterClientIdContains !== undefined) {
+                localVarQueryParameter['filter.clientId.contains'] = filterClientIdContains;
+            }
+
+            if (filterClientIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.clientId.startsWith'] = filterClientIdStartsWith;
+            }
+
+            if (filterClientIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.clientId.endsWith'] = filterClientIdEndsWith;
+            }
+
+            if (filterClientIdIn) {
+                localVarQueryParameter['filter.clientId.in'] = filterClientIdIn;
+            }
+
+            if (filterClientIdNotIn) {
+                localVarQueryParameter['filter.clientId.notIn'] = filterClientIdNotIn;
+            }
+
+            if (filterClientIdIsNull !== undefined) {
+                localVarQueryParameter['filter.clientId.isNull'] = filterClientIdIsNull;
+            }
+
+            if (filterCategory !== undefined) {
+                localVarQueryParameter['filter.category'] = filterCategory;
+            }
+
+            if (filterStatus !== undefined) {
+                localVarQueryParameter['filter.status'] = filterStatus;
+            }
+
+            if (filterActiveEq !== undefined) {
+                localVarQueryParameter['filter.active.eq'] = filterActiveEq;
+            }
+
+            if (filterActiveIsNull !== undefined) {
+                localVarQueryParameter['filter.active.isNull'] = filterActiveIsNull;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List all credentials
+         * @summary List all credentials
+         * @param {V2ListCredentialsRequest} v2ListCredentialsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        credentialServiceListCredentials2: async (v2ListCredentialsRequest: V2ListCredentialsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListCredentialsRequest' is not null or undefined
+            assertParamExists('credentialServiceListCredentials2', 'v2ListCredentialsRequest', v2ListCredentialsRequest)
+            const localVarPath = `/v2/credentials:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListCredentialsRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -506,13 +886,87 @@ export const APICredentialsApiFp = function(configuration?: Configuration) {
         /**
          * List all credentials
          * @summary List all credentials
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {CredentialServiceListCredentialsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {string} [filterClientIdEq] Exact match
+         * @param {string} [filterClientIdNotEq] Not equal to
+         * @param {string} [filterClientIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterClientIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterClientIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterClientIdIn] Value is in the list
+         * @param {Array<string>} [filterClientIdNotIn] Value is not in the list
+         * @param {boolean} [filterClientIdIsNull] Check if field is null
+         * @param {CredentialServiceListCredentialsFilterCategoryEnum} [filterCategory] Filter by credential category
+         * @param {CredentialServiceListCredentialsFilterStatusEnum} [filterStatus] Filter by credential status
+         * @param {boolean} [filterActiveEq] Equals
+         * @param {boolean} [filterActiveIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over non-secret credential metadata: ID, name, description, and client ID.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async credentialServiceListCredentials(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<V2Credential>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.credentialServiceListCredentials(options);
+        async credentialServiceListCredentials(paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: CredentialServiceListCredentialsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterClientIdEq?: string, filterClientIdNotEq?: string, filterClientIdContains?: string, filterClientIdStartsWith?: string, filterClientIdEndsWith?: string, filterClientIdIn?: Array<string>, filterClientIdNotIn?: Array<string>, filterClientIdIsNull?: boolean, filterCategory?: CredentialServiceListCredentialsFilterCategoryEnum, filterStatus?: CredentialServiceListCredentialsFilterStatusEnum, filterActiveEq?: boolean, filterActiveIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListCredentialsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.credentialServiceListCredentials(paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterNameEq, filterNameNotEq, filterNameContains, filterNameStartsWith, filterNameEndsWith, filterNameIn, filterNameNotIn, filterNameIsNull, filterDescriptionEq, filterDescriptionNotEq, filterDescriptionContains, filterDescriptionStartsWith, filterDescriptionEndsWith, filterDescriptionIn, filterDescriptionNotIn, filterDescriptionIsNull, filterClientIdEq, filterClientIdNotEq, filterClientIdContains, filterClientIdStartsWith, filterClientIdEndsWith, filterClientIdIn, filterClientIdNotIn, filterClientIdIsNull, filterCategory, filterStatus, filterActiveEq, filterActiveIsNull, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['APICredentialsApi.credentialServiceListCredentials']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all credentials
+         * @summary List all credentials
+         * @param {V2ListCredentialsRequest} v2ListCredentialsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async credentialServiceListCredentials2(v2ListCredentialsRequest: V2ListCredentialsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListCredentialsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.credentialServiceListCredentials2(v2ListCredentialsRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['APICredentialsApi.credentialServiceListCredentials2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -627,11 +1081,22 @@ export const APICredentialsApiFactory = function (configuration?: Configuration,
         /**
          * List all credentials
          * @summary List all credentials
+         * @param {APICredentialsApiCredentialServiceListCredentialsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        credentialServiceListCredentials(options?: RawAxiosRequestConfig): AxiosPromise<Array<V2Credential>> {
-            return localVarFp.credentialServiceListCredentials(options).then((request) => request(axios, basePath));
+        credentialServiceListCredentials(requestParameters: APICredentialsApiCredentialServiceListCredentialsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListCredentialsResponse> {
+            return localVarFp.credentialServiceListCredentials(requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterClientIdEq, requestParameters.filterClientIdNotEq, requestParameters.filterClientIdContains, requestParameters.filterClientIdStartsWith, requestParameters.filterClientIdEndsWith, requestParameters.filterClientIdIn, requestParameters.filterClientIdNotIn, requestParameters.filterClientIdIsNull, requestParameters.filterCategory, requestParameters.filterStatus, requestParameters.filterActiveEq, requestParameters.filterActiveIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all credentials
+         * @summary List all credentials
+         * @param {APICredentialsApiCredentialServiceListCredentials2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        credentialServiceListCredentials2(requestParameters: APICredentialsApiCredentialServiceListCredentials2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListCredentialsResponse> {
+            return localVarFp.credentialServiceListCredentials2(requestParameters.v2ListCredentialsRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * List available permissions for the use with API credentials
@@ -733,6 +1198,454 @@ export interface APICredentialsApiCredentialServiceGetCredentialInfoRequest {
      * @memberof APICredentialsApiCredentialServiceGetCredentialInfo
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for credentialServiceListCredentials operation in APICredentialsApi.
+ * @export
+ * @interface APICredentialsApiCredentialServiceListCredentialsRequest
+ */
+export interface APICredentialsApiCredentialServiceListCredentialsRequest {
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly paginationOrder?: CredentialServiceListCredentialsPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterNameIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterDescriptionEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterDescriptionNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterDescriptionContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterDescriptionStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterDescriptionEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterDescriptionIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterDescriptionNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterDescriptionIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterClientIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterClientIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterClientIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterClientIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterClientIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterClientIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterClientIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterClientIdIsNull?: boolean
+
+    /**
+     * Filter by credential category
+     * @type {'CONTROLS' | 'WALLETS' | 'TRANSACTIONS' | 'AUDIT'}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCategory?: CredentialServiceListCredentialsFilterCategoryEnum
+
+    /**
+     * Filter by credential status
+     * @type {'CREATED' | 'ENABLED' | 'DISABLED' | 'REJECTED' | 'DELETED' | 'ERROR' | 'CREATION_APPROVAL_PENDING' | 'CREATION_APPROVAL_COMPLETE' | 'DELETION_APPROVAL_PENDING' | 'DELETION_APPROVAL_COMPLETE' | 'ENABLE_APPROVAL_PENDING' | 'ENABLE_APPROVAL_COMPLETE' | 'DISABLE_APPROVAL_PENDING' | 'DISABLE_APPROVAL_COMPLETE' | 'MODIFICATION_APPROVAL_PENDING' | 'MODIFICATION_APPROVAL_COMPLETE'}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterStatus?: CredentialServiceListCredentialsFilterStatusEnum
+
+    /**
+     * Equals
+     * @type {boolean}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterActiveEq?: boolean
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterActiveIsNull?: boolean
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Case-insensitive search over non-secret credential metadata: ID, name, description, and client ID.
+     * @type {string}
+     * @memberof APICredentialsApiCredentialServiceListCredentials
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for credentialServiceListCredentials2 operation in APICredentialsApi.
+ * @export
+ * @interface APICredentialsApiCredentialServiceListCredentials2Request
+ */
+export interface APICredentialsApiCredentialServiceListCredentials2Request {
+    /**
+     * 
+     * @type {V2ListCredentialsRequest}
+     * @memberof APICredentialsApiCredentialServiceListCredentials2
+     */
+    readonly v2ListCredentialsRequest: V2ListCredentialsRequest
 }
 
 /**
@@ -858,12 +1771,25 @@ export class APICredentialsApi extends BaseAPI {
     /**
      * List all credentials
      * @summary List all credentials
+     * @param {APICredentialsApiCredentialServiceListCredentialsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof APICredentialsApi
      */
-    public credentialServiceListCredentials(options?: RawAxiosRequestConfig) {
-        return APICredentialsApiFp(this.configuration).credentialServiceListCredentials(options).then((request) => request(this.axios, this.basePath));
+    public credentialServiceListCredentials(requestParameters: APICredentialsApiCredentialServiceListCredentialsRequest = {}, options?: RawAxiosRequestConfig) {
+        return APICredentialsApiFp(this.configuration).credentialServiceListCredentials(requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterClientIdEq, requestParameters.filterClientIdNotEq, requestParameters.filterClientIdContains, requestParameters.filterClientIdStartsWith, requestParameters.filterClientIdEndsWith, requestParameters.filterClientIdIn, requestParameters.filterClientIdNotIn, requestParameters.filterClientIdIsNull, requestParameters.filterCategory, requestParameters.filterStatus, requestParameters.filterActiveEq, requestParameters.filterActiveIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all credentials
+     * @summary List all credentials
+     * @param {APICredentialsApiCredentialServiceListCredentials2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof APICredentialsApi
+     */
+    public credentialServiceListCredentials2(requestParameters: APICredentialsApiCredentialServiceListCredentials2Request, options?: RawAxiosRequestConfig) {
+        return APICredentialsApiFp(this.configuration).credentialServiceListCredentials2(requestParameters.v2ListCredentialsRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -902,3 +1828,43 @@ export class APICredentialsApi extends BaseAPI {
     }
 }
 
+/**
+ * @export
+ */
+export const CredentialServiceListCredentialsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type CredentialServiceListCredentialsPaginationOrderEnum = typeof CredentialServiceListCredentialsPaginationOrderEnum[keyof typeof CredentialServiceListCredentialsPaginationOrderEnum];
+/**
+ * @export
+ */
+export const CredentialServiceListCredentialsFilterCategoryEnum = {
+    Controls: 'CONTROLS',
+    Wallets: 'WALLETS',
+    Transactions: 'TRANSACTIONS',
+    Audit: 'AUDIT'
+} as const;
+export type CredentialServiceListCredentialsFilterCategoryEnum = typeof CredentialServiceListCredentialsFilterCategoryEnum[keyof typeof CredentialServiceListCredentialsFilterCategoryEnum];
+/**
+ * @export
+ */
+export const CredentialServiceListCredentialsFilterStatusEnum = {
+    Created: 'CREATED',
+    Enabled: 'ENABLED',
+    Disabled: 'DISABLED',
+    Rejected: 'REJECTED',
+    Deleted: 'DELETED',
+    Error: 'ERROR',
+    CreationApprovalPending: 'CREATION_APPROVAL_PENDING',
+    CreationApprovalComplete: 'CREATION_APPROVAL_COMPLETE',
+    DeletionApprovalPending: 'DELETION_APPROVAL_PENDING',
+    DeletionApprovalComplete: 'DELETION_APPROVAL_COMPLETE',
+    EnableApprovalPending: 'ENABLE_APPROVAL_PENDING',
+    EnableApprovalComplete: 'ENABLE_APPROVAL_COMPLETE',
+    DisableApprovalPending: 'DISABLE_APPROVAL_PENDING',
+    DisableApprovalComplete: 'DISABLE_APPROVAL_COMPLETE',
+    ModificationApprovalPending: 'MODIFICATION_APPROVAL_PENDING',
+    ModificationApprovalComplete: 'MODIFICATION_APPROVAL_COMPLETE'
+} as const;
+export type CredentialServiceListCredentialsFilterStatusEnum = typeof CredentialServiceListCredentialsFilterStatusEnum[keyof typeof CredentialServiceListCredentialsFilterStatusEnum];

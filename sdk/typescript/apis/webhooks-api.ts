@@ -28,6 +28,8 @@ import type { V2CreateWebhookRequest } from '../models';
 // @ts-ignore
 import type { V2ListSubscriptionsResponse } from '../models';
 // @ts-ignore
+import type { V2ListWebhooksRequest } from '../models';
+// @ts-ignore
 import type { V2ListWebhooksResponse } from '../models';
 // @ts-ignore
 import type { V2Subscription } from '../models';
@@ -35,6 +37,8 @@ import type { V2Subscription } from '../models';
 import type { V2SubscriptionConfig } from '../models';
 // @ts-ignore
 import type { V2Webhook } from '../models';
+// @ts-ignore
+import type { WebhookServiceListSubscriptions2Request } from '../models';
 /**
  * WebhooksApi - axios parameter creator
  * @export
@@ -285,10 +289,53 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} webhookId The webhook ID
          * @param {number} [pageSize] The number of results to return per page (default 50, max 100)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {WebhookServiceListSubscriptionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterWebhookIdEq] Exact match
+         * @param {string} [filterWebhookIdNotEq] Not equal to
+         * @param {string} [filterWebhookIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterWebhookIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterWebhookIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterWebhookIdIn] Value is in the list
+         * @param {Array<string>} [filterWebhookIdNotIn] Value is not in the list
+         * @param {boolean} [filterWebhookIdIsNull] Check if field is null
+         * @param {WebhookServiceListSubscriptionsFilterDomainEnum} [filterDomain] Filter by subscription domain
+         * @param {WebhookServiceListSubscriptionsFilterScopeEnum} [filterScope] Filter by subscription scope
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over subscription ID and webhook ID.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        webhookServiceListSubscriptions: async (webhookId: string, pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        webhookServiceListSubscriptions: async (webhookId: string, pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: WebhookServiceListSubscriptionsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterWebhookIdEq?: string, filterWebhookIdNotEq?: string, filterWebhookIdContains?: string, filterWebhookIdStartsWith?: string, filterWebhookIdEndsWith?: string, filterWebhookIdIn?: Array<string>, filterWebhookIdNotIn?: Array<string>, filterWebhookIdIsNull?: boolean, filterDomain?: WebhookServiceListSubscriptionsFilterDomainEnum, filterScope?: WebhookServiceListSubscriptionsFilterScopeEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'webhookId' is not null or undefined
             assertParamExists('webhookServiceListSubscriptions', 'webhookId', webhookId)
             const localVarPath = `/v2/webhooks/{webhookId}/subscriptions`
@@ -315,6 +362,210 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['pageToken'] = pageToken;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterWebhookIdEq !== undefined) {
+                localVarQueryParameter['filter.webhookId.eq'] = filterWebhookIdEq;
+            }
+
+            if (filterWebhookIdNotEq !== undefined) {
+                localVarQueryParameter['filter.webhookId.notEq'] = filterWebhookIdNotEq;
+            }
+
+            if (filterWebhookIdContains !== undefined) {
+                localVarQueryParameter['filter.webhookId.contains'] = filterWebhookIdContains;
+            }
+
+            if (filterWebhookIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.webhookId.startsWith'] = filterWebhookIdStartsWith;
+            }
+
+            if (filterWebhookIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.webhookId.endsWith'] = filterWebhookIdEndsWith;
+            }
+
+            if (filterWebhookIdIn) {
+                localVarQueryParameter['filter.webhookId.in'] = filterWebhookIdIn;
+            }
+
+            if (filterWebhookIdNotIn) {
+                localVarQueryParameter['filter.webhookId.notIn'] = filterWebhookIdNotIn;
+            }
+
+            if (filterWebhookIdIsNull !== undefined) {
+                localVarQueryParameter['filter.webhookId.isNull'] = filterWebhookIdIsNull;
+            }
+
+            if (filterDomain !== undefined) {
+                localVarQueryParameter['filter.domain'] = filterDomain;
+            }
+
+            if (filterScope !== undefined) {
+                localVarQueryParameter['filter.scope'] = filterScope;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -327,14 +578,134 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * List subscriptions
+         * @summary List subscriptions
+         * @param {string} webhookId The webhook ID
+         * @param {WebhookServiceListSubscriptions2Request} webhookServiceListSubscriptions2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webhookServiceListSubscriptions2: async (webhookId: string, webhookServiceListSubscriptions2Request: WebhookServiceListSubscriptions2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'webhookId' is not null or undefined
+            assertParamExists('webhookServiceListSubscriptions2', 'webhookId', webhookId)
+            // verify required parameter 'webhookServiceListSubscriptions2Request' is not null or undefined
+            assertParamExists('webhookServiceListSubscriptions2', 'webhookServiceListSubscriptions2Request', webhookServiceListSubscriptions2Request)
+            const localVarPath = `/v2/webhooks/{webhookId}/subscriptions:list`
+                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(webhookServiceListSubscriptions2Request, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * List webhooks
          * @summary List webhooks
          * @param {number} [pageSize] The number of results to return per page (default 50, max 100)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {WebhookServiceListWebhooksPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {string} [filterEndpointEq] Exact match
+         * @param {string} [filterEndpointNotEq] Not equal to
+         * @param {string} [filterEndpointContains] Contains substring (case-insensitive)
+         * @param {string} [filterEndpointStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterEndpointEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterEndpointIn] Value is in the list
+         * @param {Array<string>} [filterEndpointNotIn] Value is not in the list
+         * @param {boolean} [filterEndpointIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterLastSuccessEq] Exact timestamp match
+         * @param {string} [filterLastSuccessNotEq] Not equal to timestamp
+         * @param {string} [filterLastSuccessBefore] Before this timestamp
+         * @param {string} [filterLastSuccessAfter] After this timestamp
+         * @param {string} [filterLastSuccessGte] Greater than or equal to timestamp
+         * @param {string} [filterLastSuccessLte] Less than or equal to timestamp
+         * @param {string} [filterLastSuccessBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterLastSuccessBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterLastSuccessIsNull] Check if field is null
+         * @param {number} [filterLastSuccessRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterLastFailureEq] Exact timestamp match
+         * @param {string} [filterLastFailureNotEq] Not equal to timestamp
+         * @param {string} [filterLastFailureBefore] Before this timestamp
+         * @param {string} [filterLastFailureAfter] After this timestamp
+         * @param {string} [filterLastFailureGte] Greater than or equal to timestamp
+         * @param {string} [filterLastFailureLte] Less than or equal to timestamp
+         * @param {string} [filterLastFailureBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterLastFailureBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterLastFailureIsNull] Check if field is null
+         * @param {number} [filterLastFailureRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over webhook ID, name, description, and endpoint.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        webhookServiceListWebhooks: async (pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        webhookServiceListWebhooks: async (pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: WebhookServiceListWebhooksPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterEndpointEq?: string, filterEndpointNotEq?: string, filterEndpointContains?: string, filterEndpointStartsWith?: string, filterEndpointEndsWith?: string, filterEndpointIn?: Array<string>, filterEndpointNotIn?: Array<string>, filterEndpointIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, filterLastSuccessEq?: string, filterLastSuccessNotEq?: string, filterLastSuccessBefore?: string, filterLastSuccessAfter?: string, filterLastSuccessGte?: string, filterLastSuccessLte?: string, filterLastSuccessBetweenStart?: string, filterLastSuccessBetweenEnd?: string, filterLastSuccessIsNull?: boolean, filterLastSuccessRelativeDays?: number, filterLastFailureEq?: string, filterLastFailureNotEq?: string, filterLastFailureBefore?: string, filterLastFailureAfter?: string, filterLastFailureGte?: string, filterLastFailureLte?: string, filterLastFailureBetweenStart?: string, filterLastFailureBetweenEnd?: string, filterLastFailureIsNull?: boolean, filterLastFailureRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/webhooks`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -358,11 +729,422 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['pageToken'] = pageToken;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterNameEq !== undefined) {
+                localVarQueryParameter['filter.name.eq'] = filterNameEq;
+            }
+
+            if (filterNameNotEq !== undefined) {
+                localVarQueryParameter['filter.name.notEq'] = filterNameNotEq;
+            }
+
+            if (filterNameContains !== undefined) {
+                localVarQueryParameter['filter.name.contains'] = filterNameContains;
+            }
+
+            if (filterNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.name.startsWith'] = filterNameStartsWith;
+            }
+
+            if (filterNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.name.endsWith'] = filterNameEndsWith;
+            }
+
+            if (filterNameIn) {
+                localVarQueryParameter['filter.name.in'] = filterNameIn;
+            }
+
+            if (filterNameNotIn) {
+                localVarQueryParameter['filter.name.notIn'] = filterNameNotIn;
+            }
+
+            if (filterNameIsNull !== undefined) {
+                localVarQueryParameter['filter.name.isNull'] = filterNameIsNull;
+            }
+
+            if (filterDescriptionEq !== undefined) {
+                localVarQueryParameter['filter.description.eq'] = filterDescriptionEq;
+            }
+
+            if (filterDescriptionNotEq !== undefined) {
+                localVarQueryParameter['filter.description.notEq'] = filterDescriptionNotEq;
+            }
+
+            if (filterDescriptionContains !== undefined) {
+                localVarQueryParameter['filter.description.contains'] = filterDescriptionContains;
+            }
+
+            if (filterDescriptionStartsWith !== undefined) {
+                localVarQueryParameter['filter.description.startsWith'] = filterDescriptionStartsWith;
+            }
+
+            if (filterDescriptionEndsWith !== undefined) {
+                localVarQueryParameter['filter.description.endsWith'] = filterDescriptionEndsWith;
+            }
+
+            if (filterDescriptionIn) {
+                localVarQueryParameter['filter.description.in'] = filterDescriptionIn;
+            }
+
+            if (filterDescriptionNotIn) {
+                localVarQueryParameter['filter.description.notIn'] = filterDescriptionNotIn;
+            }
+
+            if (filterDescriptionIsNull !== undefined) {
+                localVarQueryParameter['filter.description.isNull'] = filterDescriptionIsNull;
+            }
+
+            if (filterEndpointEq !== undefined) {
+                localVarQueryParameter['filter.endpoint.eq'] = filterEndpointEq;
+            }
+
+            if (filterEndpointNotEq !== undefined) {
+                localVarQueryParameter['filter.endpoint.notEq'] = filterEndpointNotEq;
+            }
+
+            if (filterEndpointContains !== undefined) {
+                localVarQueryParameter['filter.endpoint.contains'] = filterEndpointContains;
+            }
+
+            if (filterEndpointStartsWith !== undefined) {
+                localVarQueryParameter['filter.endpoint.startsWith'] = filterEndpointStartsWith;
+            }
+
+            if (filterEndpointEndsWith !== undefined) {
+                localVarQueryParameter['filter.endpoint.endsWith'] = filterEndpointEndsWith;
+            }
+
+            if (filterEndpointIn) {
+                localVarQueryParameter['filter.endpoint.in'] = filterEndpointIn;
+            }
+
+            if (filterEndpointNotIn) {
+                localVarQueryParameter['filter.endpoint.notIn'] = filterEndpointNotIn;
+            }
+
+            if (filterEndpointIsNull !== undefined) {
+                localVarQueryParameter['filter.endpoint.isNull'] = filterEndpointIsNull;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (filterLastSuccessEq !== undefined) {
+                localVarQueryParameter['filter.lastSuccess.eq'] = (filterLastSuccessEq as any instanceof Date) ?
+                    (filterLastSuccessEq as any).toISOString() :
+                    filterLastSuccessEq;
+            }
+
+            if (filterLastSuccessNotEq !== undefined) {
+                localVarQueryParameter['filter.lastSuccess.notEq'] = (filterLastSuccessNotEq as any instanceof Date) ?
+                    (filterLastSuccessNotEq as any).toISOString() :
+                    filterLastSuccessNotEq;
+            }
+
+            if (filterLastSuccessBefore !== undefined) {
+                localVarQueryParameter['filter.lastSuccess.before'] = (filterLastSuccessBefore as any instanceof Date) ?
+                    (filterLastSuccessBefore as any).toISOString() :
+                    filterLastSuccessBefore;
+            }
+
+            if (filterLastSuccessAfter !== undefined) {
+                localVarQueryParameter['filter.lastSuccess.after'] = (filterLastSuccessAfter as any instanceof Date) ?
+                    (filterLastSuccessAfter as any).toISOString() :
+                    filterLastSuccessAfter;
+            }
+
+            if (filterLastSuccessGte !== undefined) {
+                localVarQueryParameter['filter.lastSuccess.gte'] = (filterLastSuccessGte as any instanceof Date) ?
+                    (filterLastSuccessGte as any).toISOString() :
+                    filterLastSuccessGte;
+            }
+
+            if (filterLastSuccessLte !== undefined) {
+                localVarQueryParameter['filter.lastSuccess.lte'] = (filterLastSuccessLte as any instanceof Date) ?
+                    (filterLastSuccessLte as any).toISOString() :
+                    filterLastSuccessLte;
+            }
+
+            if (filterLastSuccessBetweenStart !== undefined) {
+                localVarQueryParameter['filter.lastSuccess.between.start'] = (filterLastSuccessBetweenStart as any instanceof Date) ?
+                    (filterLastSuccessBetweenStart as any).toISOString() :
+                    filterLastSuccessBetweenStart;
+            }
+
+            if (filterLastSuccessBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.lastSuccess.between.end'] = (filterLastSuccessBetweenEnd as any instanceof Date) ?
+                    (filterLastSuccessBetweenEnd as any).toISOString() :
+                    filterLastSuccessBetweenEnd;
+            }
+
+            if (filterLastSuccessIsNull !== undefined) {
+                localVarQueryParameter['filter.lastSuccess.isNull'] = filterLastSuccessIsNull;
+            }
+
+            if (filterLastSuccessRelativeDays !== undefined) {
+                localVarQueryParameter['filter.lastSuccess.relativeDays'] = filterLastSuccessRelativeDays;
+            }
+
+            if (filterLastFailureEq !== undefined) {
+                localVarQueryParameter['filter.lastFailure.eq'] = (filterLastFailureEq as any instanceof Date) ?
+                    (filterLastFailureEq as any).toISOString() :
+                    filterLastFailureEq;
+            }
+
+            if (filterLastFailureNotEq !== undefined) {
+                localVarQueryParameter['filter.lastFailure.notEq'] = (filterLastFailureNotEq as any instanceof Date) ?
+                    (filterLastFailureNotEq as any).toISOString() :
+                    filterLastFailureNotEq;
+            }
+
+            if (filterLastFailureBefore !== undefined) {
+                localVarQueryParameter['filter.lastFailure.before'] = (filterLastFailureBefore as any instanceof Date) ?
+                    (filterLastFailureBefore as any).toISOString() :
+                    filterLastFailureBefore;
+            }
+
+            if (filterLastFailureAfter !== undefined) {
+                localVarQueryParameter['filter.lastFailure.after'] = (filterLastFailureAfter as any instanceof Date) ?
+                    (filterLastFailureAfter as any).toISOString() :
+                    filterLastFailureAfter;
+            }
+
+            if (filterLastFailureGte !== undefined) {
+                localVarQueryParameter['filter.lastFailure.gte'] = (filterLastFailureGte as any instanceof Date) ?
+                    (filterLastFailureGte as any).toISOString() :
+                    filterLastFailureGte;
+            }
+
+            if (filterLastFailureLte !== undefined) {
+                localVarQueryParameter['filter.lastFailure.lte'] = (filterLastFailureLte as any instanceof Date) ?
+                    (filterLastFailureLte as any).toISOString() :
+                    filterLastFailureLte;
+            }
+
+            if (filterLastFailureBetweenStart !== undefined) {
+                localVarQueryParameter['filter.lastFailure.between.start'] = (filterLastFailureBetweenStart as any instanceof Date) ?
+                    (filterLastFailureBetweenStart as any).toISOString() :
+                    filterLastFailureBetweenStart;
+            }
+
+            if (filterLastFailureBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.lastFailure.between.end'] = (filterLastFailureBetweenEnd as any instanceof Date) ?
+                    (filterLastFailureBetweenEnd as any).toISOString() :
+                    filterLastFailureBetweenEnd;
+            }
+
+            if (filterLastFailureIsNull !== undefined) {
+                localVarQueryParameter['filter.lastFailure.isNull'] = filterLastFailureIsNull;
+            }
+
+            if (filterLastFailureRelativeDays !== undefined) {
+                localVarQueryParameter['filter.lastFailure.relativeDays'] = filterLastFailureRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List webhooks
+         * @summary List webhooks
+         * @param {V2ListWebhooksRequest} v2ListWebhooksRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webhookServiceListWebhooks2: async (v2ListWebhooksRequest: V2ListWebhooksRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListWebhooksRequest' is not null or undefined
+            assertParamExists('webhookServiceListWebhooks2', 'v2ListWebhooksRequest', v2ListWebhooksRequest)
+            const localVarPath = `/v2/webhooks:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListWebhooksRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -466,13 +1248,70 @@ export const WebhooksApiFp = function(configuration?: Configuration) {
          * @param {string} webhookId The webhook ID
          * @param {number} [pageSize] The number of results to return per page (default 50, max 100)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {WebhookServiceListSubscriptionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterWebhookIdEq] Exact match
+         * @param {string} [filterWebhookIdNotEq] Not equal to
+         * @param {string} [filterWebhookIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterWebhookIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterWebhookIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterWebhookIdIn] Value is in the list
+         * @param {Array<string>} [filterWebhookIdNotIn] Value is not in the list
+         * @param {boolean} [filterWebhookIdIsNull] Check if field is null
+         * @param {WebhookServiceListSubscriptionsFilterDomainEnum} [filterDomain] Filter by subscription domain
+         * @param {WebhookServiceListSubscriptionsFilterScopeEnum} [filterScope] Filter by subscription scope
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over subscription ID and webhook ID.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async webhookServiceListSubscriptions(webhookId: string, pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListSubscriptionsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.webhookServiceListSubscriptions(webhookId, pageSize, pageToken, options);
+        async webhookServiceListSubscriptions(webhookId: string, pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: WebhookServiceListSubscriptionsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterWebhookIdEq?: string, filterWebhookIdNotEq?: string, filterWebhookIdContains?: string, filterWebhookIdStartsWith?: string, filterWebhookIdEndsWith?: string, filterWebhookIdIn?: Array<string>, filterWebhookIdNotIn?: Array<string>, filterWebhookIdIsNull?: boolean, filterDomain?: WebhookServiceListSubscriptionsFilterDomainEnum, filterScope?: WebhookServiceListSubscriptionsFilterScopeEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListSubscriptionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.webhookServiceListSubscriptions(webhookId, pageSize, pageToken, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterWebhookIdEq, filterWebhookIdNotEq, filterWebhookIdContains, filterWebhookIdStartsWith, filterWebhookIdEndsWith, filterWebhookIdIn, filterWebhookIdNotIn, filterWebhookIdIsNull, filterDomain, filterScope, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WebhooksApi.webhookServiceListSubscriptions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List subscriptions
+         * @summary List subscriptions
+         * @param {string} webhookId The webhook ID
+         * @param {WebhookServiceListSubscriptions2Request} webhookServiceListSubscriptions2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async webhookServiceListSubscriptions2(webhookId: string, webhookServiceListSubscriptions2Request: WebhookServiceListSubscriptions2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListSubscriptionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.webhookServiceListSubscriptions2(webhookId, webhookServiceListSubscriptions2Request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WebhooksApi.webhookServiceListSubscriptions2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -480,13 +1319,103 @@ export const WebhooksApiFp = function(configuration?: Configuration) {
          * @summary List webhooks
          * @param {number} [pageSize] The number of results to return per page (default 50, max 100)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {WebhookServiceListWebhooksPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {string} [filterEndpointEq] Exact match
+         * @param {string} [filterEndpointNotEq] Not equal to
+         * @param {string} [filterEndpointContains] Contains substring (case-insensitive)
+         * @param {string} [filterEndpointStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterEndpointEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterEndpointIn] Value is in the list
+         * @param {Array<string>} [filterEndpointNotIn] Value is not in the list
+         * @param {boolean} [filterEndpointIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterLastSuccessEq] Exact timestamp match
+         * @param {string} [filterLastSuccessNotEq] Not equal to timestamp
+         * @param {string} [filterLastSuccessBefore] Before this timestamp
+         * @param {string} [filterLastSuccessAfter] After this timestamp
+         * @param {string} [filterLastSuccessGte] Greater than or equal to timestamp
+         * @param {string} [filterLastSuccessLte] Less than or equal to timestamp
+         * @param {string} [filterLastSuccessBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterLastSuccessBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterLastSuccessIsNull] Check if field is null
+         * @param {number} [filterLastSuccessRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterLastFailureEq] Exact timestamp match
+         * @param {string} [filterLastFailureNotEq] Not equal to timestamp
+         * @param {string} [filterLastFailureBefore] Before this timestamp
+         * @param {string} [filterLastFailureAfter] After this timestamp
+         * @param {string} [filterLastFailureGte] Greater than or equal to timestamp
+         * @param {string} [filterLastFailureLte] Less than or equal to timestamp
+         * @param {string} [filterLastFailureBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterLastFailureBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterLastFailureIsNull] Check if field is null
+         * @param {number} [filterLastFailureRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over webhook ID, name, description, and endpoint.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async webhookServiceListWebhooks(pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListWebhooksResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.webhookServiceListWebhooks(pageSize, pageToken, options);
+        async webhookServiceListWebhooks(pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: WebhookServiceListWebhooksPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterEndpointEq?: string, filterEndpointNotEq?: string, filterEndpointContains?: string, filterEndpointStartsWith?: string, filterEndpointEndsWith?: string, filterEndpointIn?: Array<string>, filterEndpointNotIn?: Array<string>, filterEndpointIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, filterLastSuccessEq?: string, filterLastSuccessNotEq?: string, filterLastSuccessBefore?: string, filterLastSuccessAfter?: string, filterLastSuccessGte?: string, filterLastSuccessLte?: string, filterLastSuccessBetweenStart?: string, filterLastSuccessBetweenEnd?: string, filterLastSuccessIsNull?: boolean, filterLastSuccessRelativeDays?: number, filterLastFailureEq?: string, filterLastFailureNotEq?: string, filterLastFailureBefore?: string, filterLastFailureAfter?: string, filterLastFailureGte?: string, filterLastFailureLte?: string, filterLastFailureBetweenStart?: string, filterLastFailureBetweenEnd?: string, filterLastFailureIsNull?: boolean, filterLastFailureRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListWebhooksResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.webhookServiceListWebhooks(pageSize, pageToken, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterNameEq, filterNameNotEq, filterNameContains, filterNameStartsWith, filterNameEndsWith, filterNameIn, filterNameNotIn, filterNameIsNull, filterDescriptionEq, filterDescriptionNotEq, filterDescriptionContains, filterDescriptionStartsWith, filterDescriptionEndsWith, filterDescriptionIn, filterDescriptionNotIn, filterDescriptionIsNull, filterEndpointEq, filterEndpointNotEq, filterEndpointContains, filterEndpointStartsWith, filterEndpointEndsWith, filterEndpointIn, filterEndpointNotIn, filterEndpointIsNull, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, filterLastSuccessEq, filterLastSuccessNotEq, filterLastSuccessBefore, filterLastSuccessAfter, filterLastSuccessGte, filterLastSuccessLte, filterLastSuccessBetweenStart, filterLastSuccessBetweenEnd, filterLastSuccessIsNull, filterLastSuccessRelativeDays, filterLastFailureEq, filterLastFailureNotEq, filterLastFailureBefore, filterLastFailureAfter, filterLastFailureGte, filterLastFailureLte, filterLastFailureBetweenStart, filterLastFailureBetweenEnd, filterLastFailureIsNull, filterLastFailureRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WebhooksApi.webhookServiceListWebhooks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List webhooks
+         * @summary List webhooks
+         * @param {V2ListWebhooksRequest} v2ListWebhooksRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async webhookServiceListWebhooks2(v2ListWebhooksRequest: V2ListWebhooksRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListWebhooksResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.webhookServiceListWebhooks2(v2ListWebhooksRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WebhooksApi.webhookServiceListWebhooks2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -567,7 +1496,17 @@ export const WebhooksApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         webhookServiceListSubscriptions(requestParameters: WebhooksApiWebhookServiceListSubscriptionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2ListSubscriptionsResponse> {
-            return localVarFp.webhookServiceListSubscriptions(requestParameters.webhookId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+            return localVarFp.webhookServiceListSubscriptions(requestParameters.webhookId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterWebhookIdEq, requestParameters.filterWebhookIdNotEq, requestParameters.filterWebhookIdContains, requestParameters.filterWebhookIdStartsWith, requestParameters.filterWebhookIdEndsWith, requestParameters.filterWebhookIdIn, requestParameters.filterWebhookIdNotIn, requestParameters.filterWebhookIdIsNull, requestParameters.filterDomain, requestParameters.filterScope, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List subscriptions
+         * @summary List subscriptions
+         * @param {WebhooksApiWebhookServiceListSubscriptions2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webhookServiceListSubscriptions2(requestParameters: WebhooksApiWebhookServiceListSubscriptions2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListSubscriptionsResponse> {
+            return localVarFp.webhookServiceListSubscriptions2(requestParameters.webhookId, requestParameters.webhookServiceListSubscriptions2Request, options).then((request) => request(axios, basePath));
         },
         /**
          * List webhooks
@@ -577,7 +1516,17 @@ export const WebhooksApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         webhookServiceListWebhooks(requestParameters: WebhooksApiWebhookServiceListWebhooksRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListWebhooksResponse> {
-            return localVarFp.webhookServiceListWebhooks(requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+            return localVarFp.webhookServiceListWebhooks(requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterEndpointEq, requestParameters.filterEndpointNotEq, requestParameters.filterEndpointContains, requestParameters.filterEndpointStartsWith, requestParameters.filterEndpointEndsWith, requestParameters.filterEndpointIn, requestParameters.filterEndpointNotIn, requestParameters.filterEndpointIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.filterLastSuccessEq, requestParameters.filterLastSuccessNotEq, requestParameters.filterLastSuccessBefore, requestParameters.filterLastSuccessAfter, requestParameters.filterLastSuccessGte, requestParameters.filterLastSuccessLte, requestParameters.filterLastSuccessBetweenStart, requestParameters.filterLastSuccessBetweenEnd, requestParameters.filterLastSuccessIsNull, requestParameters.filterLastSuccessRelativeDays, requestParameters.filterLastFailureEq, requestParameters.filterLastFailureNotEq, requestParameters.filterLastFailureBefore, requestParameters.filterLastFailureAfter, requestParameters.filterLastFailureGte, requestParameters.filterLastFailureLte, requestParameters.filterLastFailureBetweenStart, requestParameters.filterLastFailureBetweenEnd, requestParameters.filterLastFailureIsNull, requestParameters.filterLastFailureRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List webhooks
+         * @summary List webhooks
+         * @param {WebhooksApiWebhookServiceListWebhooks2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webhookServiceListWebhooks2(requestParameters: WebhooksApiWebhookServiceListWebhooks2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListWebhooksResponse> {
+            return localVarFp.webhookServiceListWebhooks2(requestParameters.v2ListWebhooksRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -713,6 +1662,328 @@ export interface WebhooksApiWebhookServiceListSubscriptionsRequest {
      * @memberof WebhooksApiWebhookServiceListSubscriptions
      */
     readonly pageToken?: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly paginationOrder?: WebhookServiceListSubscriptionsPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterWebhookIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterWebhookIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterWebhookIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterWebhookIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterWebhookIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterWebhookIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterWebhookIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterWebhookIdIsNull?: boolean
+
+    /**
+     * Filter by subscription domain
+     * @type {'TRANSACTION' | 'WALLET' | 'APPROVAL'}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterDomain?: WebhookServiceListSubscriptionsFilterDomainEnum
+
+    /**
+     * Filter by subscription scope
+     * @type {'ORG'}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterScope?: WebhookServiceListSubscriptionsFilterScopeEnum
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Case-insensitive search over subscription ID and webhook ID.
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for webhookServiceListSubscriptions2 operation in WebhooksApi.
+ * @export
+ * @interface WebhooksApiWebhookServiceListSubscriptions2Request
+ */
+export interface WebhooksApiWebhookServiceListSubscriptions2Request {
+    /**
+     * The webhook ID
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions2
+     */
+    readonly webhookId: string
+
+    /**
+     * 
+     * @type {WebhookServiceListSubscriptions2Request}
+     * @memberof WebhooksApiWebhookServiceListSubscriptions2
+     */
+    readonly webhookServiceListSubscriptions2Request: WebhookServiceListSubscriptions2Request
 }
 
 /**
@@ -734,6 +2005,559 @@ export interface WebhooksApiWebhookServiceListWebhooksRequest {
      * @memberof WebhooksApiWebhookServiceListWebhooks
      */
     readonly pageToken?: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly paginationOrder?: WebhookServiceListWebhooksPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterNameIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterDescriptionEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterDescriptionNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterDescriptionContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterDescriptionStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterDescriptionEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterDescriptionIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterDescriptionNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterDescriptionIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterEndpointEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterEndpointNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterEndpointContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterEndpointStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterEndpointEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterEndpointIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterEndpointNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterEndpointIsNull?: boolean
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastSuccessEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastSuccessNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastSuccessBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastSuccessAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastSuccessGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastSuccessLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastSuccessBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastSuccessBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastSuccessIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastSuccessRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastFailureEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastFailureNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastFailureBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastFailureAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastFailureGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastFailureLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastFailureBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastFailureBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastFailureIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly filterLastFailureRelativeDays?: number
+
+    /**
+     * Case-insensitive search over webhook ID, name, description, and endpoint.
+     * @type {string}
+     * @memberof WebhooksApiWebhookServiceListWebhooks
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for webhookServiceListWebhooks2 operation in WebhooksApi.
+ * @export
+ * @interface WebhooksApiWebhookServiceListWebhooks2Request
+ */
+export interface WebhooksApiWebhookServiceListWebhooks2Request {
+    /**
+     * 
+     * @type {V2ListWebhooksRequest}
+     * @memberof WebhooksApiWebhookServiceListWebhooks2
+     */
+    readonly v2ListWebhooksRequest: V2ListWebhooksRequest
 }
 
 /**
@@ -824,7 +2648,19 @@ export class WebhooksApi extends BaseAPI {
      * @memberof WebhooksApi
      */
     public webhookServiceListSubscriptions(requestParameters: WebhooksApiWebhookServiceListSubscriptionsRequest, options?: RawAxiosRequestConfig) {
-        return WebhooksApiFp(this.configuration).webhookServiceListSubscriptions(requestParameters.webhookId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+        return WebhooksApiFp(this.configuration).webhookServiceListSubscriptions(requestParameters.webhookId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterWebhookIdEq, requestParameters.filterWebhookIdNotEq, requestParameters.filterWebhookIdContains, requestParameters.filterWebhookIdStartsWith, requestParameters.filterWebhookIdEndsWith, requestParameters.filterWebhookIdIn, requestParameters.filterWebhookIdNotIn, requestParameters.filterWebhookIdIsNull, requestParameters.filterDomain, requestParameters.filterScope, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List subscriptions
+     * @summary List subscriptions
+     * @param {WebhooksApiWebhookServiceListSubscriptions2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WebhooksApi
+     */
+    public webhookServiceListSubscriptions2(requestParameters: WebhooksApiWebhookServiceListSubscriptions2Request, options?: RawAxiosRequestConfig) {
+        return WebhooksApiFp(this.configuration).webhookServiceListSubscriptions2(requestParameters.webhookId, requestParameters.webhookServiceListSubscriptions2Request, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -836,7 +2672,51 @@ export class WebhooksApi extends BaseAPI {
      * @memberof WebhooksApi
      */
     public webhookServiceListWebhooks(requestParameters: WebhooksApiWebhookServiceListWebhooksRequest = {}, options?: RawAxiosRequestConfig) {
-        return WebhooksApiFp(this.configuration).webhookServiceListWebhooks(requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+        return WebhooksApiFp(this.configuration).webhookServiceListWebhooks(requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterEndpointEq, requestParameters.filterEndpointNotEq, requestParameters.filterEndpointContains, requestParameters.filterEndpointStartsWith, requestParameters.filterEndpointEndsWith, requestParameters.filterEndpointIn, requestParameters.filterEndpointNotIn, requestParameters.filterEndpointIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.filterLastSuccessEq, requestParameters.filterLastSuccessNotEq, requestParameters.filterLastSuccessBefore, requestParameters.filterLastSuccessAfter, requestParameters.filterLastSuccessGte, requestParameters.filterLastSuccessLte, requestParameters.filterLastSuccessBetweenStart, requestParameters.filterLastSuccessBetweenEnd, requestParameters.filterLastSuccessIsNull, requestParameters.filterLastSuccessRelativeDays, requestParameters.filterLastFailureEq, requestParameters.filterLastFailureNotEq, requestParameters.filterLastFailureBefore, requestParameters.filterLastFailureAfter, requestParameters.filterLastFailureGte, requestParameters.filterLastFailureLte, requestParameters.filterLastFailureBetweenStart, requestParameters.filterLastFailureBetweenEnd, requestParameters.filterLastFailureIsNull, requestParameters.filterLastFailureRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List webhooks
+     * @summary List webhooks
+     * @param {WebhooksApiWebhookServiceListWebhooks2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WebhooksApi
+     */
+    public webhookServiceListWebhooks2(requestParameters: WebhooksApiWebhookServiceListWebhooks2Request, options?: RawAxiosRequestConfig) {
+        return WebhooksApiFp(this.configuration).webhookServiceListWebhooks2(requestParameters.v2ListWebhooksRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
+/**
+ * @export
+ */
+export const WebhookServiceListSubscriptionsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type WebhookServiceListSubscriptionsPaginationOrderEnum = typeof WebhookServiceListSubscriptionsPaginationOrderEnum[keyof typeof WebhookServiceListSubscriptionsPaginationOrderEnum];
+/**
+ * @export
+ */
+export const WebhookServiceListSubscriptionsFilterDomainEnum = {
+    Transaction: 'TRANSACTION',
+    Wallet: 'WALLET',
+    Approval: 'APPROVAL'
+} as const;
+export type WebhookServiceListSubscriptionsFilterDomainEnum = typeof WebhookServiceListSubscriptionsFilterDomainEnum[keyof typeof WebhookServiceListSubscriptionsFilterDomainEnum];
+/**
+ * @export
+ */
+export const WebhookServiceListSubscriptionsFilterScopeEnum = {
+    Org: 'ORG'
+} as const;
+export type WebhookServiceListSubscriptionsFilterScopeEnum = typeof WebhookServiceListSubscriptionsFilterScopeEnum[keyof typeof WebhookServiceListSubscriptionsFilterScopeEnum];
+/**
+ * @export
+ */
+export const WebhookServiceListWebhooksPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type WebhookServiceListWebhooksPaginationOrderEnum = typeof WebhookServiceListWebhooksPaginationOrderEnum[keyof typeof WebhookServiceListWebhooksPaginationOrderEnum];

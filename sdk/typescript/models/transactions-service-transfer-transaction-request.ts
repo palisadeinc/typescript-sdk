@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2Blockchain } from './v2-blockchain';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2XRPTransactionConfig } from './v2-xrptransaction-config';
 
 /**
@@ -77,5 +80,13 @@ export interface TransactionsServiceTransferTransactionRequest {
      * @memberof TransactionsServiceTransferTransactionRequest
      */
     'correlationId'?: string;
+    /**
+     * 
+     * @type {V2Blockchain}
+     * @memberof TransactionsServiceTransferTransactionRequest
+     */
+    'blockchain'?: V2Blockchain;
 }
+
+
 

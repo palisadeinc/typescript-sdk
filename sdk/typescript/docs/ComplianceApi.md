@@ -72,29 +72,29 @@ import {
 const configuration = new Configuration();
 const apiInstance = new ComplianceApi(configuration);
 
-let q: string; //string to query (optional) (default to undefined)
-let emailDomain: string; //filter on email domain (optional) (default to undefined)
-let chainalysisName: string; //filter on chainalysis name (optional) (default to undefined)
-let hasAdmin: boolean; //filter on hasAdmin (true or false) (optional) (default to undefined)
-let badge: string; //filter by badge (optional) (default to undefined)
-let jurisdictions: string; //filter by jurisdictions (multiple jurisdictions can be provided as a comma-separated list) (optional) (default to undefined)
-let fields: string; //csv of fields to return (optional) (default to undefined)
-let page: number; //page number (optional) (default to undefined)
-let perPage: number; //records per page (optional) (default to undefined)
-let order: string; //field to order by (optional) (default to undefined)
-let all: boolean; //return all records (optional) (default to undefined)
-let listingType: string; //Choose how gateway VASPs and non-gateway VASPs are returned. By default, exclude_subsidiaries. (optional) (default to undefined)
-let includeUncheckedVasps: boolean; //Defaults to false Include VASPs that have not been internally checked (optional) (default to undefined)
-let includeActiveSendersOnly: boolean; //Defaults to false Include only VASPs that are actively sending transactions (optional) (default to undefined)
-let includeActiveReceiversOnly: boolean; //Defaults to false Include only VASPs that are actively receiving transactions (optional) (default to undefined)
-let regulatoryStatus: string; //Include only VASPs matching the specified regulatory status (optional) (default to undefined)
-let networkStatus: string; //Include only VASPs matching the specified network status (optional) (default to undefined)
-let asset: string; //Asset symbol, provide when filtering by wallet (optional) (default to undefined)
-let reviewedByVaspDid: string; //Include reviewed VASPs for the specified DID (optional) (default to undefined)
-let showJurisdictionStatus: boolean; //Include jurisdiction status information (optional) (default to undefined)
-let reviewValue: string; //Include reviewed VASPs containing the specified value (optional) (default to undefined)
-let reviewIncludeInWidget: Array<string>; //Include VASPs based on review \"included in widget\" status (optional) (default to undefined)
-let filterByJurisdictionStatus: string; //Filter by specified jurisdiction status (optional) (default to undefined)
+let q: string; // (optional) (default to undefined)
+let emailDomain: string; // (optional) (default to undefined)
+let chainalysisName: string; // (optional) (default to undefined)
+let hasAdmin: boolean; // (optional) (default to undefined)
+let badge: string; // (optional) (default to undefined)
+let jurisdictions: string; // (optional) (default to undefined)
+let fields: string; // (optional) (default to undefined)
+let page: number; // (optional) (default to undefined)
+let perPage: number; // (optional) (default to undefined)
+let order: string; // (optional) (default to undefined)
+let all: boolean; // (optional) (default to undefined)
+let listingType: string; // (optional) (default to undefined)
+let includeUncheckedVasps: boolean; // (optional) (default to undefined)
+let includeActiveSendersOnly: boolean; // (optional) (default to undefined)
+let includeActiveReceiversOnly: boolean; // (optional) (default to undefined)
+let regulatoryStatus: string; // (optional) (default to undefined)
+let networkStatus: string; // (optional) (default to undefined)
+let asset: string; // (optional) (default to undefined)
+let reviewedByVaspDid: string; // (optional) (default to undefined)
+let showJurisdictionStatus: boolean; // (optional) (default to undefined)
+let reviewValue: string; // (optional) (default to undefined)
+let reviewIncludeInWidget: Array<string>; // (optional) (default to undefined)
+let filterByJurisdictionStatus: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.complianceServiceGetNotabeneVASPSearch(
     q,
@@ -127,29 +127,29 @@ const { status, data } = await apiInstance.complianceServiceGetNotabeneVASPSearc
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **q** | [**string**] | string to query | (optional) defaults to undefined|
-| **emailDomain** | [**string**] | filter on email domain | (optional) defaults to undefined|
-| **chainalysisName** | [**string**] | filter on chainalysis name | (optional) defaults to undefined|
-| **hasAdmin** | [**boolean**] | filter on hasAdmin (true or false) | (optional) defaults to undefined|
-| **badge** | [**string**] | filter by badge | (optional) defaults to undefined|
-| **jurisdictions** | [**string**] | filter by jurisdictions (multiple jurisdictions can be provided as a comma-separated list) | (optional) defaults to undefined|
-| **fields** | [**string**] | csv of fields to return | (optional) defaults to undefined|
-| **page** | [**number**] | page number | (optional) defaults to undefined|
-| **perPage** | [**number**] | records per page | (optional) defaults to undefined|
-| **order** | [**string**] | field to order by | (optional) defaults to undefined|
-| **all** | [**boolean**] | return all records | (optional) defaults to undefined|
-| **listingType** | [**string**] | Choose how gateway VASPs and non-gateway VASPs are returned. By default, exclude_subsidiaries. | (optional) defaults to undefined|
-| **includeUncheckedVasps** | [**boolean**] | Defaults to false Include VASPs that have not been internally checked | (optional) defaults to undefined|
-| **includeActiveSendersOnly** | [**boolean**] | Defaults to false Include only VASPs that are actively sending transactions | (optional) defaults to undefined|
-| **includeActiveReceiversOnly** | [**boolean**] | Defaults to false Include only VASPs that are actively receiving transactions | (optional) defaults to undefined|
-| **regulatoryStatus** | [**string**] | Include only VASPs matching the specified regulatory status | (optional) defaults to undefined|
-| **networkStatus** | [**string**] | Include only VASPs matching the specified network status | (optional) defaults to undefined|
-| **asset** | [**string**] | Asset symbol, provide when filtering by wallet | (optional) defaults to undefined|
-| **reviewedByVaspDid** | [**string**] | Include reviewed VASPs for the specified DID | (optional) defaults to undefined|
-| **showJurisdictionStatus** | [**boolean**] | Include jurisdiction status information | (optional) defaults to undefined|
-| **reviewValue** | [**string**] | Include reviewed VASPs containing the specified value | (optional) defaults to undefined|
-| **reviewIncludeInWidget** | **Array&lt;string&gt;** | Include VASPs based on review \&quot;included in widget\&quot; status | (optional) defaults to undefined|
-| **filterByJurisdictionStatus** | [**string**] | Filter by specified jurisdiction status | (optional) defaults to undefined|
+| **q** | [**string**] |  | (optional) defaults to undefined|
+| **emailDomain** | [**string**] |  | (optional) defaults to undefined|
+| **chainalysisName** | [**string**] |  | (optional) defaults to undefined|
+| **hasAdmin** | [**boolean**] |  | (optional) defaults to undefined|
+| **badge** | [**string**] |  | (optional) defaults to undefined|
+| **jurisdictions** | [**string**] |  | (optional) defaults to undefined|
+| **fields** | [**string**] |  | (optional) defaults to undefined|
+| **page** | [**number**] |  | (optional) defaults to undefined|
+| **perPage** | [**number**] |  | (optional) defaults to undefined|
+| **order** | [**string**] |  | (optional) defaults to undefined|
+| **all** | [**boolean**] |  | (optional) defaults to undefined|
+| **listingType** | [**string**] |  | (optional) defaults to undefined|
+| **includeUncheckedVasps** | [**boolean**] |  | (optional) defaults to undefined|
+| **includeActiveSendersOnly** | [**boolean**] |  | (optional) defaults to undefined|
+| **includeActiveReceiversOnly** | [**boolean**] |  | (optional) defaults to undefined|
+| **regulatoryStatus** | [**string**] |  | (optional) defaults to undefined|
+| **networkStatus** | [**string**] |  | (optional) defaults to undefined|
+| **asset** | [**string**] |  | (optional) defaults to undefined|
+| **reviewedByVaspDid** | [**string**] |  | (optional) defaults to undefined|
+| **showJurisdictionStatus** | [**boolean**] |  | (optional) defaults to undefined|
+| **reviewValue** | [**string**] |  | (optional) defaults to undefined|
+| **reviewIncludeInWidget** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
+| **filterByJurisdictionStatus** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type

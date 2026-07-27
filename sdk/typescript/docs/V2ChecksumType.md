@@ -1,6 +1,5 @@
 # V2ChecksumType
 
-- CHECKSUM_TYPE_NONE: No checksum (e.g., Solana)  - CHECKSUM_TYPE_EIP55: Ethereum EIP-55  - CHECKSUM_TYPE_BASE58CHECK: Tron Base58Check  - CHECKSUM_TYPE_XRP: XRP Base58 with checksum (double-SHA256)
 
 ## Enum
 

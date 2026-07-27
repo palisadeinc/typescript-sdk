@@ -164,6 +164,12 @@ export interface V2User {
      * @memberof V2User
      */
     'proposedBlockedReason'?: string;
+    /**
+     * The date and time the last invitation was sent to this user
+     * @type {string}
+     * @memberof V2User
+     */
+    'lastInvitationSentAt'?: string;
 }
 
 

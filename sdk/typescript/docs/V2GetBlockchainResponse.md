@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**blockchain** | [**V2BlockchainInfo**](V2BlockchainInfo.md) |  | [optional] [default to undefined]
+**blockchain** | [**V2BlockchainSummary**](V2BlockchainSummary.md) |  | [optional] [default to undefined]
 
 ## Example
 

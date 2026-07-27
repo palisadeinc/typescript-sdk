@@ -46,6 +46,6 @@ export interface V2FirehoseConfiguration {
      * @type {V2FirehoseConfigurationStatus}
      * @memberof V2FirehoseConfiguration
      */
-    'status'?: V2FirehoseConfigurationStatus;
+    'status': V2FirehoseConfigurationStatus;
 }
 

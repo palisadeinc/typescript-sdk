@@ -36,6 +36,9 @@ import type { V2Blockchain } from './v2-blockchain';
 import type { V2FreezeInfo } from './v2-freeze-info';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2Problem } from './v2-problem';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2SigningPayload } from './v2-signing-payload';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -180,7 +183,7 @@ export interface Transactionsv2Transaction {
      */
     'sequence'?: string;
     /**
-     * The encoded transaction
+     * The encoded transaction. Maximum size is 200KB.
      * @type {string}
      * @memberof Transactionsv2Transaction
      */
@@ -234,7 +237,7 @@ export interface Transactionsv2Transaction {
      */
     'transactionType'?: string;
     /**
-     * The reasons for transaction failure
+     * Deprecated. Use problems for structured transaction failure details.
      * @type {Array<string>}
      * @memberof Transactionsv2Transaction
      */
@@ -246,7 +249,7 @@ export interface Transactionsv2Transaction {
      */
     'canonicalSignature'?: string;
     /**
-     * The signed transaction (multi-sign is not supported)
+     * The signed transaction (multi-sign is not supported). Maximum size is 200KB.
      * @type {string}
      * @memberof Transactionsv2Transaction
      */
@@ -263,6 +266,18 @@ export interface Transactionsv2Transaction {
      * @memberof Transactionsv2Transaction
      */
     'confirmedAssetChanges'?: Array<V2AssetChange>;
+    /**
+     * The time after which this transaction will be rejected if not confirmed
+     * @type {string}
+     * @memberof Transactionsv2Transaction
+     */
+    'expiresAt'?: string;
+    /**
+     * Structured transaction failure details.
+     * @type {Array<V2Problem>}
+     * @memberof Transactionsv2Transaction
+     */
+    'problems'?: Array<V2Problem>;
     /**
      * Multiple signing payloads for UTXO-based transactions, one per input
      * @type {Array<V2SigningPayload>}

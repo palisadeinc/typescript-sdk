@@ -1,6 +1,5 @@
 # V2AssetSource
 
-- ASSET_SOURCE_LEGACY: Legacy entries  - ASSET_SOURCE_AUTO: Auto-generated  - ASSET_SOURCE_COINGECKO: From CoinGecko sync  - ASSET_SOURCE_PALISADE: Admin entries  - ASSET_SOURCE_CUSTOMER: Customer entries
 
 ## Enum
 

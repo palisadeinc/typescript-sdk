@@ -69,7 +69,7 @@ export interface V2CreateSweepConfigurationRequest {
      */
     'sweepFrequency': V2SweepFrequency;
     /**
-     * The assets to sweep
+     * The assets to sweep. BTC native asset sweeps are supported for Bitcoin only when enabled; unsupported native assets on other chains are rejected.
      * @type {Array<V2SweepAsset>}
      * @memberof V2CreateSweepConfigurationRequest
      */

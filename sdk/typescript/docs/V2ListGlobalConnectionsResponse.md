@@ -5,7 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**connections** | [**Array&lt;V2Connection&gt;**](V2Connection.md) |  | [optional] [default to undefined]
+**connections** | [**Array&lt;V2Connection&gt;**](V2Connection.md) |  | [default to undefined]
+**filter** | [**V2FilterResponse**](V2FilterResponse.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -14,6 +15,7 @@ import { V2ListGlobalConnectionsResponse } from '@palisade-inc/typescript-sdk';
 
 const instance: V2ListGlobalConnectionsResponse = {
     connections,
+    filter,
 };
 ```
 

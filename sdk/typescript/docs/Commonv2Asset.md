@@ -1,6 +1,5 @@
 # Commonv2Asset
 
-Asset is any blockchain asset e.g. USDC, XRP etc.
 
 ## Properties
 
@@ -24,6 +23,7 @@ Name | Type | Description | Notes
 **lastSyncedAt** | **string** | When this asset was last synchronized | [optional] [default to undefined]
 **syncVersion** | **number** | Version counter for sync updates | [optional] [default to undefined]
 **contractAddressChecksummed** | **string** | Checksummed version of the contract address | [optional] [default to undefined]
+**iconUrl** | **string** | Public URL for the asset icon. Registry asset REST endpoints populate this when configured; other Asset responses may omit it. | [optional] [readonly] [default to undefined]
 
 ## Example
 
@@ -49,6 +49,7 @@ const instance: Commonv2Asset = {
     lastSyncedAt,
     syncVersion,
     contractAddressChecksummed,
+    iconUrl,
 };
 ```
 

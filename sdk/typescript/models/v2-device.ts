@@ -18,6 +18,9 @@
 import type { Devicev2ApprovalStatus } from './devicev2-approval-status';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2DeviceConnectionStatus } from './v2-device-connection-status';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2DeviceType } from './v2-device-type';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -119,6 +122,24 @@ export interface V2Device {
      * @memberof V2Device
      */
     'version'?: string;
+    /**
+     * The date and time the device last reported a heartbeat
+     * @type {string}
+     * @memberof V2Device
+     */
+    'lastHeartbeatAt'?: string;
+    /**
+     * 
+     * @type {V2DeviceConnectionStatus}
+     * @memberof V2Device
+     */
+    'connectionStatus'?: V2DeviceConnectionStatus;
+    /**
+     * The latest self-reported device heartbeat metadata
+     * @type {object}
+     * @memberof V2Device
+     */
+    'heartbeatMetadata'?: object;
 }
 
 

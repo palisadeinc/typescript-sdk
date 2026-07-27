@@ -4,7 +4,7 @@
   "output": "sdk/typescript",
   "additionalProperties": {
     "npmName": "@palisade-inc/typescript-sdk",
-    "npmVersion": "0.1.0-beta.1",
+    "npmVersion": "0.1.0-beta.2",
     "withSeparateModelsAndApi": true,
     "useSingleRequestParameter": true,
     "apiPackage": "apis",

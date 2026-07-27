@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2FilterResponse } from './v2-filter-response';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2User } from './v2-user';
 
 /**
@@ -29,5 +32,11 @@ export interface V2ListUsersResponse {
      * @memberof V2ListUsersResponse
      */
     'users'?: Array<V2User>;
+    /**
+     * 
+     * @type {V2FilterResponse}
+     * @memberof V2ListUsersResponse
+     */
+    'filter'?: V2FilterResponse;
 }
 

@@ -28,7 +28,8 @@ export const V2MatcherType = {
     SignFor: 'SIGN_FOR',
     CounterpartyId: 'COUNTERPARTY_ID',
     AddressId: 'ADDRESS_ID',
-    WalletId: 'WALLET_ID'
+    WalletId: 'WALLET_ID',
+    ChainId: 'CHAIN_ID'
 } as const;
 
 export type V2MatcherType = typeof V2MatcherType[keyof typeof V2MatcherType];

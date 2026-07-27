@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **address** | **string** | The address of the wallet | [optional] [default to undefined]
 **publicKey** | **string** | The public key of the wallet | [optional] [default to undefined]
 **keystore** | [**V2Keystore**](V2Keystore.md) |  | [default to undefined]
-**blockchain** | [**V2Blockchain**](V2Blockchain.md) |  | [default to undefined]
+**blockchain** | [**V2Blockchain**](V2Blockchain.md) |  | [optional] [default to undefined]
 **settings** | [**V2WalletSettings**](V2WalletSettings.md) |  | [default to undefined]
 **status** | [**Vaultv2WalletStatus**](Vaultv2WalletStatus.md) |  | [default to undefined]
 **reasons** | **Array&lt;string&gt;** | The reasons why the wallet may have failed to provision | [optional] [default to undefined]
@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **externalId** | **string** | External ID of this wallet, unique to the organization | [optional] [default to undefined]
 **correlationId** | **string** | Correlation ID for the wallet | [optional] [default to undefined]
 **keyAlgorithm** | [**V2KeyAlgorithm**](V2KeyAlgorithm.md) |  | [default to undefined]
+**walletType** | [**V2WalletType**](V2WalletType.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -54,6 +55,7 @@ const instance: Vaultv2Wallet = {
     externalId,
     correlationId,
     keyAlgorithm,
+    walletType,
 };
 ```
 

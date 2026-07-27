@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **feeWallet** | [**V2VaultWalletIdentifier**](V2VaultWalletIdentifier.md) |  | [default to undefined]
 **destinationWallet** | [**V2VaultWalletIdentifier**](V2VaultWalletIdentifier.md) |  | [default to undefined]
 **sweepFrequency** | [**V2SweepFrequency**](V2SweepFrequency.md) |  | [default to undefined]
-**assets** | [**Array&lt;V2SweepAsset&gt;**](V2SweepAsset.md) | The assets to sweep | [default to undefined]
+**assets** | [**Array&lt;V2SweepAsset&gt;**](V2SweepAsset.md) | The assets to sweep. BTC native asset sweeps are supported for Bitcoin only when enabled; unsupported native assets on other chains are rejected. | [default to undefined]
 
 ## Example
 

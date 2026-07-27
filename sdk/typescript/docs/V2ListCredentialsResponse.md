@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **credentials** | [**Array&lt;V2Credential&gt;**](V2Credential.md) |  | [default to undefined]
+**filter** | [**V2FilterResponse**](V2FilterResponse.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -14,6 +15,7 @@ import { V2ListCredentialsResponse } from '@palisade-inc/typescript-sdk';
 
 const instance: V2ListCredentialsResponse = {
     credentials,
+    filter,
 };
 ```
 

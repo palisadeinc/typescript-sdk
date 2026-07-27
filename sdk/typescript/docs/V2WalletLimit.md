@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **matchers** | [**Array&lt;V2Matcher&gt;**](V2Matcher.md) |  | [optional] [default to undefined]
 **status** | [**V2WalletLimitStatus**](V2WalletLimitStatus.md) |  | [default to undefined]
 **active** | **boolean** | Whether the limit is active | [default to undefined]
+**blockchain** | [**V2Blockchain**](V2Blockchain.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -40,6 +41,7 @@ const instance: V2WalletLimit = {
     matchers,
     status,
     active,
+    blockchain,
 };
 ```
 

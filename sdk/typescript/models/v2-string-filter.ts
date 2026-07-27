@@ -13,9 +13,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { V2FuzzyMatch } from './v2-fuzzy-match';
 
 /**
  * 
@@ -66,22 +63,10 @@ export interface V2StringFilter {
      */
     'notIn'?: Array<string>;
     /**
-     * Regular expression match
-     * @type {string}
-     * @memberof V2StringFilter
-     */
-    'regex'?: string;
-    /**
      * Check if field is null
      * @type {boolean}
      * @memberof V2StringFilter
      */
     'isNull'?: boolean;
-    /**
-     * 
-     * @type {V2FuzzyMatch}
-     * @memberof V2StringFilter
-     */
-    'fuzzy'?: V2FuzzyMatch;
 }
 

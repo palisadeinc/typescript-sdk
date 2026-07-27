@@ -1,6 +1,5 @@
 # V2AddVaultTagResponse
 
-Contains the updated list of tags for the vault.
 
 ## Properties
 

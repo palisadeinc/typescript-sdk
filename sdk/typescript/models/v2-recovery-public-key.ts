@@ -27,7 +27,7 @@ export interface V2RecoveryPublicKey {
      */
     'name'?: string;
     /**
-     * The DER formatted, hex encoded RSA public key
+     * The DER formatted, hex encoded RSA public key (stored/returned format is always hex)
      * @type {string}
      * @memberof V2RecoveryPublicKey
      */

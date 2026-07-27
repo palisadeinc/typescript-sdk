@@ -5,17 +5,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**blockchain** | [**V2IntFilter**](V2IntFilter.md) |  | [optional] [default to undefined]
-**enabled** | [**V2BoolFilter**](V2BoolFilter.md) |  | [optional] [default to undefined]
-**isVetted** | [**V2BoolFilter**](V2BoolFilter.md) |  | [optional] [default to undefined]
-**standard** | [**V2IntFilter**](V2IntFilter.md) |  | [optional] [default to undefined]
-**organizationId** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
+**id** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
 **symbol** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
 **name** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
-**contractAddress** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
-**source** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
-**lastSyncedAt** | [**V2TimestampFilter**](V2TimestampFilter.md) |  | [optional] [default to undefined]
-**hasChecksum** | [**V2BoolFilter**](V2BoolFilter.md) |  | [optional] [default to undefined]
+**blockchain** | [**V2BlockchainFilter**](V2BlockchainFilter.md) |  | [optional] [default to undefined]
+**standard** | [**V2AssetStandardFilter**](V2AssetStandardFilter.md) |  | [optional] [default to undefined]
+**contract** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
+**source** | [**V2AssetSourceFilter**](V2AssetSourceFilter.md) |  | [optional] [default to undefined]
+**enabled** | [**V2BoolFilter**](V2BoolFilter.md) |  | [optional] [default to undefined]
+**vetted** | [**V2BoolFilter**](V2BoolFilter.md) |  | [optional] [default to undefined]
+**createdAt** | [**V2TimestampFilter**](V2TimestampFilter.md) |  | [optional] [default to undefined]
+**updatedAt** | [**V2TimestampFilter**](V2TimestampFilter.md) |  | [optional] [default to undefined]
+**coingeckoId** | [**V2StringFilter**](V2StringFilter.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -23,17 +24,18 @@ Name | Type | Description | Notes
 import { V2AssetFilter } from '@palisade-inc/typescript-sdk';
 
 const instance: V2AssetFilter = {
-    blockchain,
-    enabled,
-    isVetted,
-    standard,
-    organizationId,
+    id,
     symbol,
     name,
-    contractAddress,
+    blockchain,
+    standard,
+    contract,
     source,
-    lastSyncedAt,
-    hasChecksum,
+    enabled,
+    vetted,
+    createdAt,
+    updatedAt,
+    coingeckoId,
 };
 ```
 

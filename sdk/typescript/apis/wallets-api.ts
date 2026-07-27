@@ -26,11 +26,15 @@ import type { RpcStatus } from '../models';
 // @ts-ignore
 import type { V2GetWalletSequenceResponse } from '../models';
 // @ts-ignore
+import type { V2ListGlobalWalletsRequest } from '../models';
+// @ts-ignore
 import type { V2ListGlobalWalletsResponse } from '../models';
 // @ts-ignore
 import type { V2ListVaultWalletsResponse } from '../models';
 // @ts-ignore
 import type { VaultServiceCreateWalletRequest } from '../models';
+// @ts-ignore
+import type { VaultServiceListVaultWallets2Request } from '../models';
 // @ts-ignore
 import type { VaultServiceUpdateWalletRequest } from '../models';
 // @ts-ignore
@@ -254,10 +258,96 @@ export const WalletsApiAxiosParamCreator = function (configuration?: Configurati
          * @param {VaultServiceListGlobalWalletsBlockchainEnum} [blockchain] The blockchain of the wallet
          * @param {string} [correlationId] Correlation ID for tracking various actions on the wallet
          * @param {string} [address] The wallet address to filter by
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {VaultServiceListGlobalWalletsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterVaultIdEq] Exact match
+         * @param {string} [filterVaultIdNotEq] Not equal to
+         * @param {string} [filterVaultIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterVaultIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterVaultIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterVaultIdIn] Value is in the list
+         * @param {Array<string>} [filterVaultIdNotIn] Value is not in the list
+         * @param {boolean} [filterVaultIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterAddressEq] Exact match
+         * @param {string} [filterAddressNotEq] Not equal to
+         * @param {string} [filterAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIn] Value is in the list
+         * @param {Array<string>} [filterAddressNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIsNull] Check if field is null
+         * @param {string} [filterAliasEq] Exact match
+         * @param {string} [filterAliasNotEq] Not equal to
+         * @param {string} [filterAliasContains] Contains substring (case-insensitive)
+         * @param {string} [filterAliasStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAliasEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAliasIn] Value is in the list
+         * @param {Array<string>} [filterAliasNotIn] Value is not in the list
+         * @param {boolean} [filterAliasIsNull] Check if field is null
+         * @param {string} [filterExternalIdEq] Exact match
+         * @param {string} [filterExternalIdNotEq] Not equal to
+         * @param {string} [filterExternalIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterExternalIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterExternalIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterExternalIdIn] Value is in the list
+         * @param {Array<string>} [filterExternalIdNotIn] Value is not in the list
+         * @param {boolean} [filterExternalIdIsNull] Check if field is null
+         * @param {string} [filterCorrelationIdEq] Exact match
+         * @param {string} [filterCorrelationIdNotEq] Not equal to
+         * @param {string} [filterCorrelationIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCorrelationIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCorrelationIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCorrelationIdIn] Value is in the list
+         * @param {Array<string>} [filterCorrelationIdNotIn] Value is not in the list
+         * @param {boolean} [filterCorrelationIdIsNull] Check if field is null
+         * @param {VaultServiceListGlobalWalletsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {VaultServiceListGlobalWalletsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<VaultServiceListGlobalWalletsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<VaultServiceListGlobalWalletsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {VaultServiceListGlobalWalletsFilterStatusEnum} [filterStatus] Filter by wallet status
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over wallet ID, name, address, alias, external ID, and correlation ID.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        vaultServiceListGlobalWallets: async (pageSize?: number, pageToken?: string, blockchain?: VaultServiceListGlobalWalletsBlockchainEnum, correlationId?: string, address?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        vaultServiceListGlobalWallets: async (pageSize?: number, pageToken?: string, blockchain?: VaultServiceListGlobalWalletsBlockchainEnum, correlationId?: string, address?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: VaultServiceListGlobalWalletsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterVaultIdEq?: string, filterVaultIdNotEq?: string, filterVaultIdContains?: string, filterVaultIdStartsWith?: string, filterVaultIdEndsWith?: string, filterVaultIdIn?: Array<string>, filterVaultIdNotIn?: Array<string>, filterVaultIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterAddressEq?: string, filterAddressNotEq?: string, filterAddressContains?: string, filterAddressStartsWith?: string, filterAddressEndsWith?: string, filterAddressIn?: Array<string>, filterAddressNotIn?: Array<string>, filterAddressIsNull?: boolean, filterAliasEq?: string, filterAliasNotEq?: string, filterAliasContains?: string, filterAliasStartsWith?: string, filterAliasEndsWith?: string, filterAliasIn?: Array<string>, filterAliasNotIn?: Array<string>, filterAliasIsNull?: boolean, filterExternalIdEq?: string, filterExternalIdNotEq?: string, filterExternalIdContains?: string, filterExternalIdStartsWith?: string, filterExternalIdEndsWith?: string, filterExternalIdIn?: Array<string>, filterExternalIdNotIn?: Array<string>, filterExternalIdIsNull?: boolean, filterCorrelationIdEq?: string, filterCorrelationIdNotEq?: string, filterCorrelationIdContains?: string, filterCorrelationIdStartsWith?: string, filterCorrelationIdEndsWith?: string, filterCorrelationIdIn?: Array<string>, filterCorrelationIdNotIn?: Array<string>, filterCorrelationIdIsNull?: boolean, filterBlockchainEq?: VaultServiceListGlobalWalletsFilterBlockchainEqEnum, filterBlockchainNotEq?: VaultServiceListGlobalWalletsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<VaultServiceListGlobalWalletsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<VaultServiceListGlobalWalletsFilterBlockchainNotInEnum>, filterStatus?: VaultServiceListGlobalWalletsFilterStatusEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/wallets`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -293,11 +383,426 @@ export const WalletsApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['address'] = address;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterVaultIdEq !== undefined) {
+                localVarQueryParameter['filter.vaultId.eq'] = filterVaultIdEq;
+            }
+
+            if (filterVaultIdNotEq !== undefined) {
+                localVarQueryParameter['filter.vaultId.notEq'] = filterVaultIdNotEq;
+            }
+
+            if (filterVaultIdContains !== undefined) {
+                localVarQueryParameter['filter.vaultId.contains'] = filterVaultIdContains;
+            }
+
+            if (filterVaultIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.vaultId.startsWith'] = filterVaultIdStartsWith;
+            }
+
+            if (filterVaultIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.vaultId.endsWith'] = filterVaultIdEndsWith;
+            }
+
+            if (filterVaultIdIn) {
+                localVarQueryParameter['filter.vaultId.in'] = filterVaultIdIn;
+            }
+
+            if (filterVaultIdNotIn) {
+                localVarQueryParameter['filter.vaultId.notIn'] = filterVaultIdNotIn;
+            }
+
+            if (filterVaultIdIsNull !== undefined) {
+                localVarQueryParameter['filter.vaultId.isNull'] = filterVaultIdIsNull;
+            }
+
+            if (filterNameEq !== undefined) {
+                localVarQueryParameter['filter.name.eq'] = filterNameEq;
+            }
+
+            if (filterNameNotEq !== undefined) {
+                localVarQueryParameter['filter.name.notEq'] = filterNameNotEq;
+            }
+
+            if (filterNameContains !== undefined) {
+                localVarQueryParameter['filter.name.contains'] = filterNameContains;
+            }
+
+            if (filterNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.name.startsWith'] = filterNameStartsWith;
+            }
+
+            if (filterNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.name.endsWith'] = filterNameEndsWith;
+            }
+
+            if (filterNameIn) {
+                localVarQueryParameter['filter.name.in'] = filterNameIn;
+            }
+
+            if (filterNameNotIn) {
+                localVarQueryParameter['filter.name.notIn'] = filterNameNotIn;
+            }
+
+            if (filterNameIsNull !== undefined) {
+                localVarQueryParameter['filter.name.isNull'] = filterNameIsNull;
+            }
+
+            if (filterAddressEq !== undefined) {
+                localVarQueryParameter['filter.address.eq'] = filterAddressEq;
+            }
+
+            if (filterAddressNotEq !== undefined) {
+                localVarQueryParameter['filter.address.notEq'] = filterAddressNotEq;
+            }
+
+            if (filterAddressContains !== undefined) {
+                localVarQueryParameter['filter.address.contains'] = filterAddressContains;
+            }
+
+            if (filterAddressStartsWith !== undefined) {
+                localVarQueryParameter['filter.address.startsWith'] = filterAddressStartsWith;
+            }
+
+            if (filterAddressEndsWith !== undefined) {
+                localVarQueryParameter['filter.address.endsWith'] = filterAddressEndsWith;
+            }
+
+            if (filterAddressIn) {
+                localVarQueryParameter['filter.address.in'] = filterAddressIn;
+            }
+
+            if (filterAddressNotIn) {
+                localVarQueryParameter['filter.address.notIn'] = filterAddressNotIn;
+            }
+
+            if (filterAddressIsNull !== undefined) {
+                localVarQueryParameter['filter.address.isNull'] = filterAddressIsNull;
+            }
+
+            if (filterAliasEq !== undefined) {
+                localVarQueryParameter['filter.alias.eq'] = filterAliasEq;
+            }
+
+            if (filterAliasNotEq !== undefined) {
+                localVarQueryParameter['filter.alias.notEq'] = filterAliasNotEq;
+            }
+
+            if (filterAliasContains !== undefined) {
+                localVarQueryParameter['filter.alias.contains'] = filterAliasContains;
+            }
+
+            if (filterAliasStartsWith !== undefined) {
+                localVarQueryParameter['filter.alias.startsWith'] = filterAliasStartsWith;
+            }
+
+            if (filterAliasEndsWith !== undefined) {
+                localVarQueryParameter['filter.alias.endsWith'] = filterAliasEndsWith;
+            }
+
+            if (filterAliasIn) {
+                localVarQueryParameter['filter.alias.in'] = filterAliasIn;
+            }
+
+            if (filterAliasNotIn) {
+                localVarQueryParameter['filter.alias.notIn'] = filterAliasNotIn;
+            }
+
+            if (filterAliasIsNull !== undefined) {
+                localVarQueryParameter['filter.alias.isNull'] = filterAliasIsNull;
+            }
+
+            if (filterExternalIdEq !== undefined) {
+                localVarQueryParameter['filter.externalId.eq'] = filterExternalIdEq;
+            }
+
+            if (filterExternalIdNotEq !== undefined) {
+                localVarQueryParameter['filter.externalId.notEq'] = filterExternalIdNotEq;
+            }
+
+            if (filterExternalIdContains !== undefined) {
+                localVarQueryParameter['filter.externalId.contains'] = filterExternalIdContains;
+            }
+
+            if (filterExternalIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.externalId.startsWith'] = filterExternalIdStartsWith;
+            }
+
+            if (filterExternalIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.externalId.endsWith'] = filterExternalIdEndsWith;
+            }
+
+            if (filterExternalIdIn) {
+                localVarQueryParameter['filter.externalId.in'] = filterExternalIdIn;
+            }
+
+            if (filterExternalIdNotIn) {
+                localVarQueryParameter['filter.externalId.notIn'] = filterExternalIdNotIn;
+            }
+
+            if (filterExternalIdIsNull !== undefined) {
+                localVarQueryParameter['filter.externalId.isNull'] = filterExternalIdIsNull;
+            }
+
+            if (filterCorrelationIdEq !== undefined) {
+                localVarQueryParameter['filter.correlationId.eq'] = filterCorrelationIdEq;
+            }
+
+            if (filterCorrelationIdNotEq !== undefined) {
+                localVarQueryParameter['filter.correlationId.notEq'] = filterCorrelationIdNotEq;
+            }
+
+            if (filterCorrelationIdContains !== undefined) {
+                localVarQueryParameter['filter.correlationId.contains'] = filterCorrelationIdContains;
+            }
+
+            if (filterCorrelationIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.correlationId.startsWith'] = filterCorrelationIdStartsWith;
+            }
+
+            if (filterCorrelationIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.correlationId.endsWith'] = filterCorrelationIdEndsWith;
+            }
+
+            if (filterCorrelationIdIn) {
+                localVarQueryParameter['filter.correlationId.in'] = filterCorrelationIdIn;
+            }
+
+            if (filterCorrelationIdNotIn) {
+                localVarQueryParameter['filter.correlationId.notIn'] = filterCorrelationIdNotIn;
+            }
+
+            if (filterCorrelationIdIsNull !== undefined) {
+                localVarQueryParameter['filter.correlationId.isNull'] = filterCorrelationIdIsNull;
+            }
+
+            if (filterBlockchainEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.eq'] = filterBlockchainEq;
+            }
+
+            if (filterBlockchainNotEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.notEq'] = filterBlockchainNotEq;
+            }
+
+            if (filterBlockchainIn) {
+                localVarQueryParameter['filter.blockchain.in'] = filterBlockchainIn;
+            }
+
+            if (filterBlockchainNotIn) {
+                localVarQueryParameter['filter.blockchain.notIn'] = filterBlockchainNotIn;
+            }
+
+            if (filterStatus !== undefined) {
+                localVarQueryParameter['filter.status'] = filterStatus;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List all wallets within the organization
+         * @summary List organization wallets
+         * @param {V2ListGlobalWalletsRequest} v2ListGlobalWalletsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vaultServiceListGlobalWallets2: async (v2ListGlobalWalletsRequest: V2ListGlobalWalletsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListGlobalWalletsRequest' is not null or undefined
+            assertParamExists('vaultServiceListGlobalWallets2', 'v2ListGlobalWalletsRequest', v2ListGlobalWalletsRequest)
+            const localVarPath = `/v2/wallets:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListGlobalWalletsRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -311,10 +816,96 @@ export const WalletsApiAxiosParamCreator = function (configuration?: Configurati
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
          * @param {VaultServiceListVaultWalletsBlockchainEnum} [blockchain] The blockchain of the wallet
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {VaultServiceListVaultWalletsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterVaultIdEq] Exact match
+         * @param {string} [filterVaultIdNotEq] Not equal to
+         * @param {string} [filterVaultIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterVaultIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterVaultIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterVaultIdIn] Value is in the list
+         * @param {Array<string>} [filterVaultIdNotIn] Value is not in the list
+         * @param {boolean} [filterVaultIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterAddressEq] Exact match
+         * @param {string} [filterAddressNotEq] Not equal to
+         * @param {string} [filterAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIn] Value is in the list
+         * @param {Array<string>} [filterAddressNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIsNull] Check if field is null
+         * @param {string} [filterAliasEq] Exact match
+         * @param {string} [filterAliasNotEq] Not equal to
+         * @param {string} [filterAliasContains] Contains substring (case-insensitive)
+         * @param {string} [filterAliasStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAliasEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAliasIn] Value is in the list
+         * @param {Array<string>} [filterAliasNotIn] Value is not in the list
+         * @param {boolean} [filterAliasIsNull] Check if field is null
+         * @param {string} [filterExternalIdEq] Exact match
+         * @param {string} [filterExternalIdNotEq] Not equal to
+         * @param {string} [filterExternalIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterExternalIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterExternalIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterExternalIdIn] Value is in the list
+         * @param {Array<string>} [filterExternalIdNotIn] Value is not in the list
+         * @param {boolean} [filterExternalIdIsNull] Check if field is null
+         * @param {string} [filterCorrelationIdEq] Exact match
+         * @param {string} [filterCorrelationIdNotEq] Not equal to
+         * @param {string} [filterCorrelationIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCorrelationIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCorrelationIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCorrelationIdIn] Value is in the list
+         * @param {Array<string>} [filterCorrelationIdNotIn] Value is not in the list
+         * @param {boolean} [filterCorrelationIdIsNull] Check if field is null
+         * @param {VaultServiceListVaultWalletsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {VaultServiceListVaultWalletsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<VaultServiceListVaultWalletsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<VaultServiceListVaultWalletsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {VaultServiceListVaultWalletsFilterStatusEnum} [filterStatus] Filter by wallet status
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over wallet ID, name, address, alias, external ID, and correlation ID.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        vaultServiceListVaultWallets: async (vaultId: string, pageSize?: number, pageToken?: string, blockchain?: VaultServiceListVaultWalletsBlockchainEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        vaultServiceListVaultWallets: async (vaultId: string, pageSize?: number, pageToken?: string, blockchain?: VaultServiceListVaultWalletsBlockchainEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: VaultServiceListVaultWalletsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterVaultIdEq?: string, filterVaultIdNotEq?: string, filterVaultIdContains?: string, filterVaultIdStartsWith?: string, filterVaultIdEndsWith?: string, filterVaultIdIn?: Array<string>, filterVaultIdNotIn?: Array<string>, filterVaultIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterAddressEq?: string, filterAddressNotEq?: string, filterAddressContains?: string, filterAddressStartsWith?: string, filterAddressEndsWith?: string, filterAddressIn?: Array<string>, filterAddressNotIn?: Array<string>, filterAddressIsNull?: boolean, filterAliasEq?: string, filterAliasNotEq?: string, filterAliasContains?: string, filterAliasStartsWith?: string, filterAliasEndsWith?: string, filterAliasIn?: Array<string>, filterAliasNotIn?: Array<string>, filterAliasIsNull?: boolean, filterExternalIdEq?: string, filterExternalIdNotEq?: string, filterExternalIdContains?: string, filterExternalIdStartsWith?: string, filterExternalIdEndsWith?: string, filterExternalIdIn?: Array<string>, filterExternalIdNotIn?: Array<string>, filterExternalIdIsNull?: boolean, filterCorrelationIdEq?: string, filterCorrelationIdNotEq?: string, filterCorrelationIdContains?: string, filterCorrelationIdStartsWith?: string, filterCorrelationIdEndsWith?: string, filterCorrelationIdIn?: Array<string>, filterCorrelationIdNotIn?: Array<string>, filterCorrelationIdIsNull?: boolean, filterBlockchainEq?: VaultServiceListVaultWalletsFilterBlockchainEqEnum, filterBlockchainNotEq?: VaultServiceListVaultWalletsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<VaultServiceListVaultWalletsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<VaultServiceListVaultWalletsFilterBlockchainNotInEnum>, filterStatus?: VaultServiceListVaultWalletsFilterStatusEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vaultId' is not null or undefined
             assertParamExists('vaultServiceListVaultWallets', 'vaultId', vaultId)
             const localVarPath = `/v2/vaults/{vaultId}/wallets`
@@ -345,11 +936,430 @@ export const WalletsApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['blockchain'] = blockchain;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterVaultIdEq !== undefined) {
+                localVarQueryParameter['filter.vaultId.eq'] = filterVaultIdEq;
+            }
+
+            if (filterVaultIdNotEq !== undefined) {
+                localVarQueryParameter['filter.vaultId.notEq'] = filterVaultIdNotEq;
+            }
+
+            if (filterVaultIdContains !== undefined) {
+                localVarQueryParameter['filter.vaultId.contains'] = filterVaultIdContains;
+            }
+
+            if (filterVaultIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.vaultId.startsWith'] = filterVaultIdStartsWith;
+            }
+
+            if (filterVaultIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.vaultId.endsWith'] = filterVaultIdEndsWith;
+            }
+
+            if (filterVaultIdIn) {
+                localVarQueryParameter['filter.vaultId.in'] = filterVaultIdIn;
+            }
+
+            if (filterVaultIdNotIn) {
+                localVarQueryParameter['filter.vaultId.notIn'] = filterVaultIdNotIn;
+            }
+
+            if (filterVaultIdIsNull !== undefined) {
+                localVarQueryParameter['filter.vaultId.isNull'] = filterVaultIdIsNull;
+            }
+
+            if (filterNameEq !== undefined) {
+                localVarQueryParameter['filter.name.eq'] = filterNameEq;
+            }
+
+            if (filterNameNotEq !== undefined) {
+                localVarQueryParameter['filter.name.notEq'] = filterNameNotEq;
+            }
+
+            if (filterNameContains !== undefined) {
+                localVarQueryParameter['filter.name.contains'] = filterNameContains;
+            }
+
+            if (filterNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.name.startsWith'] = filterNameStartsWith;
+            }
+
+            if (filterNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.name.endsWith'] = filterNameEndsWith;
+            }
+
+            if (filterNameIn) {
+                localVarQueryParameter['filter.name.in'] = filterNameIn;
+            }
+
+            if (filterNameNotIn) {
+                localVarQueryParameter['filter.name.notIn'] = filterNameNotIn;
+            }
+
+            if (filterNameIsNull !== undefined) {
+                localVarQueryParameter['filter.name.isNull'] = filterNameIsNull;
+            }
+
+            if (filterAddressEq !== undefined) {
+                localVarQueryParameter['filter.address.eq'] = filterAddressEq;
+            }
+
+            if (filterAddressNotEq !== undefined) {
+                localVarQueryParameter['filter.address.notEq'] = filterAddressNotEq;
+            }
+
+            if (filterAddressContains !== undefined) {
+                localVarQueryParameter['filter.address.contains'] = filterAddressContains;
+            }
+
+            if (filterAddressStartsWith !== undefined) {
+                localVarQueryParameter['filter.address.startsWith'] = filterAddressStartsWith;
+            }
+
+            if (filterAddressEndsWith !== undefined) {
+                localVarQueryParameter['filter.address.endsWith'] = filterAddressEndsWith;
+            }
+
+            if (filterAddressIn) {
+                localVarQueryParameter['filter.address.in'] = filterAddressIn;
+            }
+
+            if (filterAddressNotIn) {
+                localVarQueryParameter['filter.address.notIn'] = filterAddressNotIn;
+            }
+
+            if (filterAddressIsNull !== undefined) {
+                localVarQueryParameter['filter.address.isNull'] = filterAddressIsNull;
+            }
+
+            if (filterAliasEq !== undefined) {
+                localVarQueryParameter['filter.alias.eq'] = filterAliasEq;
+            }
+
+            if (filterAliasNotEq !== undefined) {
+                localVarQueryParameter['filter.alias.notEq'] = filterAliasNotEq;
+            }
+
+            if (filterAliasContains !== undefined) {
+                localVarQueryParameter['filter.alias.contains'] = filterAliasContains;
+            }
+
+            if (filterAliasStartsWith !== undefined) {
+                localVarQueryParameter['filter.alias.startsWith'] = filterAliasStartsWith;
+            }
+
+            if (filterAliasEndsWith !== undefined) {
+                localVarQueryParameter['filter.alias.endsWith'] = filterAliasEndsWith;
+            }
+
+            if (filterAliasIn) {
+                localVarQueryParameter['filter.alias.in'] = filterAliasIn;
+            }
+
+            if (filterAliasNotIn) {
+                localVarQueryParameter['filter.alias.notIn'] = filterAliasNotIn;
+            }
+
+            if (filterAliasIsNull !== undefined) {
+                localVarQueryParameter['filter.alias.isNull'] = filterAliasIsNull;
+            }
+
+            if (filterExternalIdEq !== undefined) {
+                localVarQueryParameter['filter.externalId.eq'] = filterExternalIdEq;
+            }
+
+            if (filterExternalIdNotEq !== undefined) {
+                localVarQueryParameter['filter.externalId.notEq'] = filterExternalIdNotEq;
+            }
+
+            if (filterExternalIdContains !== undefined) {
+                localVarQueryParameter['filter.externalId.contains'] = filterExternalIdContains;
+            }
+
+            if (filterExternalIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.externalId.startsWith'] = filterExternalIdStartsWith;
+            }
+
+            if (filterExternalIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.externalId.endsWith'] = filterExternalIdEndsWith;
+            }
+
+            if (filterExternalIdIn) {
+                localVarQueryParameter['filter.externalId.in'] = filterExternalIdIn;
+            }
+
+            if (filterExternalIdNotIn) {
+                localVarQueryParameter['filter.externalId.notIn'] = filterExternalIdNotIn;
+            }
+
+            if (filterExternalIdIsNull !== undefined) {
+                localVarQueryParameter['filter.externalId.isNull'] = filterExternalIdIsNull;
+            }
+
+            if (filterCorrelationIdEq !== undefined) {
+                localVarQueryParameter['filter.correlationId.eq'] = filterCorrelationIdEq;
+            }
+
+            if (filterCorrelationIdNotEq !== undefined) {
+                localVarQueryParameter['filter.correlationId.notEq'] = filterCorrelationIdNotEq;
+            }
+
+            if (filterCorrelationIdContains !== undefined) {
+                localVarQueryParameter['filter.correlationId.contains'] = filterCorrelationIdContains;
+            }
+
+            if (filterCorrelationIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.correlationId.startsWith'] = filterCorrelationIdStartsWith;
+            }
+
+            if (filterCorrelationIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.correlationId.endsWith'] = filterCorrelationIdEndsWith;
+            }
+
+            if (filterCorrelationIdIn) {
+                localVarQueryParameter['filter.correlationId.in'] = filterCorrelationIdIn;
+            }
+
+            if (filterCorrelationIdNotIn) {
+                localVarQueryParameter['filter.correlationId.notIn'] = filterCorrelationIdNotIn;
+            }
+
+            if (filterCorrelationIdIsNull !== undefined) {
+                localVarQueryParameter['filter.correlationId.isNull'] = filterCorrelationIdIsNull;
+            }
+
+            if (filterBlockchainEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.eq'] = filterBlockchainEq;
+            }
+
+            if (filterBlockchainNotEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.notEq'] = filterBlockchainNotEq;
+            }
+
+            if (filterBlockchainIn) {
+                localVarQueryParameter['filter.blockchain.in'] = filterBlockchainIn;
+            }
+
+            if (filterBlockchainNotIn) {
+                localVarQueryParameter['filter.blockchain.notIn'] = filterBlockchainNotIn;
+            }
+
+            if (filterStatus !== undefined) {
+                localVarQueryParameter['filter.status'] = filterStatus;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List all wallets within a vault
+         * @summary List vault wallets
+         * @param {string} vaultId The vault ID
+         * @param {VaultServiceListVaultWallets2Request} vaultServiceListVaultWallets2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vaultServiceListVaultWallets2: async (vaultId: string, vaultServiceListVaultWallets2Request: VaultServiceListVaultWallets2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'vaultId' is not null or undefined
+            assertParamExists('vaultServiceListVaultWallets2', 'vaultId', vaultId)
+            // verify required parameter 'vaultServiceListVaultWallets2Request' is not null or undefined
+            assertParamExists('vaultServiceListVaultWallets2', 'vaultServiceListVaultWallets2Request', vaultServiceListVaultWallets2Request)
+            const localVarPath = `/v2/vaults/{vaultId}/wallets:list`
+                .replace(`{${"vaultId"}}`, encodeURIComponent(String(vaultId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(vaultServiceListVaultWallets2Request, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -537,13 +1547,112 @@ export const WalletsApiFp = function(configuration?: Configuration) {
          * @param {VaultServiceListGlobalWalletsBlockchainEnum} [blockchain] The blockchain of the wallet
          * @param {string} [correlationId] Correlation ID for tracking various actions on the wallet
          * @param {string} [address] The wallet address to filter by
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {VaultServiceListGlobalWalletsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterVaultIdEq] Exact match
+         * @param {string} [filterVaultIdNotEq] Not equal to
+         * @param {string} [filterVaultIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterVaultIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterVaultIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterVaultIdIn] Value is in the list
+         * @param {Array<string>} [filterVaultIdNotIn] Value is not in the list
+         * @param {boolean} [filterVaultIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterAddressEq] Exact match
+         * @param {string} [filterAddressNotEq] Not equal to
+         * @param {string} [filterAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIn] Value is in the list
+         * @param {Array<string>} [filterAddressNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIsNull] Check if field is null
+         * @param {string} [filterAliasEq] Exact match
+         * @param {string} [filterAliasNotEq] Not equal to
+         * @param {string} [filterAliasContains] Contains substring (case-insensitive)
+         * @param {string} [filterAliasStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAliasEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAliasIn] Value is in the list
+         * @param {Array<string>} [filterAliasNotIn] Value is not in the list
+         * @param {boolean} [filterAliasIsNull] Check if field is null
+         * @param {string} [filterExternalIdEq] Exact match
+         * @param {string} [filterExternalIdNotEq] Not equal to
+         * @param {string} [filterExternalIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterExternalIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterExternalIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterExternalIdIn] Value is in the list
+         * @param {Array<string>} [filterExternalIdNotIn] Value is not in the list
+         * @param {boolean} [filterExternalIdIsNull] Check if field is null
+         * @param {string} [filterCorrelationIdEq] Exact match
+         * @param {string} [filterCorrelationIdNotEq] Not equal to
+         * @param {string} [filterCorrelationIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCorrelationIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCorrelationIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCorrelationIdIn] Value is in the list
+         * @param {Array<string>} [filterCorrelationIdNotIn] Value is not in the list
+         * @param {boolean} [filterCorrelationIdIsNull] Check if field is null
+         * @param {VaultServiceListGlobalWalletsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {VaultServiceListGlobalWalletsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<VaultServiceListGlobalWalletsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<VaultServiceListGlobalWalletsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {VaultServiceListGlobalWalletsFilterStatusEnum} [filterStatus] Filter by wallet status
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over wallet ID, name, address, alias, external ID, and correlation ID.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async vaultServiceListGlobalWallets(pageSize?: number, pageToken?: string, blockchain?: VaultServiceListGlobalWalletsBlockchainEnum, correlationId?: string, address?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalWalletsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.vaultServiceListGlobalWallets(pageSize, pageToken, blockchain, correlationId, address, options);
+        async vaultServiceListGlobalWallets(pageSize?: number, pageToken?: string, blockchain?: VaultServiceListGlobalWalletsBlockchainEnum, correlationId?: string, address?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: VaultServiceListGlobalWalletsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterVaultIdEq?: string, filterVaultIdNotEq?: string, filterVaultIdContains?: string, filterVaultIdStartsWith?: string, filterVaultIdEndsWith?: string, filterVaultIdIn?: Array<string>, filterVaultIdNotIn?: Array<string>, filterVaultIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterAddressEq?: string, filterAddressNotEq?: string, filterAddressContains?: string, filterAddressStartsWith?: string, filterAddressEndsWith?: string, filterAddressIn?: Array<string>, filterAddressNotIn?: Array<string>, filterAddressIsNull?: boolean, filterAliasEq?: string, filterAliasNotEq?: string, filterAliasContains?: string, filterAliasStartsWith?: string, filterAliasEndsWith?: string, filterAliasIn?: Array<string>, filterAliasNotIn?: Array<string>, filterAliasIsNull?: boolean, filterExternalIdEq?: string, filterExternalIdNotEq?: string, filterExternalIdContains?: string, filterExternalIdStartsWith?: string, filterExternalIdEndsWith?: string, filterExternalIdIn?: Array<string>, filterExternalIdNotIn?: Array<string>, filterExternalIdIsNull?: boolean, filterCorrelationIdEq?: string, filterCorrelationIdNotEq?: string, filterCorrelationIdContains?: string, filterCorrelationIdStartsWith?: string, filterCorrelationIdEndsWith?: string, filterCorrelationIdIn?: Array<string>, filterCorrelationIdNotIn?: Array<string>, filterCorrelationIdIsNull?: boolean, filterBlockchainEq?: VaultServiceListGlobalWalletsFilterBlockchainEqEnum, filterBlockchainNotEq?: VaultServiceListGlobalWalletsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<VaultServiceListGlobalWalletsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<VaultServiceListGlobalWalletsFilterBlockchainNotInEnum>, filterStatus?: VaultServiceListGlobalWalletsFilterStatusEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalWalletsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vaultServiceListGlobalWallets(pageSize, pageToken, blockchain, correlationId, address, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterVaultIdEq, filterVaultIdNotEq, filterVaultIdContains, filterVaultIdStartsWith, filterVaultIdEndsWith, filterVaultIdIn, filterVaultIdNotIn, filterVaultIdIsNull, filterNameEq, filterNameNotEq, filterNameContains, filterNameStartsWith, filterNameEndsWith, filterNameIn, filterNameNotIn, filterNameIsNull, filterAddressEq, filterAddressNotEq, filterAddressContains, filterAddressStartsWith, filterAddressEndsWith, filterAddressIn, filterAddressNotIn, filterAddressIsNull, filterAliasEq, filterAliasNotEq, filterAliasContains, filterAliasStartsWith, filterAliasEndsWith, filterAliasIn, filterAliasNotIn, filterAliasIsNull, filterExternalIdEq, filterExternalIdNotEq, filterExternalIdContains, filterExternalIdStartsWith, filterExternalIdEndsWith, filterExternalIdIn, filterExternalIdNotIn, filterExternalIdIsNull, filterCorrelationIdEq, filterCorrelationIdNotEq, filterCorrelationIdContains, filterCorrelationIdStartsWith, filterCorrelationIdEndsWith, filterCorrelationIdIn, filterCorrelationIdNotIn, filterCorrelationIdIsNull, filterBlockchainEq, filterBlockchainNotEq, filterBlockchainIn, filterBlockchainNotIn, filterStatus, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WalletsApi.vaultServiceListGlobalWallets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all wallets within the organization
+         * @summary List organization wallets
+         * @param {V2ListGlobalWalletsRequest} v2ListGlobalWalletsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async vaultServiceListGlobalWallets2(v2ListGlobalWalletsRequest: V2ListGlobalWalletsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalWalletsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vaultServiceListGlobalWallets2(v2ListGlobalWalletsRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WalletsApi.vaultServiceListGlobalWallets2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -553,13 +1662,113 @@ export const WalletsApiFp = function(configuration?: Configuration) {
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
          * @param {VaultServiceListVaultWalletsBlockchainEnum} [blockchain] The blockchain of the wallet
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {VaultServiceListVaultWalletsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterVaultIdEq] Exact match
+         * @param {string} [filterVaultIdNotEq] Not equal to
+         * @param {string} [filterVaultIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterVaultIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterVaultIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterVaultIdIn] Value is in the list
+         * @param {Array<string>} [filterVaultIdNotIn] Value is not in the list
+         * @param {boolean} [filterVaultIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterAddressEq] Exact match
+         * @param {string} [filterAddressNotEq] Not equal to
+         * @param {string} [filterAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIn] Value is in the list
+         * @param {Array<string>} [filterAddressNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIsNull] Check if field is null
+         * @param {string} [filterAliasEq] Exact match
+         * @param {string} [filterAliasNotEq] Not equal to
+         * @param {string} [filterAliasContains] Contains substring (case-insensitive)
+         * @param {string} [filterAliasStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAliasEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAliasIn] Value is in the list
+         * @param {Array<string>} [filterAliasNotIn] Value is not in the list
+         * @param {boolean} [filterAliasIsNull] Check if field is null
+         * @param {string} [filterExternalIdEq] Exact match
+         * @param {string} [filterExternalIdNotEq] Not equal to
+         * @param {string} [filterExternalIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterExternalIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterExternalIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterExternalIdIn] Value is in the list
+         * @param {Array<string>} [filterExternalIdNotIn] Value is not in the list
+         * @param {boolean} [filterExternalIdIsNull] Check if field is null
+         * @param {string} [filterCorrelationIdEq] Exact match
+         * @param {string} [filterCorrelationIdNotEq] Not equal to
+         * @param {string} [filterCorrelationIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCorrelationIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCorrelationIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCorrelationIdIn] Value is in the list
+         * @param {Array<string>} [filterCorrelationIdNotIn] Value is not in the list
+         * @param {boolean} [filterCorrelationIdIsNull] Check if field is null
+         * @param {VaultServiceListVaultWalletsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {VaultServiceListVaultWalletsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<VaultServiceListVaultWalletsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<VaultServiceListVaultWalletsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {VaultServiceListVaultWalletsFilterStatusEnum} [filterStatus] Filter by wallet status
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over wallet ID, name, address, alias, external ID, and correlation ID.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async vaultServiceListVaultWallets(vaultId: string, pageSize?: number, pageToken?: string, blockchain?: VaultServiceListVaultWalletsBlockchainEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListVaultWalletsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.vaultServiceListVaultWallets(vaultId, pageSize, pageToken, blockchain, options);
+        async vaultServiceListVaultWallets(vaultId: string, pageSize?: number, pageToken?: string, blockchain?: VaultServiceListVaultWalletsBlockchainEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: VaultServiceListVaultWalletsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterVaultIdEq?: string, filterVaultIdNotEq?: string, filterVaultIdContains?: string, filterVaultIdStartsWith?: string, filterVaultIdEndsWith?: string, filterVaultIdIn?: Array<string>, filterVaultIdNotIn?: Array<string>, filterVaultIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterAddressEq?: string, filterAddressNotEq?: string, filterAddressContains?: string, filterAddressStartsWith?: string, filterAddressEndsWith?: string, filterAddressIn?: Array<string>, filterAddressNotIn?: Array<string>, filterAddressIsNull?: boolean, filterAliasEq?: string, filterAliasNotEq?: string, filterAliasContains?: string, filterAliasStartsWith?: string, filterAliasEndsWith?: string, filterAliasIn?: Array<string>, filterAliasNotIn?: Array<string>, filterAliasIsNull?: boolean, filterExternalIdEq?: string, filterExternalIdNotEq?: string, filterExternalIdContains?: string, filterExternalIdStartsWith?: string, filterExternalIdEndsWith?: string, filterExternalIdIn?: Array<string>, filterExternalIdNotIn?: Array<string>, filterExternalIdIsNull?: boolean, filterCorrelationIdEq?: string, filterCorrelationIdNotEq?: string, filterCorrelationIdContains?: string, filterCorrelationIdStartsWith?: string, filterCorrelationIdEndsWith?: string, filterCorrelationIdIn?: Array<string>, filterCorrelationIdNotIn?: Array<string>, filterCorrelationIdIsNull?: boolean, filterBlockchainEq?: VaultServiceListVaultWalletsFilterBlockchainEqEnum, filterBlockchainNotEq?: VaultServiceListVaultWalletsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<VaultServiceListVaultWalletsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<VaultServiceListVaultWalletsFilterBlockchainNotInEnum>, filterStatus?: VaultServiceListVaultWalletsFilterStatusEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListVaultWalletsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vaultServiceListVaultWallets(vaultId, pageSize, pageToken, blockchain, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterVaultIdEq, filterVaultIdNotEq, filterVaultIdContains, filterVaultIdStartsWith, filterVaultIdEndsWith, filterVaultIdIn, filterVaultIdNotIn, filterVaultIdIsNull, filterNameEq, filterNameNotEq, filterNameContains, filterNameStartsWith, filterNameEndsWith, filterNameIn, filterNameNotIn, filterNameIsNull, filterAddressEq, filterAddressNotEq, filterAddressContains, filterAddressStartsWith, filterAddressEndsWith, filterAddressIn, filterAddressNotIn, filterAddressIsNull, filterAliasEq, filterAliasNotEq, filterAliasContains, filterAliasStartsWith, filterAliasEndsWith, filterAliasIn, filterAliasNotIn, filterAliasIsNull, filterExternalIdEq, filterExternalIdNotEq, filterExternalIdContains, filterExternalIdStartsWith, filterExternalIdEndsWith, filterExternalIdIn, filterExternalIdNotIn, filterExternalIdIsNull, filterCorrelationIdEq, filterCorrelationIdNotEq, filterCorrelationIdContains, filterCorrelationIdStartsWith, filterCorrelationIdEndsWith, filterCorrelationIdIn, filterCorrelationIdNotIn, filterCorrelationIdIsNull, filterBlockchainEq, filterBlockchainNotEq, filterBlockchainIn, filterBlockchainNotIn, filterStatus, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WalletsApi.vaultServiceListVaultWallets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all wallets within a vault
+         * @summary List vault wallets
+         * @param {string} vaultId The vault ID
+         * @param {VaultServiceListVaultWallets2Request} vaultServiceListVaultWallets2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async vaultServiceListVaultWallets2(vaultId: string, vaultServiceListVaultWallets2Request: VaultServiceListVaultWallets2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListVaultWalletsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vaultServiceListVaultWallets2(vaultId, vaultServiceListVaultWallets2Request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WalletsApi.vaultServiceListVaultWallets2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -660,7 +1869,17 @@ export const WalletsApiFactory = function (configuration?: Configuration, basePa
          * @throws {RequiredError}
          */
         vaultServiceListGlobalWallets(requestParameters: WalletsApiVaultServiceListGlobalWalletsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListGlobalWalletsResponse> {
-            return localVarFp.vaultServiceListGlobalWallets(requestParameters.pageSize, requestParameters.pageToken, requestParameters.blockchain, requestParameters.correlationId, requestParameters.address, options).then((request) => request(axios, basePath));
+            return localVarFp.vaultServiceListGlobalWallets(requestParameters.pageSize, requestParameters.pageToken, requestParameters.blockchain, requestParameters.correlationId, requestParameters.address, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterVaultIdEq, requestParameters.filterVaultIdNotEq, requestParameters.filterVaultIdContains, requestParameters.filterVaultIdStartsWith, requestParameters.filterVaultIdEndsWith, requestParameters.filterVaultIdIn, requestParameters.filterVaultIdNotIn, requestParameters.filterVaultIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterAddressEq, requestParameters.filterAddressNotEq, requestParameters.filterAddressContains, requestParameters.filterAddressStartsWith, requestParameters.filterAddressEndsWith, requestParameters.filterAddressIn, requestParameters.filterAddressNotIn, requestParameters.filterAddressIsNull, requestParameters.filterAliasEq, requestParameters.filterAliasNotEq, requestParameters.filterAliasContains, requestParameters.filterAliasStartsWith, requestParameters.filterAliasEndsWith, requestParameters.filterAliasIn, requestParameters.filterAliasNotIn, requestParameters.filterAliasIsNull, requestParameters.filterExternalIdEq, requestParameters.filterExternalIdNotEq, requestParameters.filterExternalIdContains, requestParameters.filterExternalIdStartsWith, requestParameters.filterExternalIdEndsWith, requestParameters.filterExternalIdIn, requestParameters.filterExternalIdNotIn, requestParameters.filterExternalIdIsNull, requestParameters.filterCorrelationIdEq, requestParameters.filterCorrelationIdNotEq, requestParameters.filterCorrelationIdContains, requestParameters.filterCorrelationIdStartsWith, requestParameters.filterCorrelationIdEndsWith, requestParameters.filterCorrelationIdIn, requestParameters.filterCorrelationIdNotIn, requestParameters.filterCorrelationIdIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterStatus, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all wallets within the organization
+         * @summary List organization wallets
+         * @param {WalletsApiVaultServiceListGlobalWallets2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vaultServiceListGlobalWallets2(requestParameters: WalletsApiVaultServiceListGlobalWallets2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListGlobalWalletsResponse> {
+            return localVarFp.vaultServiceListGlobalWallets2(requestParameters.v2ListGlobalWalletsRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * List all wallets within a vault
@@ -670,7 +1889,17 @@ export const WalletsApiFactory = function (configuration?: Configuration, basePa
          * @throws {RequiredError}
          */
         vaultServiceListVaultWallets(requestParameters: WalletsApiVaultServiceListVaultWalletsRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2ListVaultWalletsResponse> {
-            return localVarFp.vaultServiceListVaultWallets(requestParameters.vaultId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.blockchain, options).then((request) => request(axios, basePath));
+            return localVarFp.vaultServiceListVaultWallets(requestParameters.vaultId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.blockchain, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterVaultIdEq, requestParameters.filterVaultIdNotEq, requestParameters.filterVaultIdContains, requestParameters.filterVaultIdStartsWith, requestParameters.filterVaultIdEndsWith, requestParameters.filterVaultIdIn, requestParameters.filterVaultIdNotIn, requestParameters.filterVaultIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterAddressEq, requestParameters.filterAddressNotEq, requestParameters.filterAddressContains, requestParameters.filterAddressStartsWith, requestParameters.filterAddressEndsWith, requestParameters.filterAddressIn, requestParameters.filterAddressNotIn, requestParameters.filterAddressIsNull, requestParameters.filterAliasEq, requestParameters.filterAliasNotEq, requestParameters.filterAliasContains, requestParameters.filterAliasStartsWith, requestParameters.filterAliasEndsWith, requestParameters.filterAliasIn, requestParameters.filterAliasNotIn, requestParameters.filterAliasIsNull, requestParameters.filterExternalIdEq, requestParameters.filterExternalIdNotEq, requestParameters.filterExternalIdContains, requestParameters.filterExternalIdStartsWith, requestParameters.filterExternalIdEndsWith, requestParameters.filterExternalIdIn, requestParameters.filterExternalIdNotIn, requestParameters.filterExternalIdIsNull, requestParameters.filterCorrelationIdEq, requestParameters.filterCorrelationIdNotEq, requestParameters.filterCorrelationIdContains, requestParameters.filterCorrelationIdStartsWith, requestParameters.filterCorrelationIdEndsWith, requestParameters.filterCorrelationIdIn, requestParameters.filterCorrelationIdNotIn, requestParameters.filterCorrelationIdIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterStatus, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all wallets within a vault
+         * @summary List vault wallets
+         * @param {WalletsApiVaultServiceListVaultWallets2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vaultServiceListVaultWallets2(requestParameters: WalletsApiVaultServiceListVaultWallets2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListVaultWalletsResponse> {
+            return localVarFp.vaultServiceListVaultWallets2(requestParameters.vaultId, requestParameters.vaultServiceListVaultWallets2Request, options).then((request) => request(axios, basePath));
         },
         /**
          * Update a wallet\'s name and description by ID
@@ -833,6 +2062,622 @@ export interface WalletsApiVaultServiceListGlobalWalletsRequest {
      * @memberof WalletsApiVaultServiceListGlobalWallets
      */
     readonly address?: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly paginationOrder?: VaultServiceListGlobalWalletsPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterVaultIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterVaultIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterVaultIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterVaultIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterVaultIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterVaultIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterVaultIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterVaultIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterNameIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAddressEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAddressNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAddressContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAddressStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAddressEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAddressIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAddressNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAddressIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAliasEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAliasNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAliasContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAliasStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAliasEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAliasIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAliasNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterAliasIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterExternalIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterExternalIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterExternalIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterExternalIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterExternalIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterExternalIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterExternalIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterExternalIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCorrelationIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCorrelationIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCorrelationIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCorrelationIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCorrelationIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCorrelationIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCorrelationIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCorrelationIdIsNull?: boolean
+
+    /**
+     * Exact blockchain match
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterBlockchainEq?: VaultServiceListGlobalWalletsFilterBlockchainEqEnum
+
+    /**
+     * Exclude this blockchain
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterBlockchainNotEq?: VaultServiceListGlobalWalletsFilterBlockchainNotEqEnum
+
+    /**
+     * Blockchain is in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterBlockchainIn?: Array<VaultServiceListGlobalWalletsFilterBlockchainInEnum>
+
+    /**
+     * Blockchain is not in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterBlockchainNotIn?: Array<VaultServiceListGlobalWalletsFilterBlockchainNotInEnum>
+
+    /**
+     * Filter by wallet status
+     * @type {'CREATED' | 'PROVISIONING' | 'PROVISIONED_WALLET' | 'PROVISIONING_POLICY' | 'PROVISIONING_COMPLIANCE' | 'PROVISIONED_COMPLIANCE' | 'PROVISIONED' | 'PROVISIONING_FAILED'}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterStatus?: VaultServiceListGlobalWalletsFilterStatusEnum
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Case-insensitive search over wallet ID, name, address, alias, external ID, and correlation ID.
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListGlobalWallets
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for vaultServiceListGlobalWallets2 operation in WalletsApi.
+ * @export
+ * @interface WalletsApiVaultServiceListGlobalWallets2Request
+ */
+export interface WalletsApiVaultServiceListGlobalWallets2Request {
+    /**
+     * 
+     * @type {V2ListGlobalWalletsRequest}
+     * @memberof WalletsApiVaultServiceListGlobalWallets2
+     */
+    readonly v2ListGlobalWalletsRequest: V2ListGlobalWalletsRequest
 }
 
 /**
@@ -868,6 +2713,629 @@ export interface WalletsApiVaultServiceListVaultWalletsRequest {
      * @memberof WalletsApiVaultServiceListVaultWallets
      */
     readonly blockchain?: VaultServiceListVaultWalletsBlockchainEnum
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly paginationOrder?: VaultServiceListVaultWalletsPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterVaultIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterVaultIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterVaultIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterVaultIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterVaultIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterVaultIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterVaultIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterVaultIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterNameIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAddressEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAddressNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAddressContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAddressStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAddressEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAddressIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAddressNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAddressIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAliasEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAliasNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAliasContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAliasStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAliasEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAliasIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAliasNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterAliasIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterExternalIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterExternalIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterExternalIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterExternalIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterExternalIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterExternalIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterExternalIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterExternalIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCorrelationIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCorrelationIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCorrelationIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCorrelationIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCorrelationIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCorrelationIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCorrelationIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCorrelationIdIsNull?: boolean
+
+    /**
+     * Exact blockchain match
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterBlockchainEq?: VaultServiceListVaultWalletsFilterBlockchainEqEnum
+
+    /**
+     * Exclude this blockchain
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterBlockchainNotEq?: VaultServiceListVaultWalletsFilterBlockchainNotEqEnum
+
+    /**
+     * Blockchain is in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterBlockchainIn?: Array<VaultServiceListVaultWalletsFilterBlockchainInEnum>
+
+    /**
+     * Blockchain is not in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterBlockchainNotIn?: Array<VaultServiceListVaultWalletsFilterBlockchainNotInEnum>
+
+    /**
+     * Filter by wallet status
+     * @type {'CREATED' | 'PROVISIONING' | 'PROVISIONED_WALLET' | 'PROVISIONING_POLICY' | 'PROVISIONING_COMPLIANCE' | 'PROVISIONED_COMPLIANCE' | 'PROVISIONED' | 'PROVISIONING_FAILED'}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterStatus?: VaultServiceListVaultWalletsFilterStatusEnum
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Case-insensitive search over wallet ID, name, address, alias, external ID, and correlation ID.
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for vaultServiceListVaultWallets2 operation in WalletsApi.
+ * @export
+ * @interface WalletsApiVaultServiceListVaultWallets2Request
+ */
+export interface WalletsApiVaultServiceListVaultWallets2Request {
+    /**
+     * The vault ID
+     * @type {string}
+     * @memberof WalletsApiVaultServiceListVaultWallets2
+     */
+    readonly vaultId: string
+
+    /**
+     * 
+     * @type {VaultServiceListVaultWallets2Request}
+     * @memberof WalletsApiVaultServiceListVaultWallets2
+     */
+    readonly vaultServiceListVaultWallets2Request: VaultServiceListVaultWallets2Request
 }
 
 /**
@@ -1002,7 +3470,19 @@ export class WalletsApi extends BaseAPI {
      * @memberof WalletsApi
      */
     public vaultServiceListGlobalWallets(requestParameters: WalletsApiVaultServiceListGlobalWalletsRequest = {}, options?: RawAxiosRequestConfig) {
-        return WalletsApiFp(this.configuration).vaultServiceListGlobalWallets(requestParameters.pageSize, requestParameters.pageToken, requestParameters.blockchain, requestParameters.correlationId, requestParameters.address, options).then((request) => request(this.axios, this.basePath));
+        return WalletsApiFp(this.configuration).vaultServiceListGlobalWallets(requestParameters.pageSize, requestParameters.pageToken, requestParameters.blockchain, requestParameters.correlationId, requestParameters.address, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterVaultIdEq, requestParameters.filterVaultIdNotEq, requestParameters.filterVaultIdContains, requestParameters.filterVaultIdStartsWith, requestParameters.filterVaultIdEndsWith, requestParameters.filterVaultIdIn, requestParameters.filterVaultIdNotIn, requestParameters.filterVaultIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterAddressEq, requestParameters.filterAddressNotEq, requestParameters.filterAddressContains, requestParameters.filterAddressStartsWith, requestParameters.filterAddressEndsWith, requestParameters.filterAddressIn, requestParameters.filterAddressNotIn, requestParameters.filterAddressIsNull, requestParameters.filterAliasEq, requestParameters.filterAliasNotEq, requestParameters.filterAliasContains, requestParameters.filterAliasStartsWith, requestParameters.filterAliasEndsWith, requestParameters.filterAliasIn, requestParameters.filterAliasNotIn, requestParameters.filterAliasIsNull, requestParameters.filterExternalIdEq, requestParameters.filterExternalIdNotEq, requestParameters.filterExternalIdContains, requestParameters.filterExternalIdStartsWith, requestParameters.filterExternalIdEndsWith, requestParameters.filterExternalIdIn, requestParameters.filterExternalIdNotIn, requestParameters.filterExternalIdIsNull, requestParameters.filterCorrelationIdEq, requestParameters.filterCorrelationIdNotEq, requestParameters.filterCorrelationIdContains, requestParameters.filterCorrelationIdStartsWith, requestParameters.filterCorrelationIdEndsWith, requestParameters.filterCorrelationIdIn, requestParameters.filterCorrelationIdNotIn, requestParameters.filterCorrelationIdIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterStatus, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all wallets within the organization
+     * @summary List organization wallets
+     * @param {WalletsApiVaultServiceListGlobalWallets2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WalletsApi
+     */
+    public vaultServiceListGlobalWallets2(requestParameters: WalletsApiVaultServiceListGlobalWallets2Request, options?: RawAxiosRequestConfig) {
+        return WalletsApiFp(this.configuration).vaultServiceListGlobalWallets2(requestParameters.v2ListGlobalWalletsRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1014,7 +3494,19 @@ export class WalletsApi extends BaseAPI {
      * @memberof WalletsApi
      */
     public vaultServiceListVaultWallets(requestParameters: WalletsApiVaultServiceListVaultWalletsRequest, options?: RawAxiosRequestConfig) {
-        return WalletsApiFp(this.configuration).vaultServiceListVaultWallets(requestParameters.vaultId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.blockchain, options).then((request) => request(this.axios, this.basePath));
+        return WalletsApiFp(this.configuration).vaultServiceListVaultWallets(requestParameters.vaultId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.blockchain, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterVaultIdEq, requestParameters.filterVaultIdNotEq, requestParameters.filterVaultIdContains, requestParameters.filterVaultIdStartsWith, requestParameters.filterVaultIdEndsWith, requestParameters.filterVaultIdIn, requestParameters.filterVaultIdNotIn, requestParameters.filterVaultIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterAddressEq, requestParameters.filterAddressNotEq, requestParameters.filterAddressContains, requestParameters.filterAddressStartsWith, requestParameters.filterAddressEndsWith, requestParameters.filterAddressIn, requestParameters.filterAddressNotIn, requestParameters.filterAddressIsNull, requestParameters.filterAliasEq, requestParameters.filterAliasNotEq, requestParameters.filterAliasContains, requestParameters.filterAliasStartsWith, requestParameters.filterAliasEndsWith, requestParameters.filterAliasIn, requestParameters.filterAliasNotIn, requestParameters.filterAliasIsNull, requestParameters.filterExternalIdEq, requestParameters.filterExternalIdNotEq, requestParameters.filterExternalIdContains, requestParameters.filterExternalIdStartsWith, requestParameters.filterExternalIdEndsWith, requestParameters.filterExternalIdIn, requestParameters.filterExternalIdNotIn, requestParameters.filterExternalIdIsNull, requestParameters.filterCorrelationIdEq, requestParameters.filterCorrelationIdNotEq, requestParameters.filterCorrelationIdContains, requestParameters.filterCorrelationIdStartsWith, requestParameters.filterCorrelationIdEndsWith, requestParameters.filterCorrelationIdIn, requestParameters.filterCorrelationIdNotIn, requestParameters.filterCorrelationIdIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterStatus, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all wallets within a vault
+     * @summary List vault wallets
+     * @param {WalletsApiVaultServiceListVaultWallets2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WalletsApi
+     */
+    public vaultServiceListVaultWallets2(requestParameters: WalletsApiVaultServiceListVaultWallets2Request, options?: RawAxiosRequestConfig) {
+        return WalletsApiFp(this.configuration).vaultServiceListVaultWallets2(requestParameters.vaultId, requestParameters.vaultServiceListVaultWallets2Request, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1063,6 +3555,100 @@ export type VaultServiceListGlobalWalletsBlockchainEnum = typeof VaultServiceLis
 /**
  * @export
  */
+export const VaultServiceListGlobalWalletsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type VaultServiceListGlobalWalletsPaginationOrderEnum = typeof VaultServiceListGlobalWalletsPaginationOrderEnum[keyof typeof VaultServiceListGlobalWalletsPaginationOrderEnum];
+/**
+ * @export
+ */
+export const VaultServiceListGlobalWalletsFilterBlockchainEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type VaultServiceListGlobalWalletsFilterBlockchainEqEnum = typeof VaultServiceListGlobalWalletsFilterBlockchainEqEnum[keyof typeof VaultServiceListGlobalWalletsFilterBlockchainEqEnum];
+/**
+ * @export
+ */
+export const VaultServiceListGlobalWalletsFilterBlockchainNotEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type VaultServiceListGlobalWalletsFilterBlockchainNotEqEnum = typeof VaultServiceListGlobalWalletsFilterBlockchainNotEqEnum[keyof typeof VaultServiceListGlobalWalletsFilterBlockchainNotEqEnum];
+/**
+ * @export
+ */
+export const VaultServiceListGlobalWalletsFilterBlockchainInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type VaultServiceListGlobalWalletsFilterBlockchainInEnum = typeof VaultServiceListGlobalWalletsFilterBlockchainInEnum[keyof typeof VaultServiceListGlobalWalletsFilterBlockchainInEnum];
+/**
+ * @export
+ */
+export const VaultServiceListGlobalWalletsFilterBlockchainNotInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type VaultServiceListGlobalWalletsFilterBlockchainNotInEnum = typeof VaultServiceListGlobalWalletsFilterBlockchainNotInEnum[keyof typeof VaultServiceListGlobalWalletsFilterBlockchainNotInEnum];
+/**
+ * @export
+ */
+export const VaultServiceListGlobalWalletsFilterStatusEnum = {
+    Created: 'CREATED',
+    Provisioning: 'PROVISIONING',
+    ProvisionedWallet: 'PROVISIONED_WALLET',
+    ProvisioningPolicy: 'PROVISIONING_POLICY',
+    ProvisioningCompliance: 'PROVISIONING_COMPLIANCE',
+    ProvisionedCompliance: 'PROVISIONED_COMPLIANCE',
+    Provisioned: 'PROVISIONED',
+    ProvisioningFailed: 'PROVISIONING_FAILED'
+} as const;
+export type VaultServiceListGlobalWalletsFilterStatusEnum = typeof VaultServiceListGlobalWalletsFilterStatusEnum[keyof typeof VaultServiceListGlobalWalletsFilterStatusEnum];
+/**
+ * @export
+ */
 export const VaultServiceListVaultWalletsBlockchainEnum = {
     Avalanche: 'AVALANCHE',
     Ethereum: 'ETHEREUM',
@@ -1078,3 +3664,97 @@ export const VaultServiceListVaultWalletsBlockchainEnum = {
     Bitcoin: 'BITCOIN'
 } as const;
 export type VaultServiceListVaultWalletsBlockchainEnum = typeof VaultServiceListVaultWalletsBlockchainEnum[keyof typeof VaultServiceListVaultWalletsBlockchainEnum];
+/**
+ * @export
+ */
+export const VaultServiceListVaultWalletsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type VaultServiceListVaultWalletsPaginationOrderEnum = typeof VaultServiceListVaultWalletsPaginationOrderEnum[keyof typeof VaultServiceListVaultWalletsPaginationOrderEnum];
+/**
+ * @export
+ */
+export const VaultServiceListVaultWalletsFilterBlockchainEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type VaultServiceListVaultWalletsFilterBlockchainEqEnum = typeof VaultServiceListVaultWalletsFilterBlockchainEqEnum[keyof typeof VaultServiceListVaultWalletsFilterBlockchainEqEnum];
+/**
+ * @export
+ */
+export const VaultServiceListVaultWalletsFilterBlockchainNotEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type VaultServiceListVaultWalletsFilterBlockchainNotEqEnum = typeof VaultServiceListVaultWalletsFilterBlockchainNotEqEnum[keyof typeof VaultServiceListVaultWalletsFilterBlockchainNotEqEnum];
+/**
+ * @export
+ */
+export const VaultServiceListVaultWalletsFilterBlockchainInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type VaultServiceListVaultWalletsFilterBlockchainInEnum = typeof VaultServiceListVaultWalletsFilterBlockchainInEnum[keyof typeof VaultServiceListVaultWalletsFilterBlockchainInEnum];
+/**
+ * @export
+ */
+export const VaultServiceListVaultWalletsFilterBlockchainNotInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type VaultServiceListVaultWalletsFilterBlockchainNotInEnum = typeof VaultServiceListVaultWalletsFilterBlockchainNotInEnum[keyof typeof VaultServiceListVaultWalletsFilterBlockchainNotInEnum];
+/**
+ * @export
+ */
+export const VaultServiceListVaultWalletsFilterStatusEnum = {
+    Created: 'CREATED',
+    Provisioning: 'PROVISIONING',
+    ProvisionedWallet: 'PROVISIONED_WALLET',
+    ProvisioningPolicy: 'PROVISIONING_POLICY',
+    ProvisioningCompliance: 'PROVISIONING_COMPLIANCE',
+    ProvisionedCompliance: 'PROVISIONED_COMPLIANCE',
+    Provisioned: 'PROVISIONED',
+    ProvisioningFailed: 'PROVISIONING_FAILED'
+} as const;
+export type VaultServiceListVaultWalletsFilterStatusEnum = typeof VaultServiceListVaultWalletsFilterStatusEnum[keyof typeof VaultServiceListVaultWalletsFilterStatusEnum];

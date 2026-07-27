@@ -22,7 +22,8 @@
 
 export const V2SubscriptionDomain = {
     Transaction: 'TRANSACTION',
-    Wallet: 'WALLET'
+    Wallet: 'WALLET',
+    Approval: 'APPROVAL'
 } as const;
 
 export type V2SubscriptionDomain = typeof V2SubscriptionDomain[keyof typeof V2SubscriptionDomain];

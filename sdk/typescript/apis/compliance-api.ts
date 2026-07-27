@@ -69,29 +69,29 @@ export const ComplianceApiAxiosParamCreator = function (configuration?: Configur
         /**
          * Search for VASPs using the notabene search endpoint
          * @summary Search for VASPs
-         * @param {string} [q] string to query
-         * @param {string} [emailDomain] filter on email domain
-         * @param {string} [chainalysisName] filter on chainalysis name
-         * @param {boolean} [hasAdmin] filter on hasAdmin (true or false)
-         * @param {string} [badge] filter by badge
-         * @param {string} [jurisdictions] filter by jurisdictions (multiple jurisdictions can be provided as a comma-separated list)
-         * @param {string} [fields] csv of fields to return
-         * @param {number} [page] page number
-         * @param {number} [perPage] records per page
-         * @param {string} [order] field to order by
-         * @param {boolean} [all] return all records
-         * @param {string} [listingType] Choose how gateway VASPs and non-gateway VASPs are returned. By default, exclude_subsidiaries.
-         * @param {boolean} [includeUncheckedVasps] Defaults to false Include VASPs that have not been internally checked
-         * @param {boolean} [includeActiveSendersOnly] Defaults to false Include only VASPs that are actively sending transactions
-         * @param {boolean} [includeActiveReceiversOnly] Defaults to false Include only VASPs that are actively receiving transactions
-         * @param {string} [regulatoryStatus] Include only VASPs matching the specified regulatory status
-         * @param {string} [networkStatus] Include only VASPs matching the specified network status
-         * @param {string} [asset] Asset symbol, provide when filtering by wallet
-         * @param {string} [reviewedByVaspDid] Include reviewed VASPs for the specified DID
-         * @param {boolean} [showJurisdictionStatus] Include jurisdiction status information
-         * @param {string} [reviewValue] Include reviewed VASPs containing the specified value
-         * @param {Array<string>} [reviewIncludeInWidget] Include VASPs based on review \&quot;included in widget\&quot; status
-         * @param {string} [filterByJurisdictionStatus] Filter by specified jurisdiction status
+         * @param {string} [q] 
+         * @param {string} [emailDomain] 
+         * @param {string} [chainalysisName] 
+         * @param {boolean} [hasAdmin] 
+         * @param {string} [badge] 
+         * @param {string} [jurisdictions] 
+         * @param {string} [fields] 
+         * @param {number} [page] 
+         * @param {number} [perPage] 
+         * @param {string} [order] 
+         * @param {boolean} [all] 
+         * @param {string} [listingType] 
+         * @param {boolean} [includeUncheckedVasps] 
+         * @param {boolean} [includeActiveSendersOnly] 
+         * @param {boolean} [includeActiveReceiversOnly] 
+         * @param {string} [regulatoryStatus] 
+         * @param {string} [networkStatus] 
+         * @param {string} [asset] 
+         * @param {string} [reviewedByVaspDid] 
+         * @param {boolean} [showJurisdictionStatus] 
+         * @param {string} [reviewValue] 
+         * @param {Array<string>} [reviewIncludeInWidget] 
+         * @param {string} [filterByJurisdictionStatus] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -239,29 +239,29 @@ export const ComplianceApiFp = function(configuration?: Configuration) {
         /**
          * Search for VASPs using the notabene search endpoint
          * @summary Search for VASPs
-         * @param {string} [q] string to query
-         * @param {string} [emailDomain] filter on email domain
-         * @param {string} [chainalysisName] filter on chainalysis name
-         * @param {boolean} [hasAdmin] filter on hasAdmin (true or false)
-         * @param {string} [badge] filter by badge
-         * @param {string} [jurisdictions] filter by jurisdictions (multiple jurisdictions can be provided as a comma-separated list)
-         * @param {string} [fields] csv of fields to return
-         * @param {number} [page] page number
-         * @param {number} [perPage] records per page
-         * @param {string} [order] field to order by
-         * @param {boolean} [all] return all records
-         * @param {string} [listingType] Choose how gateway VASPs and non-gateway VASPs are returned. By default, exclude_subsidiaries.
-         * @param {boolean} [includeUncheckedVasps] Defaults to false Include VASPs that have not been internally checked
-         * @param {boolean} [includeActiveSendersOnly] Defaults to false Include only VASPs that are actively sending transactions
-         * @param {boolean} [includeActiveReceiversOnly] Defaults to false Include only VASPs that are actively receiving transactions
-         * @param {string} [regulatoryStatus] Include only VASPs matching the specified regulatory status
-         * @param {string} [networkStatus] Include only VASPs matching the specified network status
-         * @param {string} [asset] Asset symbol, provide when filtering by wallet
-         * @param {string} [reviewedByVaspDid] Include reviewed VASPs for the specified DID
-         * @param {boolean} [showJurisdictionStatus] Include jurisdiction status information
-         * @param {string} [reviewValue] Include reviewed VASPs containing the specified value
-         * @param {Array<string>} [reviewIncludeInWidget] Include VASPs based on review \&quot;included in widget\&quot; status
-         * @param {string} [filterByJurisdictionStatus] Filter by specified jurisdiction status
+         * @param {string} [q] 
+         * @param {string} [emailDomain] 
+         * @param {string} [chainalysisName] 
+         * @param {boolean} [hasAdmin] 
+         * @param {string} [badge] 
+         * @param {string} [jurisdictions] 
+         * @param {string} [fields] 
+         * @param {number} [page] 
+         * @param {number} [perPage] 
+         * @param {string} [order] 
+         * @param {boolean} [all] 
+         * @param {string} [listingType] 
+         * @param {boolean} [includeUncheckedVasps] 
+         * @param {boolean} [includeActiveSendersOnly] 
+         * @param {boolean} [includeActiveReceiversOnly] 
+         * @param {string} [regulatoryStatus] 
+         * @param {string} [networkStatus] 
+         * @param {string} [asset] 
+         * @param {string} [reviewedByVaspDid] 
+         * @param {boolean} [showJurisdictionStatus] 
+         * @param {string} [reviewValue] 
+         * @param {Array<string>} [reviewIncludeInWidget] 
+         * @param {string} [filterByJurisdictionStatus] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -310,161 +310,161 @@ export const ComplianceApiFactory = function (configuration?: Configuration, bas
  */
 export interface ComplianceApiComplianceServiceGetNotabeneVASPSearchRequest {
     /**
-     * string to query
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly q?: string
 
     /**
-     * filter on email domain
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly emailDomain?: string
 
     /**
-     * filter on chainalysis name
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly chainalysisName?: string
 
     /**
-     * filter on hasAdmin (true or false)
+     * 
      * @type {boolean}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly hasAdmin?: boolean
 
     /**
-     * filter by badge
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly badge?: string
 
     /**
-     * filter by jurisdictions (multiple jurisdictions can be provided as a comma-separated list)
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly jurisdictions?: string
 
     /**
-     * csv of fields to return
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly fields?: string
 
     /**
-     * page number
+     * 
      * @type {number}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly page?: number
 
     /**
-     * records per page
+     * 
      * @type {number}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly perPage?: number
 
     /**
-     * field to order by
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly order?: string
 
     /**
-     * return all records
+     * 
      * @type {boolean}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly all?: boolean
 
     /**
-     * Choose how gateway VASPs and non-gateway VASPs are returned. By default, exclude_subsidiaries.
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly listingType?: string
 
     /**
-     * Defaults to false Include VASPs that have not been internally checked
+     * 
      * @type {boolean}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly includeUncheckedVasps?: boolean
 
     /**
-     * Defaults to false Include only VASPs that are actively sending transactions
+     * 
      * @type {boolean}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly includeActiveSendersOnly?: boolean
 
     /**
-     * Defaults to false Include only VASPs that are actively receiving transactions
+     * 
      * @type {boolean}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly includeActiveReceiversOnly?: boolean
 
     /**
-     * Include only VASPs matching the specified regulatory status
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly regulatoryStatus?: string
 
     /**
-     * Include only VASPs matching the specified network status
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly networkStatus?: string
 
     /**
-     * Asset symbol, provide when filtering by wallet
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly asset?: string
 
     /**
-     * Include reviewed VASPs for the specified DID
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly reviewedByVaspDid?: string
 
     /**
-     * Include jurisdiction status information
+     * 
      * @type {boolean}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly showJurisdictionStatus?: boolean
 
     /**
-     * Include reviewed VASPs containing the specified value
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly reviewValue?: string
 
     /**
-     * Include VASPs based on review \&quot;included in widget\&quot; status
+     * 
      * @type {Array<string>}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */
     readonly reviewIncludeInWidget?: Array<string>
 
     /**
-     * Filter by specified jurisdiction status
+     * 
      * @type {string}
      * @memberof ComplianceApiComplianceServiceGetNotabeneVASPSearch
      */

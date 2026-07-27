@@ -15,7 +15,7 @@
 
 
 /**
- * - SESSION_SET_STATE_SUPER: FSM USE ONLY: Super state  - SESSION_SET_STATE_INITIAL: FSM USE ONLY: Initial state
+ * 
  * @export
  * @enum {string}
  */

@@ -15,10 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { V2BoolFilter } from './v2-bool-filter';
+import type { V2AssetSourceFilter } from './v2-asset-source-filter';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { V2IntFilter } from './v2-int-filter';
+import type { V2AssetStandardFilter } from './v2-asset-standard-filter';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { V2BlockchainFilter } from './v2-blockchain-filter';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { V2BoolFilter } from './v2-bool-filter';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { V2StringFilter } from './v2-string-filter';
@@ -34,34 +40,10 @@ import type { V2TimestampFilter } from './v2-timestamp-filter';
 export interface V2AssetFilter {
     /**
      * 
-     * @type {V2IntFilter}
-     * @memberof V2AssetFilter
-     */
-    'blockchain'?: V2IntFilter;
-    /**
-     * 
-     * @type {V2BoolFilter}
-     * @memberof V2AssetFilter
-     */
-    'enabled'?: V2BoolFilter;
-    /**
-     * 
-     * @type {V2BoolFilter}
-     * @memberof V2AssetFilter
-     */
-    'isVetted'?: V2BoolFilter;
-    /**
-     * 
-     * @type {V2IntFilter}
-     * @memberof V2AssetFilter
-     */
-    'standard'?: V2IntFilter;
-    /**
-     * 
      * @type {V2StringFilter}
      * @memberof V2AssetFilter
      */
-    'organizationId'?: V2StringFilter;
+    'id'?: V2StringFilter;
     /**
      * 
      * @type {V2StringFilter}
@@ -76,27 +58,57 @@ export interface V2AssetFilter {
     'name'?: V2StringFilter;
     /**
      * 
-     * @type {V2StringFilter}
+     * @type {V2BlockchainFilter}
      * @memberof V2AssetFilter
      */
-    'contractAddress'?: V2StringFilter;
+    'blockchain'?: V2BlockchainFilter;
+    /**
+     * 
+     * @type {V2AssetStandardFilter}
+     * @memberof V2AssetFilter
+     */
+    'standard'?: V2AssetStandardFilter;
     /**
      * 
      * @type {V2StringFilter}
      * @memberof V2AssetFilter
      */
-    'source'?: V2StringFilter;
+    'contract'?: V2StringFilter;
     /**
      * 
-     * @type {V2TimestampFilter}
+     * @type {V2AssetSourceFilter}
      * @memberof V2AssetFilter
      */
-    'lastSyncedAt'?: V2TimestampFilter;
+    'source'?: V2AssetSourceFilter;
     /**
      * 
      * @type {V2BoolFilter}
      * @memberof V2AssetFilter
      */
-    'hasChecksum'?: V2BoolFilter;
+    'enabled'?: V2BoolFilter;
+    /**
+     * 
+     * @type {V2BoolFilter}
+     * @memberof V2AssetFilter
+     */
+    'vetted'?: V2BoolFilter;
+    /**
+     * 
+     * @type {V2TimestampFilter}
+     * @memberof V2AssetFilter
+     */
+    'createdAt'?: V2TimestampFilter;
+    /**
+     * 
+     * @type {V2TimestampFilter}
+     * @memberof V2AssetFilter
+     */
+    'updatedAt'?: V2TimestampFilter;
+    /**
+     * 
+     * @type {V2StringFilter}
+     * @memberof V2AssetFilter
+     */
+    'coingeckoId'?: V2StringFilter;
 }
 

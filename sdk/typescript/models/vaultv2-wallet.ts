@@ -27,6 +27,9 @@ import type { V2Keystore } from './v2-keystore';
 import type { V2WalletSettings } from './v2-wallet-settings';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2WalletType } from './v2-wallet-type';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { Vaultv2WalletStatus } from './vaultv2-wallet-status';
 
 /**
@@ -112,7 +115,7 @@ export interface Vaultv2Wallet {
      * @type {V2Blockchain}
      * @memberof Vaultv2Wallet
      */
-    'blockchain': V2Blockchain;
+    'blockchain'?: V2Blockchain;
     /**
      * 
      * @type {V2WalletSettings}
@@ -161,6 +164,12 @@ export interface Vaultv2Wallet {
      * @memberof Vaultv2Wallet
      */
     'keyAlgorithm': V2KeyAlgorithm;
+    /**
+     * 
+     * @type {V2WalletType}
+     * @memberof Vaultv2Wallet
+     */
+    'walletType'?: V2WalletType;
 }
 
 

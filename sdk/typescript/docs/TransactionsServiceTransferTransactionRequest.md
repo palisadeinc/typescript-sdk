@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **networkFee** | **string** | The maximum network fee to pay for this transaction in base asset units (eg ETH for Ethereum) | [optional] [default to undefined]
 **config** | [**V2XRPTransactionConfig**](V2XRPTransactionConfig.md) |  | [optional] [default to undefined]
 **correlationId** | **string** | Correlation ID for this transaction, used to correlate multiple actions | [optional] [default to undefined]
+**blockchain** | [**V2Blockchain**](V2Blockchain.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -30,6 +31,7 @@ const instance: TransactionsServiceTransferTransactionRequest = {
     networkFee,
     config,
     correlationId,
+    blockchain,
 };
 ```
 

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **contract** | **string** | The contract/issuing address | [optional] [default to undefined]
 **symbol** | **string** | The asset symbol | [default to undefined]
 **matchers** | [**Array&lt;V2Matcher&gt;**](V2Matcher.md) |  | [optional] [default to undefined]
+**blockchain** | [**V2Blockchain**](V2Blockchain.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: PolicyServiceCreateWalletLimitRequest = {
     contract,
     symbol,
     matchers,
+    blockchain,
 };
 ```
 

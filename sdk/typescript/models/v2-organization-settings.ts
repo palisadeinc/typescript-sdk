@@ -83,6 +83,30 @@ export interface V2OrganizationSettings {
      * @memberof V2OrganizationSettings
      */
     'vaspDid': string;
+    /**
+     * Whether the organization can create raw signed transactions (PALISADE_RAW). Defaults based on organization_type: false for CUSTODIAL, true for NON_CUSTODIAL.
+     * @type {boolean}
+     * @memberof V2OrganizationSettings
+     */
+    'allowRawSigning'?: boolean;
+    /**
+     * Whether the organization can transact with non-vetted assets. Defaults based on organization_type: false for CUSTODIAL, true for NON_CUSTODIAL.
+     * @type {boolean}
+     * @memberof V2OrganizationSettings
+     */
+    'allowNonVettedAssets'?: boolean;
+    /**
+     * Whether the organization can use WalletConnect/Web3 connections (WEB3_RAW, WEB3_SIGN). Defaults based on organization_type: false for CUSTODIAL, true for NON_CUSTODIAL.
+     * @type {boolean}
+     * @memberof V2OrganizationSettings
+     */
+    'allowConnections'?: boolean;
+    /**
+     * Whether Palisade can freeze/unfreeze transactions. Defaults based on organization_type: true for CUSTODIAL, false for NON_CUSTODIAL.
+     * @type {boolean}
+     * @memberof V2OrganizationSettings
+     */
+    'allowFreeze'?: boolean;
 }
 
 

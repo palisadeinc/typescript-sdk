@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2FilterResponse } from './v2-filter-response';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2SessionSet } from './v2-session-set';
 
 /**
@@ -29,5 +32,11 @@ export interface V2ListSessionSetsResponse {
      * @memberof V2ListSessionSetsResponse
      */
     'sessionSets'?: Array<V2SessionSet>;
+    /**
+     * 
+     * @type {V2FilterResponse}
+     * @memberof V2ListSessionSetsResponse
+     */
+    'filter'?: V2FilterResponse;
 }
 

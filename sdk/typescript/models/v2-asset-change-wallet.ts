@@ -32,5 +32,17 @@ export interface V2AssetChangeWallet {
      * @memberof V2AssetChangeWallet
      */
     'walletId'?: string;
+    /**
+     * The Rosetta SubAccount address (e.g., SPL token account address for Solana, contract-specific state address for other chains). This represents the actual on-chain address where the asset resides, while \'address\' contains the owner wallet address.
+     * @type {string}
+     * @memberof V2AssetChangeWallet
+     */
+    'subAccountAddress'?: string;
+    /**
+     * The vault ID for the wallet that is part of this change, populated only if it belongs to the same organization that is party to the transaction
+     * @type {string}
+     * @memberof V2AssetChangeWallet
+     */
+    'vaultId'?: string;
 }
 

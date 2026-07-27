@@ -18,7 +18,7 @@
 import type { Commonv2Asset } from './commonv2-asset';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { V2PaginationResponse } from './v2-pagination-response';
+import type { V2FilterResponse } from './v2-filter-response';
 
 /**
  * 
@@ -34,9 +34,9 @@ export interface V2ListAssetsResponse {
     'assets'?: Array<Commonv2Asset>;
     /**
      * 
-     * @type {V2PaginationResponse}
+     * @type {V2FilterResponse}
      * @memberof V2ListAssetsResponse
      */
-    'pagination'?: V2PaginationResponse;
+    'pagination'?: V2FilterResponse;
 }
 

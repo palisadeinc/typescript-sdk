@@ -15,7 +15,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { V2BlockchainInfo } from './v2-blockchain-info';
+import type { V2BlockchainSummary } from './v2-blockchain-summary';
 
 /**
  * 
@@ -25,9 +25,9 @@ import type { V2BlockchainInfo } from './v2-blockchain-info';
 export interface V2GetBlockchainResponse {
     /**
      * 
-     * @type {V2BlockchainInfo}
+     * @type {V2BlockchainSummary}
      * @memberof V2GetBlockchainResponse
      */
-    'blockchain'?: V2BlockchainInfo;
+    'blockchain'?: V2BlockchainSummary;
 }
 

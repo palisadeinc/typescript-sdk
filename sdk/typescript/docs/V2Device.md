@@ -20,6 +20,9 @@ Name | Type | Description | Notes
 **deviceType** | [**V2DeviceType**](V2DeviceType.md) |  | [default to undefined]
 **playerId** | **number** | The player ID | [optional] [default to undefined]
 **version** | **string** | The version of the device | [optional] [default to undefined]
+**lastHeartbeatAt** | **string** | The date and time the device last reported a heartbeat | [optional] [readonly] [default to undefined]
+**connectionStatus** | [**V2DeviceConnectionStatus**](V2DeviceConnectionStatus.md) |  | [optional] [default to undefined]
+**heartbeatMetadata** | **object** | The latest self-reported device heartbeat metadata | [optional] [readonly] [default to undefined]
 
 ## Example
 
@@ -42,6 +45,9 @@ const instance: V2Device = {
     deviceType,
     playerId,
     version,
+    lastHeartbeatAt,
+    connectionStatus,
+    heartbeatMetadata,
 };
 ```
 

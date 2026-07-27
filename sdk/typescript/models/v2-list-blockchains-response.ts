@@ -15,10 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { V2BlockchainInfo } from './v2-blockchain-info';
+import type { V2BlockchainSummary } from './v2-blockchain-summary';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { V2PaginationResponse } from './v2-pagination-response';
+import type { V2FilterResponse } from './v2-filter-response';
 
 /**
  * 
@@ -28,15 +28,15 @@ import type { V2PaginationResponse } from './v2-pagination-response';
 export interface V2ListBlockchainsResponse {
     /**
      * 
-     * @type {Array<V2BlockchainInfo>}
+     * @type {Array<V2BlockchainSummary>}
      * @memberof V2ListBlockchainsResponse
      */
-    'blockchains'?: Array<V2BlockchainInfo>;
+    'blockchains'?: Array<V2BlockchainSummary>;
     /**
      * 
-     * @type {V2PaginationResponse}
+     * @type {V2FilterResponse}
      * @memberof V2ListBlockchainsResponse
      */
-    'pagination'?: V2PaginationResponse;
+    'pagination'?: V2FilterResponse;
 }
 

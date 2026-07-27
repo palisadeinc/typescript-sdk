@@ -24,7 +24,13 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { PolicyServiceCreateWalletLimitRequest } from '../models';
 // @ts-ignore
+import type { PolicyServiceListPermittedDestinations2Request } from '../models';
+// @ts-ignore
+import type { PolicyServiceListWalletLimits2Request } from '../models';
+// @ts-ignore
 import type { RpcStatus } from '../models';
+// @ts-ignore
+import type { V2ListGlobalWalletLimitsRequest } from '../models';
 // @ts-ignore
 import type { V2ListGlobalWalletLimitsResponse } from '../models';
 // @ts-ignore
@@ -181,10 +187,75 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
          * @summary List organization wallet limits
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {PolicyServiceListGlobalWalletLimitsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterVaultIdEq] Exact match
+         * @param {string} [filterVaultIdNotEq] Not equal to
+         * @param {string} [filterVaultIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterVaultIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterVaultIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterVaultIdIn] Value is in the list
+         * @param {Array<string>} [filterVaultIdNotIn] Value is not in the list
+         * @param {boolean} [filterVaultIdIsNull] Check if field is null
+         * @param {string} [filterWalletIdEq] Exact match
+         * @param {string} [filterWalletIdNotEq] Not equal to
+         * @param {string} [filterWalletIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterWalletIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterWalletIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterWalletIdIn] Value is in the list
+         * @param {Array<string>} [filterWalletIdNotIn] Value is not in the list
+         * @param {boolean} [filterWalletIdIsNull] Check if field is null
+         * @param {string} [filterAssetSymbolEq] Exact match
+         * @param {string} [filterAssetSymbolNotEq] Not equal to
+         * @param {string} [filterAssetSymbolContains] Contains substring (case-insensitive)
+         * @param {string} [filterAssetSymbolStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAssetSymbolEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAssetSymbolIn] Value is in the list
+         * @param {Array<string>} [filterAssetSymbolNotIn] Value is not in the list
+         * @param {boolean} [filterAssetSymbolIsNull] Check if field is null
+         * @param {PolicyServiceListGlobalWalletLimitsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {PolicyServiceListGlobalWalletLimitsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<PolicyServiceListGlobalWalletLimitsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<PolicyServiceListGlobalWalletLimitsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {PolicyServiceListGlobalWalletLimitsFilterLimitTypeEnum} [filterLimitType] Filter by limit type
+         * @param {PolicyServiceListGlobalWalletLimitsFilterStatusEnum} [filterStatus] Filter by wallet limit status
+         * @param {boolean} [filterActiveEq] Equals
+         * @param {boolean} [filterActiveIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over wallet limit ID, vault ID, wallet ID, and asset symbol.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        policyServiceListGlobalWalletLimits: async (pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        policyServiceListGlobalWalletLimits: async (pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: PolicyServiceListGlobalWalletLimitsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterVaultIdEq?: string, filterVaultIdNotEq?: string, filterVaultIdContains?: string, filterVaultIdStartsWith?: string, filterVaultIdEndsWith?: string, filterVaultIdIn?: Array<string>, filterVaultIdNotIn?: Array<string>, filterVaultIdIsNull?: boolean, filterWalletIdEq?: string, filterWalletIdNotEq?: string, filterWalletIdContains?: string, filterWalletIdStartsWith?: string, filterWalletIdEndsWith?: string, filterWalletIdIn?: Array<string>, filterWalletIdNotIn?: Array<string>, filterWalletIdIsNull?: boolean, filterAssetSymbolEq?: string, filterAssetSymbolNotEq?: string, filterAssetSymbolContains?: string, filterAssetSymbolStartsWith?: string, filterAssetSymbolEndsWith?: string, filterAssetSymbolIn?: Array<string>, filterAssetSymbolNotIn?: Array<string>, filterAssetSymbolIsNull?: boolean, filterBlockchainEq?: PolicyServiceListGlobalWalletLimitsFilterBlockchainEqEnum, filterBlockchainNotEq?: PolicyServiceListGlobalWalletLimitsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<PolicyServiceListGlobalWalletLimitsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<PolicyServiceListGlobalWalletLimitsFilterBlockchainNotInEnum>, filterLimitType?: PolicyServiceListGlobalWalletLimitsFilterLimitTypeEnum, filterStatus?: PolicyServiceListGlobalWalletLimitsFilterStatusEnum, filterActiveEq?: boolean, filterActiveIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/policy-rules/limits`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -208,11 +279,342 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['pageToken'] = pageToken;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterVaultIdEq !== undefined) {
+                localVarQueryParameter['filter.vaultId.eq'] = filterVaultIdEq;
+            }
+
+            if (filterVaultIdNotEq !== undefined) {
+                localVarQueryParameter['filter.vaultId.notEq'] = filterVaultIdNotEq;
+            }
+
+            if (filterVaultIdContains !== undefined) {
+                localVarQueryParameter['filter.vaultId.contains'] = filterVaultIdContains;
+            }
+
+            if (filterVaultIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.vaultId.startsWith'] = filterVaultIdStartsWith;
+            }
+
+            if (filterVaultIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.vaultId.endsWith'] = filterVaultIdEndsWith;
+            }
+
+            if (filterVaultIdIn) {
+                localVarQueryParameter['filter.vaultId.in'] = filterVaultIdIn;
+            }
+
+            if (filterVaultIdNotIn) {
+                localVarQueryParameter['filter.vaultId.notIn'] = filterVaultIdNotIn;
+            }
+
+            if (filterVaultIdIsNull !== undefined) {
+                localVarQueryParameter['filter.vaultId.isNull'] = filterVaultIdIsNull;
+            }
+
+            if (filterWalletIdEq !== undefined) {
+                localVarQueryParameter['filter.walletId.eq'] = filterWalletIdEq;
+            }
+
+            if (filterWalletIdNotEq !== undefined) {
+                localVarQueryParameter['filter.walletId.notEq'] = filterWalletIdNotEq;
+            }
+
+            if (filterWalletIdContains !== undefined) {
+                localVarQueryParameter['filter.walletId.contains'] = filterWalletIdContains;
+            }
+
+            if (filterWalletIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.walletId.startsWith'] = filterWalletIdStartsWith;
+            }
+
+            if (filterWalletIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.walletId.endsWith'] = filterWalletIdEndsWith;
+            }
+
+            if (filterWalletIdIn) {
+                localVarQueryParameter['filter.walletId.in'] = filterWalletIdIn;
+            }
+
+            if (filterWalletIdNotIn) {
+                localVarQueryParameter['filter.walletId.notIn'] = filterWalletIdNotIn;
+            }
+
+            if (filterWalletIdIsNull !== undefined) {
+                localVarQueryParameter['filter.walletId.isNull'] = filterWalletIdIsNull;
+            }
+
+            if (filterAssetSymbolEq !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.eq'] = filterAssetSymbolEq;
+            }
+
+            if (filterAssetSymbolNotEq !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.notEq'] = filterAssetSymbolNotEq;
+            }
+
+            if (filterAssetSymbolContains !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.contains'] = filterAssetSymbolContains;
+            }
+
+            if (filterAssetSymbolStartsWith !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.startsWith'] = filterAssetSymbolStartsWith;
+            }
+
+            if (filterAssetSymbolEndsWith !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.endsWith'] = filterAssetSymbolEndsWith;
+            }
+
+            if (filterAssetSymbolIn) {
+                localVarQueryParameter['filter.assetSymbol.in'] = filterAssetSymbolIn;
+            }
+
+            if (filterAssetSymbolNotIn) {
+                localVarQueryParameter['filter.assetSymbol.notIn'] = filterAssetSymbolNotIn;
+            }
+
+            if (filterAssetSymbolIsNull !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.isNull'] = filterAssetSymbolIsNull;
+            }
+
+            if (filterBlockchainEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.eq'] = filterBlockchainEq;
+            }
+
+            if (filterBlockchainNotEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.notEq'] = filterBlockchainNotEq;
+            }
+
+            if (filterBlockchainIn) {
+                localVarQueryParameter['filter.blockchain.in'] = filterBlockchainIn;
+            }
+
+            if (filterBlockchainNotIn) {
+                localVarQueryParameter['filter.blockchain.notIn'] = filterBlockchainNotIn;
+            }
+
+            if (filterLimitType !== undefined) {
+                localVarQueryParameter['filter.limitType'] = filterLimitType;
+            }
+
+            if (filterStatus !== undefined) {
+                localVarQueryParameter['filter.status'] = filterStatus;
+            }
+
+            if (filterActiveEq !== undefined) {
+                localVarQueryParameter['filter.active.eq'] = filterActiveEq;
+            }
+
+            if (filterActiveIsNull !== undefined) {
+                localVarQueryParameter['filter.active.isNull'] = filterActiveIsNull;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List all wallet limits within the organization
+         * @summary List organization wallet limits
+         * @param {V2ListGlobalWalletLimitsRequest} v2ListGlobalWalletLimitsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        policyServiceListGlobalWalletLimits2: async (v2ListGlobalWalletLimitsRequest: V2ListGlobalWalletLimitsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListGlobalWalletLimitsRequest' is not null or undefined
+            assertParamExists('policyServiceListGlobalWalletLimits2', 'v2ListGlobalWalletLimitsRequest', v2ListGlobalWalletLimitsRequest)
+            const localVarPath = `/v2/policy-rules/limits:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListGlobalWalletLimitsRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -226,10 +628,32 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} walletId The wallet ID
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {PolicyServiceListPermittedDestinationsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {PolicyServiceListPermittedDestinationsFilterMatcherTypeEnum} [filterMatcherType] Filter by destination matcher type
+         * @param {string} [filterMatcherValueEq] Exact match
+         * @param {string} [filterMatcherValueNotEq] Not equal to
+         * @param {string} [filterMatcherValueContains] Contains substring (case-insensitive)
+         * @param {string} [filterMatcherValueStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterMatcherValueEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterMatcherValueIn] Value is in the list
+         * @param {Array<string>} [filterMatcherValueNotIn] Value is not in the list
+         * @param {boolean} [filterMatcherValueIsNull] Check if field is null
+         * @param {string} [search] Case-insensitive search over permitted destination ID and matcher value.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        policyServiceListPermittedDestinations: async (vaultId: string, walletId: string, pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        policyServiceListPermittedDestinations: async (vaultId: string, walletId: string, pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: PolicyServiceListPermittedDestinationsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterMatcherType?: PolicyServiceListPermittedDestinationsFilterMatcherTypeEnum, filterMatcherValueEq?: string, filterMatcherValueNotEq?: string, filterMatcherValueContains?: string, filterMatcherValueStartsWith?: string, filterMatcherValueEndsWith?: string, filterMatcherValueIn?: Array<string>, filterMatcherValueNotIn?: Array<string>, filterMatcherValueIsNull?: boolean, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vaultId' is not null or undefined
             assertParamExists('policyServiceListPermittedDestinations', 'vaultId', vaultId)
             // verify required parameter 'walletId' is not null or undefined
@@ -259,11 +683,146 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['pageToken'] = pageToken;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterMatcherType !== undefined) {
+                localVarQueryParameter['filter.matcherType'] = filterMatcherType;
+            }
+
+            if (filterMatcherValueEq !== undefined) {
+                localVarQueryParameter['filter.matcherValue.eq'] = filterMatcherValueEq;
+            }
+
+            if (filterMatcherValueNotEq !== undefined) {
+                localVarQueryParameter['filter.matcherValue.notEq'] = filterMatcherValueNotEq;
+            }
+
+            if (filterMatcherValueContains !== undefined) {
+                localVarQueryParameter['filter.matcherValue.contains'] = filterMatcherValueContains;
+            }
+
+            if (filterMatcherValueStartsWith !== undefined) {
+                localVarQueryParameter['filter.matcherValue.startsWith'] = filterMatcherValueStartsWith;
+            }
+
+            if (filterMatcherValueEndsWith !== undefined) {
+                localVarQueryParameter['filter.matcherValue.endsWith'] = filterMatcherValueEndsWith;
+            }
+
+            if (filterMatcherValueIn) {
+                localVarQueryParameter['filter.matcherValue.in'] = filterMatcherValueIn;
+            }
+
+            if (filterMatcherValueNotIn) {
+                localVarQueryParameter['filter.matcherValue.notIn'] = filterMatcherValueNotIn;
+            }
+
+            if (filterMatcherValueIsNull !== undefined) {
+                localVarQueryParameter['filter.matcherValue.isNull'] = filterMatcherValueIsNull;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List all permitted destinations for this wallet
+         * @summary List permitted destinations
+         * @param {string} vaultId The vault ID
+         * @param {string} walletId The wallet ID
+         * @param {PolicyServiceListPermittedDestinations2Request} policyServiceListPermittedDestinations2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        policyServiceListPermittedDestinations2: async (vaultId: string, walletId: string, policyServiceListPermittedDestinations2Request: PolicyServiceListPermittedDestinations2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'vaultId' is not null or undefined
+            assertParamExists('policyServiceListPermittedDestinations2', 'vaultId', vaultId)
+            // verify required parameter 'walletId' is not null or undefined
+            assertParamExists('policyServiceListPermittedDestinations2', 'walletId', walletId)
+            // verify required parameter 'policyServiceListPermittedDestinations2Request' is not null or undefined
+            assertParamExists('policyServiceListPermittedDestinations2', 'policyServiceListPermittedDestinations2Request', policyServiceListPermittedDestinations2Request)
+            const localVarPath = `/v2/vaults/{vaultId}/wallets/{walletId}/policy-rules/permitted-destinations:list`
+                .replace(`{${"vaultId"}}`, encodeURIComponent(String(vaultId)))
+                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(policyServiceListPermittedDestinations2Request, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -277,10 +836,76 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} walletId The wallet ID
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {PolicyServiceListWalletLimitsBlockchainEnum} [blockchain] Optional filter by blockchain. If not specified, returns policies for all blockchains.
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {PolicyServiceListWalletLimitsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterVaultIdEq] Exact match
+         * @param {string} [filterVaultIdNotEq] Not equal to
+         * @param {string} [filterVaultIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterVaultIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterVaultIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterVaultIdIn] Value is in the list
+         * @param {Array<string>} [filterVaultIdNotIn] Value is not in the list
+         * @param {boolean} [filterVaultIdIsNull] Check if field is null
+         * @param {string} [filterWalletIdEq] Exact match
+         * @param {string} [filterWalletIdNotEq] Not equal to
+         * @param {string} [filterWalletIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterWalletIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterWalletIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterWalletIdIn] Value is in the list
+         * @param {Array<string>} [filterWalletIdNotIn] Value is not in the list
+         * @param {boolean} [filterWalletIdIsNull] Check if field is null
+         * @param {string} [filterAssetSymbolEq] Exact match
+         * @param {string} [filterAssetSymbolNotEq] Not equal to
+         * @param {string} [filterAssetSymbolContains] Contains substring (case-insensitive)
+         * @param {string} [filterAssetSymbolStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAssetSymbolEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAssetSymbolIn] Value is in the list
+         * @param {Array<string>} [filterAssetSymbolNotIn] Value is not in the list
+         * @param {boolean} [filterAssetSymbolIsNull] Check if field is null
+         * @param {PolicyServiceListWalletLimitsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {PolicyServiceListWalletLimitsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<PolicyServiceListWalletLimitsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<PolicyServiceListWalletLimitsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {PolicyServiceListWalletLimitsFilterLimitTypeEnum} [filterLimitType] Filter by limit type
+         * @param {PolicyServiceListWalletLimitsFilterStatusEnum} [filterStatus] Filter by wallet limit status
+         * @param {boolean} [filterActiveEq] Equals
+         * @param {boolean} [filterActiveIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over wallet limit ID, vault ID, wallet ID, and asset symbol.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        policyServiceListWalletLimits: async (vaultId: string, walletId: string, pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        policyServiceListWalletLimits: async (vaultId: string, walletId: string, pageSize?: number, pageToken?: string, blockchain?: PolicyServiceListWalletLimitsBlockchainEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: PolicyServiceListWalletLimitsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterVaultIdEq?: string, filterVaultIdNotEq?: string, filterVaultIdContains?: string, filterVaultIdStartsWith?: string, filterVaultIdEndsWith?: string, filterVaultIdIn?: Array<string>, filterVaultIdNotIn?: Array<string>, filterVaultIdIsNull?: boolean, filterWalletIdEq?: string, filterWalletIdNotEq?: string, filterWalletIdContains?: string, filterWalletIdStartsWith?: string, filterWalletIdEndsWith?: string, filterWalletIdIn?: Array<string>, filterWalletIdNotIn?: Array<string>, filterWalletIdIsNull?: boolean, filterAssetSymbolEq?: string, filterAssetSymbolNotEq?: string, filterAssetSymbolContains?: string, filterAssetSymbolStartsWith?: string, filterAssetSymbolEndsWith?: string, filterAssetSymbolIn?: Array<string>, filterAssetSymbolNotIn?: Array<string>, filterAssetSymbolIsNull?: boolean, filterBlockchainEq?: PolicyServiceListWalletLimitsFilterBlockchainEqEnum, filterBlockchainNotEq?: PolicyServiceListWalletLimitsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<PolicyServiceListWalletLimitsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<PolicyServiceListWalletLimitsFilterBlockchainNotInEnum>, filterLimitType?: PolicyServiceListWalletLimitsFilterLimitTypeEnum, filterStatus?: PolicyServiceListWalletLimitsFilterStatusEnum, filterActiveEq?: boolean, filterActiveIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vaultId' is not null or undefined
             assertParamExists('policyServiceListWalletLimits', 'vaultId', vaultId)
             // verify required parameter 'walletId' is not null or undefined
@@ -310,11 +935,354 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['pageToken'] = pageToken;
             }
 
+            if (blockchain !== undefined) {
+                localVarQueryParameter['blockchain'] = blockchain;
+            }
+
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterVaultIdEq !== undefined) {
+                localVarQueryParameter['filter.vaultId.eq'] = filterVaultIdEq;
+            }
+
+            if (filterVaultIdNotEq !== undefined) {
+                localVarQueryParameter['filter.vaultId.notEq'] = filterVaultIdNotEq;
+            }
+
+            if (filterVaultIdContains !== undefined) {
+                localVarQueryParameter['filter.vaultId.contains'] = filterVaultIdContains;
+            }
+
+            if (filterVaultIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.vaultId.startsWith'] = filterVaultIdStartsWith;
+            }
+
+            if (filterVaultIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.vaultId.endsWith'] = filterVaultIdEndsWith;
+            }
+
+            if (filterVaultIdIn) {
+                localVarQueryParameter['filter.vaultId.in'] = filterVaultIdIn;
+            }
+
+            if (filterVaultIdNotIn) {
+                localVarQueryParameter['filter.vaultId.notIn'] = filterVaultIdNotIn;
+            }
+
+            if (filterVaultIdIsNull !== undefined) {
+                localVarQueryParameter['filter.vaultId.isNull'] = filterVaultIdIsNull;
+            }
+
+            if (filterWalletIdEq !== undefined) {
+                localVarQueryParameter['filter.walletId.eq'] = filterWalletIdEq;
+            }
+
+            if (filterWalletIdNotEq !== undefined) {
+                localVarQueryParameter['filter.walletId.notEq'] = filterWalletIdNotEq;
+            }
+
+            if (filterWalletIdContains !== undefined) {
+                localVarQueryParameter['filter.walletId.contains'] = filterWalletIdContains;
+            }
+
+            if (filterWalletIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.walletId.startsWith'] = filterWalletIdStartsWith;
+            }
+
+            if (filterWalletIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.walletId.endsWith'] = filterWalletIdEndsWith;
+            }
+
+            if (filterWalletIdIn) {
+                localVarQueryParameter['filter.walletId.in'] = filterWalletIdIn;
+            }
+
+            if (filterWalletIdNotIn) {
+                localVarQueryParameter['filter.walletId.notIn'] = filterWalletIdNotIn;
+            }
+
+            if (filterWalletIdIsNull !== undefined) {
+                localVarQueryParameter['filter.walletId.isNull'] = filterWalletIdIsNull;
+            }
+
+            if (filterAssetSymbolEq !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.eq'] = filterAssetSymbolEq;
+            }
+
+            if (filterAssetSymbolNotEq !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.notEq'] = filterAssetSymbolNotEq;
+            }
+
+            if (filterAssetSymbolContains !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.contains'] = filterAssetSymbolContains;
+            }
+
+            if (filterAssetSymbolStartsWith !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.startsWith'] = filterAssetSymbolStartsWith;
+            }
+
+            if (filterAssetSymbolEndsWith !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.endsWith'] = filterAssetSymbolEndsWith;
+            }
+
+            if (filterAssetSymbolIn) {
+                localVarQueryParameter['filter.assetSymbol.in'] = filterAssetSymbolIn;
+            }
+
+            if (filterAssetSymbolNotIn) {
+                localVarQueryParameter['filter.assetSymbol.notIn'] = filterAssetSymbolNotIn;
+            }
+
+            if (filterAssetSymbolIsNull !== undefined) {
+                localVarQueryParameter['filter.assetSymbol.isNull'] = filterAssetSymbolIsNull;
+            }
+
+            if (filterBlockchainEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.eq'] = filterBlockchainEq;
+            }
+
+            if (filterBlockchainNotEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.notEq'] = filterBlockchainNotEq;
+            }
+
+            if (filterBlockchainIn) {
+                localVarQueryParameter['filter.blockchain.in'] = filterBlockchainIn;
+            }
+
+            if (filterBlockchainNotIn) {
+                localVarQueryParameter['filter.blockchain.notIn'] = filterBlockchainNotIn;
+            }
+
+            if (filterLimitType !== undefined) {
+                localVarQueryParameter['filter.limitType'] = filterLimitType;
+            }
+
+            if (filterStatus !== undefined) {
+                localVarQueryParameter['filter.status'] = filterStatus;
+            }
+
+            if (filterActiveEq !== undefined) {
+                localVarQueryParameter['filter.active.eq'] = filterActiveEq;
+            }
+
+            if (filterActiveIsNull !== undefined) {
+                localVarQueryParameter['filter.active.isNull'] = filterActiveIsNull;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List wallet limit policies for the specified wallet
+         * @summary List wallet limit policies
+         * @param {string} vaultId The vault ID
+         * @param {string} walletId The wallet ID
+         * @param {PolicyServiceListWalletLimits2Request} policyServiceListWalletLimits2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        policyServiceListWalletLimits2: async (vaultId: string, walletId: string, policyServiceListWalletLimits2Request: PolicyServiceListWalletLimits2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'vaultId' is not null or undefined
+            assertParamExists('policyServiceListWalletLimits2', 'vaultId', vaultId)
+            // verify required parameter 'walletId' is not null or undefined
+            assertParamExists('policyServiceListWalletLimits2', 'walletId', walletId)
+            // verify required parameter 'policyServiceListWalletLimits2Request' is not null or undefined
+            assertParamExists('policyServiceListWalletLimits2', 'policyServiceListWalletLimits2Request', policyServiceListWalletLimits2Request)
+            const localVarPath = `/v2/vaults/{vaultId}/wallets/{walletId}/policy-rules/limits:list`
+                .replace(`{${"vaultId"}}`, encodeURIComponent(String(vaultId)))
+                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(policyServiceListWalletLimits2Request, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -381,13 +1349,91 @@ export const PoliciesApiFp = function(configuration?: Configuration) {
          * @summary List organization wallet limits
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {PolicyServiceListGlobalWalletLimitsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterVaultIdEq] Exact match
+         * @param {string} [filterVaultIdNotEq] Not equal to
+         * @param {string} [filterVaultIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterVaultIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterVaultIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterVaultIdIn] Value is in the list
+         * @param {Array<string>} [filterVaultIdNotIn] Value is not in the list
+         * @param {boolean} [filterVaultIdIsNull] Check if field is null
+         * @param {string} [filterWalletIdEq] Exact match
+         * @param {string} [filterWalletIdNotEq] Not equal to
+         * @param {string} [filterWalletIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterWalletIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterWalletIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterWalletIdIn] Value is in the list
+         * @param {Array<string>} [filterWalletIdNotIn] Value is not in the list
+         * @param {boolean} [filterWalletIdIsNull] Check if field is null
+         * @param {string} [filterAssetSymbolEq] Exact match
+         * @param {string} [filterAssetSymbolNotEq] Not equal to
+         * @param {string} [filterAssetSymbolContains] Contains substring (case-insensitive)
+         * @param {string} [filterAssetSymbolStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAssetSymbolEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAssetSymbolIn] Value is in the list
+         * @param {Array<string>} [filterAssetSymbolNotIn] Value is not in the list
+         * @param {boolean} [filterAssetSymbolIsNull] Check if field is null
+         * @param {PolicyServiceListGlobalWalletLimitsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {PolicyServiceListGlobalWalletLimitsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<PolicyServiceListGlobalWalletLimitsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<PolicyServiceListGlobalWalletLimitsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {PolicyServiceListGlobalWalletLimitsFilterLimitTypeEnum} [filterLimitType] Filter by limit type
+         * @param {PolicyServiceListGlobalWalletLimitsFilterStatusEnum} [filterStatus] Filter by wallet limit status
+         * @param {boolean} [filterActiveEq] Equals
+         * @param {boolean} [filterActiveIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over wallet limit ID, vault ID, wallet ID, and asset symbol.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async policyServiceListGlobalWalletLimits(pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalWalletLimitsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListGlobalWalletLimits(pageSize, pageToken, options);
+        async policyServiceListGlobalWalletLimits(pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: PolicyServiceListGlobalWalletLimitsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterVaultIdEq?: string, filterVaultIdNotEq?: string, filterVaultIdContains?: string, filterVaultIdStartsWith?: string, filterVaultIdEndsWith?: string, filterVaultIdIn?: Array<string>, filterVaultIdNotIn?: Array<string>, filterVaultIdIsNull?: boolean, filterWalletIdEq?: string, filterWalletIdNotEq?: string, filterWalletIdContains?: string, filterWalletIdStartsWith?: string, filterWalletIdEndsWith?: string, filterWalletIdIn?: Array<string>, filterWalletIdNotIn?: Array<string>, filterWalletIdIsNull?: boolean, filterAssetSymbolEq?: string, filterAssetSymbolNotEq?: string, filterAssetSymbolContains?: string, filterAssetSymbolStartsWith?: string, filterAssetSymbolEndsWith?: string, filterAssetSymbolIn?: Array<string>, filterAssetSymbolNotIn?: Array<string>, filterAssetSymbolIsNull?: boolean, filterBlockchainEq?: PolicyServiceListGlobalWalletLimitsFilterBlockchainEqEnum, filterBlockchainNotEq?: PolicyServiceListGlobalWalletLimitsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<PolicyServiceListGlobalWalletLimitsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<PolicyServiceListGlobalWalletLimitsFilterBlockchainNotInEnum>, filterLimitType?: PolicyServiceListGlobalWalletLimitsFilterLimitTypeEnum, filterStatus?: PolicyServiceListGlobalWalletLimitsFilterStatusEnum, filterActiveEq?: boolean, filterActiveIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalWalletLimitsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListGlobalWalletLimits(pageSize, pageToken, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterVaultIdEq, filterVaultIdNotEq, filterVaultIdContains, filterVaultIdStartsWith, filterVaultIdEndsWith, filterVaultIdIn, filterVaultIdNotIn, filterVaultIdIsNull, filterWalletIdEq, filterWalletIdNotEq, filterWalletIdContains, filterWalletIdStartsWith, filterWalletIdEndsWith, filterWalletIdIn, filterWalletIdNotIn, filterWalletIdIsNull, filterAssetSymbolEq, filterAssetSymbolNotEq, filterAssetSymbolContains, filterAssetSymbolStartsWith, filterAssetSymbolEndsWith, filterAssetSymbolIn, filterAssetSymbolNotIn, filterAssetSymbolIsNull, filterBlockchainEq, filterBlockchainNotEq, filterBlockchainIn, filterBlockchainNotIn, filterLimitType, filterStatus, filterActiveEq, filterActiveIsNull, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PoliciesApi.policyServiceListGlobalWalletLimits']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all wallet limits within the organization
+         * @summary List organization wallet limits
+         * @param {V2ListGlobalWalletLimitsRequest} v2ListGlobalWalletLimitsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async policyServiceListGlobalWalletLimits2(v2ListGlobalWalletLimitsRequest: V2ListGlobalWalletLimitsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalWalletLimitsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListGlobalWalletLimits2(v2ListGlobalWalletLimitsRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PoliciesApi.policyServiceListGlobalWalletLimits2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -397,13 +1443,50 @@ export const PoliciesApiFp = function(configuration?: Configuration) {
          * @param {string} walletId The wallet ID
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {PolicyServiceListPermittedDestinationsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {PolicyServiceListPermittedDestinationsFilterMatcherTypeEnum} [filterMatcherType] Filter by destination matcher type
+         * @param {string} [filterMatcherValueEq] Exact match
+         * @param {string} [filterMatcherValueNotEq] Not equal to
+         * @param {string} [filterMatcherValueContains] Contains substring (case-insensitive)
+         * @param {string} [filterMatcherValueStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterMatcherValueEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterMatcherValueIn] Value is in the list
+         * @param {Array<string>} [filterMatcherValueNotIn] Value is not in the list
+         * @param {boolean} [filterMatcherValueIsNull] Check if field is null
+         * @param {string} [search] Case-insensitive search over permitted destination ID and matcher value.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async policyServiceListPermittedDestinations(vaultId: string, walletId: string, pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListPermittedDestinationsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListPermittedDestinations(vaultId, walletId, pageSize, pageToken, options);
+        async policyServiceListPermittedDestinations(vaultId: string, walletId: string, pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: PolicyServiceListPermittedDestinationsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterMatcherType?: PolicyServiceListPermittedDestinationsFilterMatcherTypeEnum, filterMatcherValueEq?: string, filterMatcherValueNotEq?: string, filterMatcherValueContains?: string, filterMatcherValueStartsWith?: string, filterMatcherValueEndsWith?: string, filterMatcherValueIn?: Array<string>, filterMatcherValueNotIn?: Array<string>, filterMatcherValueIsNull?: boolean, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListPermittedDestinationsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListPermittedDestinations(vaultId, walletId, pageSize, pageToken, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterMatcherType, filterMatcherValueEq, filterMatcherValueNotEq, filterMatcherValueContains, filterMatcherValueStartsWith, filterMatcherValueEndsWith, filterMatcherValueIn, filterMatcherValueNotIn, filterMatcherValueIsNull, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PoliciesApi.policyServiceListPermittedDestinations']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all permitted destinations for this wallet
+         * @summary List permitted destinations
+         * @param {string} vaultId The vault ID
+         * @param {string} walletId The wallet ID
+         * @param {PolicyServiceListPermittedDestinations2Request} policyServiceListPermittedDestinations2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async policyServiceListPermittedDestinations2(vaultId: string, walletId: string, policyServiceListPermittedDestinations2Request: PolicyServiceListPermittedDestinations2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListPermittedDestinationsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListPermittedDestinations2(vaultId, walletId, policyServiceListPermittedDestinations2Request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PoliciesApi.policyServiceListPermittedDestinations2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -413,13 +1496,94 @@ export const PoliciesApiFp = function(configuration?: Configuration) {
          * @param {string} walletId The wallet ID
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {PolicyServiceListWalletLimitsBlockchainEnum} [blockchain] Optional filter by blockchain. If not specified, returns policies for all blockchains.
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {PolicyServiceListWalletLimitsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterVaultIdEq] Exact match
+         * @param {string} [filterVaultIdNotEq] Not equal to
+         * @param {string} [filterVaultIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterVaultIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterVaultIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterVaultIdIn] Value is in the list
+         * @param {Array<string>} [filterVaultIdNotIn] Value is not in the list
+         * @param {boolean} [filterVaultIdIsNull] Check if field is null
+         * @param {string} [filterWalletIdEq] Exact match
+         * @param {string} [filterWalletIdNotEq] Not equal to
+         * @param {string} [filterWalletIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterWalletIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterWalletIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterWalletIdIn] Value is in the list
+         * @param {Array<string>} [filterWalletIdNotIn] Value is not in the list
+         * @param {boolean} [filterWalletIdIsNull] Check if field is null
+         * @param {string} [filterAssetSymbolEq] Exact match
+         * @param {string} [filterAssetSymbolNotEq] Not equal to
+         * @param {string} [filterAssetSymbolContains] Contains substring (case-insensitive)
+         * @param {string} [filterAssetSymbolStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAssetSymbolEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAssetSymbolIn] Value is in the list
+         * @param {Array<string>} [filterAssetSymbolNotIn] Value is not in the list
+         * @param {boolean} [filterAssetSymbolIsNull] Check if field is null
+         * @param {PolicyServiceListWalletLimitsFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {PolicyServiceListWalletLimitsFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<PolicyServiceListWalletLimitsFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<PolicyServiceListWalletLimitsFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {PolicyServiceListWalletLimitsFilterLimitTypeEnum} [filterLimitType] Filter by limit type
+         * @param {PolicyServiceListWalletLimitsFilterStatusEnum} [filterStatus] Filter by wallet limit status
+         * @param {boolean} [filterActiveEq] Equals
+         * @param {boolean} [filterActiveIsNull] Check if field is null
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over wallet limit ID, vault ID, wallet ID, and asset symbol.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async policyServiceListWalletLimits(vaultId: string, walletId: string, pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListWalletLimitsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListWalletLimits(vaultId, walletId, pageSize, pageToken, options);
+        async policyServiceListWalletLimits(vaultId: string, walletId: string, pageSize?: number, pageToken?: string, blockchain?: PolicyServiceListWalletLimitsBlockchainEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: PolicyServiceListWalletLimitsPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterVaultIdEq?: string, filterVaultIdNotEq?: string, filterVaultIdContains?: string, filterVaultIdStartsWith?: string, filterVaultIdEndsWith?: string, filterVaultIdIn?: Array<string>, filterVaultIdNotIn?: Array<string>, filterVaultIdIsNull?: boolean, filterWalletIdEq?: string, filterWalletIdNotEq?: string, filterWalletIdContains?: string, filterWalletIdStartsWith?: string, filterWalletIdEndsWith?: string, filterWalletIdIn?: Array<string>, filterWalletIdNotIn?: Array<string>, filterWalletIdIsNull?: boolean, filterAssetSymbolEq?: string, filterAssetSymbolNotEq?: string, filterAssetSymbolContains?: string, filterAssetSymbolStartsWith?: string, filterAssetSymbolEndsWith?: string, filterAssetSymbolIn?: Array<string>, filterAssetSymbolNotIn?: Array<string>, filterAssetSymbolIsNull?: boolean, filterBlockchainEq?: PolicyServiceListWalletLimitsFilterBlockchainEqEnum, filterBlockchainNotEq?: PolicyServiceListWalletLimitsFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<PolicyServiceListWalletLimitsFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<PolicyServiceListWalletLimitsFilterBlockchainNotInEnum>, filterLimitType?: PolicyServiceListWalletLimitsFilterLimitTypeEnum, filterStatus?: PolicyServiceListWalletLimitsFilterStatusEnum, filterActiveEq?: boolean, filterActiveIsNull?: boolean, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListWalletLimitsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListWalletLimits(vaultId, walletId, pageSize, pageToken, blockchain, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterVaultIdEq, filterVaultIdNotEq, filterVaultIdContains, filterVaultIdStartsWith, filterVaultIdEndsWith, filterVaultIdIn, filterVaultIdNotIn, filterVaultIdIsNull, filterWalletIdEq, filterWalletIdNotEq, filterWalletIdContains, filterWalletIdStartsWith, filterWalletIdEndsWith, filterWalletIdIn, filterWalletIdNotIn, filterWalletIdIsNull, filterAssetSymbolEq, filterAssetSymbolNotEq, filterAssetSymbolContains, filterAssetSymbolStartsWith, filterAssetSymbolEndsWith, filterAssetSymbolIn, filterAssetSymbolNotIn, filterAssetSymbolIsNull, filterBlockchainEq, filterBlockchainNotEq, filterBlockchainIn, filterBlockchainNotIn, filterLimitType, filterStatus, filterActiveEq, filterActiveIsNull, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PoliciesApi.policyServiceListWalletLimits']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List wallet limit policies for the specified wallet
+         * @summary List wallet limit policies
+         * @param {string} vaultId The vault ID
+         * @param {string} walletId The wallet ID
+         * @param {PolicyServiceListWalletLimits2Request} policyServiceListWalletLimits2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async policyServiceListWalletLimits2(vaultId: string, walletId: string, policyServiceListWalletLimits2Request: PolicyServiceListWalletLimits2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListWalletLimitsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListWalletLimits2(vaultId, walletId, policyServiceListWalletLimits2Request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PoliciesApi.policyServiceListWalletLimits2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -470,7 +1634,17 @@ export const PoliciesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         policyServiceListGlobalWalletLimits(requestParameters: PoliciesApiPolicyServiceListGlobalWalletLimitsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListGlobalWalletLimitsResponse> {
-            return localVarFp.policyServiceListGlobalWalletLimits(requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+            return localVarFp.policyServiceListGlobalWalletLimits(requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterVaultIdEq, requestParameters.filterVaultIdNotEq, requestParameters.filterVaultIdContains, requestParameters.filterVaultIdStartsWith, requestParameters.filterVaultIdEndsWith, requestParameters.filterVaultIdIn, requestParameters.filterVaultIdNotIn, requestParameters.filterVaultIdIsNull, requestParameters.filterWalletIdEq, requestParameters.filterWalletIdNotEq, requestParameters.filterWalletIdContains, requestParameters.filterWalletIdStartsWith, requestParameters.filterWalletIdEndsWith, requestParameters.filterWalletIdIn, requestParameters.filterWalletIdNotIn, requestParameters.filterWalletIdIsNull, requestParameters.filterAssetSymbolEq, requestParameters.filterAssetSymbolNotEq, requestParameters.filterAssetSymbolContains, requestParameters.filterAssetSymbolStartsWith, requestParameters.filterAssetSymbolEndsWith, requestParameters.filterAssetSymbolIn, requestParameters.filterAssetSymbolNotIn, requestParameters.filterAssetSymbolIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterLimitType, requestParameters.filterStatus, requestParameters.filterActiveEq, requestParameters.filterActiveIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all wallet limits within the organization
+         * @summary List organization wallet limits
+         * @param {PoliciesApiPolicyServiceListGlobalWalletLimits2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        policyServiceListGlobalWalletLimits2(requestParameters: PoliciesApiPolicyServiceListGlobalWalletLimits2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListGlobalWalletLimitsResponse> {
+            return localVarFp.policyServiceListGlobalWalletLimits2(requestParameters.v2ListGlobalWalletLimitsRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * List all permitted destinations for this wallet
@@ -480,7 +1654,17 @@ export const PoliciesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         policyServiceListPermittedDestinations(requestParameters: PoliciesApiPolicyServiceListPermittedDestinationsRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2ListPermittedDestinationsResponse> {
-            return localVarFp.policyServiceListPermittedDestinations(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+            return localVarFp.policyServiceListPermittedDestinations(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterMatcherType, requestParameters.filterMatcherValueEq, requestParameters.filterMatcherValueNotEq, requestParameters.filterMatcherValueContains, requestParameters.filterMatcherValueStartsWith, requestParameters.filterMatcherValueEndsWith, requestParameters.filterMatcherValueIn, requestParameters.filterMatcherValueNotIn, requestParameters.filterMatcherValueIsNull, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all permitted destinations for this wallet
+         * @summary List permitted destinations
+         * @param {PoliciesApiPolicyServiceListPermittedDestinations2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        policyServiceListPermittedDestinations2(requestParameters: PoliciesApiPolicyServiceListPermittedDestinations2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListPermittedDestinationsResponse> {
+            return localVarFp.policyServiceListPermittedDestinations2(requestParameters.vaultId, requestParameters.walletId, requestParameters.policyServiceListPermittedDestinations2Request, options).then((request) => request(axios, basePath));
         },
         /**
          * List wallet limit policies for the specified wallet
@@ -490,7 +1674,17 @@ export const PoliciesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         policyServiceListWalletLimits(requestParameters: PoliciesApiPolicyServiceListWalletLimitsRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2ListWalletLimitsResponse> {
-            return localVarFp.policyServiceListWalletLimits(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+            return localVarFp.policyServiceListWalletLimits(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.blockchain, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterVaultIdEq, requestParameters.filterVaultIdNotEq, requestParameters.filterVaultIdContains, requestParameters.filterVaultIdStartsWith, requestParameters.filterVaultIdEndsWith, requestParameters.filterVaultIdIn, requestParameters.filterVaultIdNotIn, requestParameters.filterVaultIdIsNull, requestParameters.filterWalletIdEq, requestParameters.filterWalletIdNotEq, requestParameters.filterWalletIdContains, requestParameters.filterWalletIdStartsWith, requestParameters.filterWalletIdEndsWith, requestParameters.filterWalletIdIn, requestParameters.filterWalletIdNotIn, requestParameters.filterWalletIdIsNull, requestParameters.filterAssetSymbolEq, requestParameters.filterAssetSymbolNotEq, requestParameters.filterAssetSymbolContains, requestParameters.filterAssetSymbolStartsWith, requestParameters.filterAssetSymbolEndsWith, requestParameters.filterAssetSymbolIn, requestParameters.filterAssetSymbolNotIn, requestParameters.filterAssetSymbolIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterLimitType, requestParameters.filterStatus, requestParameters.filterActiveEq, requestParameters.filterActiveIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List wallet limit policies for the specified wallet
+         * @summary List wallet limit policies
+         * @param {PoliciesApiPolicyServiceListWalletLimits2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        policyServiceListWalletLimits2(requestParameters: PoliciesApiPolicyServiceListWalletLimits2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListWalletLimitsResponse> {
+            return localVarFp.policyServiceListWalletLimits2(requestParameters.vaultId, requestParameters.walletId, requestParameters.policyServiceListWalletLimits2Request, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -598,6 +1792,475 @@ export interface PoliciesApiPolicyServiceListGlobalWalletLimitsRequest {
      * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
      */
     readonly pageToken?: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly paginationOrder?: PolicyServiceListGlobalWalletLimitsPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterVaultIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterVaultIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterVaultIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterVaultIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterVaultIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterVaultIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterVaultIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterVaultIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterWalletIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterWalletIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterWalletIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterWalletIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterWalletIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterWalletIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterWalletIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterWalletIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterAssetSymbolEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterAssetSymbolNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterAssetSymbolContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterAssetSymbolStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterAssetSymbolEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterAssetSymbolIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterAssetSymbolNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterAssetSymbolIsNull?: boolean
+
+    /**
+     * Exact blockchain match
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterBlockchainEq?: PolicyServiceListGlobalWalletLimitsFilterBlockchainEqEnum
+
+    /**
+     * Exclude this blockchain
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterBlockchainNotEq?: PolicyServiceListGlobalWalletLimitsFilterBlockchainNotEqEnum
+
+    /**
+     * Blockchain is in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterBlockchainIn?: Array<PolicyServiceListGlobalWalletLimitsFilterBlockchainInEnum>
+
+    /**
+     * Blockchain is not in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterBlockchainNotIn?: Array<PolicyServiceListGlobalWalletLimitsFilterBlockchainNotInEnum>
+
+    /**
+     * Filter by limit type
+     * @type {'PER_TX' | 'CONSTANT' | 'ROLLING_DURATION'}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterLimitType?: PolicyServiceListGlobalWalletLimitsFilterLimitTypeEnum
+
+    /**
+     * Filter by wallet limit status
+     * @type {'LIMIT_CREATED' | 'LIMIT_ENABLED' | 'LIMIT_REJECTED' | 'LIMIT_DELETED' | 'LIMIT_ERROR' | 'LIMIT_CREATION_APPROVAL_PENDING' | 'LIMIT_CREATION_APPROVAL_COMPLETE' | 'LIMIT_DELETION_APPROVAL_PENDING' | 'LIMIT_DELETION_APPROVAL_COMPLETE'}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterStatus?: PolicyServiceListGlobalWalletLimitsFilterStatusEnum
+
+    /**
+     * Equals
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterActiveEq?: boolean
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterActiveIsNull?: boolean
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Case-insensitive search over wallet limit ID, vault ID, wallet ID, and asset symbol.
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for policyServiceListGlobalWalletLimits2 operation in PoliciesApi.
+ * @export
+ * @interface PoliciesApiPolicyServiceListGlobalWalletLimits2Request
+ */
+export interface PoliciesApiPolicyServiceListGlobalWalletLimits2Request {
+    /**
+     * 
+     * @type {V2ListGlobalWalletLimitsRequest}
+     * @memberof PoliciesApiPolicyServiceListGlobalWalletLimits2
+     */
+    readonly v2ListGlobalWalletLimitsRequest: V2ListGlobalWalletLimitsRequest
 }
 
 /**
@@ -633,6 +2296,188 @@ export interface PoliciesApiPolicyServiceListPermittedDestinationsRequest {
      * @memberof PoliciesApiPolicyServiceListPermittedDestinations
      */
     readonly pageToken?: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly paginationOrder?: PolicyServiceListPermittedDestinationsPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Filter by destination matcher type
+     * @type {'USER' | 'API_CREDENTIAL' | 'COUNTERPARTY' | 'TRANSACTION_TYPE' | 'SIGN_FOR' | 'COUNTERPARTY_ID' | 'ADDRESS_ID' | 'WALLET_ID' | 'CHAIN_ID'}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterMatcherType?: PolicyServiceListPermittedDestinationsFilterMatcherTypeEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterMatcherValueEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterMatcherValueNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterMatcherValueContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterMatcherValueStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterMatcherValueEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterMatcherValueIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterMatcherValueNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly filterMatcherValueIsNull?: boolean
+
+    /**
+     * Case-insensitive search over permitted destination ID and matcher value.
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for policyServiceListPermittedDestinations2 operation in PoliciesApi.
+ * @export
+ * @interface PoliciesApiPolicyServiceListPermittedDestinations2Request
+ */
+export interface PoliciesApiPolicyServiceListPermittedDestinations2Request {
+    /**
+     * The vault ID
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations2
+     */
+    readonly vaultId: string
+
+    /**
+     * The wallet ID
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations2
+     */
+    readonly walletId: string
+
+    /**
+     * 
+     * @type {PolicyServiceListPermittedDestinations2Request}
+     * @memberof PoliciesApiPolicyServiceListPermittedDestinations2
+     */
+    readonly policyServiceListPermittedDestinations2Request: PolicyServiceListPermittedDestinations2Request
 }
 
 /**
@@ -668,6 +2513,496 @@ export interface PoliciesApiPolicyServiceListWalletLimitsRequest {
      * @memberof PoliciesApiPolicyServiceListWalletLimits
      */
     readonly pageToken?: string
+
+    /**
+     * Optional filter by blockchain. If not specified, returns policies for all blockchains.
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly blockchain?: PolicyServiceListWalletLimitsBlockchainEnum
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly paginationOrder?: PolicyServiceListWalletLimitsPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterVaultIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterVaultIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterVaultIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterVaultIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterVaultIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterVaultIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterVaultIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterVaultIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterWalletIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterWalletIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterWalletIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterWalletIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterWalletIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterWalletIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterWalletIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterWalletIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterAssetSymbolEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterAssetSymbolNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterAssetSymbolContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterAssetSymbolStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterAssetSymbolEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterAssetSymbolIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterAssetSymbolNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterAssetSymbolIsNull?: boolean
+
+    /**
+     * Exact blockchain match
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterBlockchainEq?: PolicyServiceListWalletLimitsFilterBlockchainEqEnum
+
+    /**
+     * Exclude this blockchain
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterBlockchainNotEq?: PolicyServiceListWalletLimitsFilterBlockchainNotEqEnum
+
+    /**
+     * Blockchain is in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterBlockchainIn?: Array<PolicyServiceListWalletLimitsFilterBlockchainInEnum>
+
+    /**
+     * Blockchain is not in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterBlockchainNotIn?: Array<PolicyServiceListWalletLimitsFilterBlockchainNotInEnum>
+
+    /**
+     * Filter by limit type
+     * @type {'PER_TX' | 'CONSTANT' | 'ROLLING_DURATION'}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterLimitType?: PolicyServiceListWalletLimitsFilterLimitTypeEnum
+
+    /**
+     * Filter by wallet limit status
+     * @type {'LIMIT_CREATED' | 'LIMIT_ENABLED' | 'LIMIT_REJECTED' | 'LIMIT_DELETED' | 'LIMIT_ERROR' | 'LIMIT_CREATION_APPROVAL_PENDING' | 'LIMIT_CREATION_APPROVAL_COMPLETE' | 'LIMIT_DELETION_APPROVAL_PENDING' | 'LIMIT_DELETION_APPROVAL_COMPLETE'}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterStatus?: PolicyServiceListWalletLimitsFilterStatusEnum
+
+    /**
+     * Equals
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterActiveEq?: boolean
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterActiveIsNull?: boolean
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Case-insensitive search over wallet limit ID, vault ID, wallet ID, and asset symbol.
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for policyServiceListWalletLimits2 operation in PoliciesApi.
+ * @export
+ * @interface PoliciesApiPolicyServiceListWalletLimits2Request
+ */
+export interface PoliciesApiPolicyServiceListWalletLimits2Request {
+    /**
+     * The vault ID
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits2
+     */
+    readonly vaultId: string
+
+    /**
+     * The wallet ID
+     * @type {string}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits2
+     */
+    readonly walletId: string
+
+    /**
+     * 
+     * @type {PolicyServiceListWalletLimits2Request}
+     * @memberof PoliciesApiPolicyServiceListWalletLimits2
+     */
+    readonly policyServiceListWalletLimits2Request: PolicyServiceListWalletLimits2Request
 }
 
 /**
@@ -722,7 +3057,19 @@ export class PoliciesApi extends BaseAPI {
      * @memberof PoliciesApi
      */
     public policyServiceListGlobalWalletLimits(requestParameters: PoliciesApiPolicyServiceListGlobalWalletLimitsRequest = {}, options?: RawAxiosRequestConfig) {
-        return PoliciesApiFp(this.configuration).policyServiceListGlobalWalletLimits(requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+        return PoliciesApiFp(this.configuration).policyServiceListGlobalWalletLimits(requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterVaultIdEq, requestParameters.filterVaultIdNotEq, requestParameters.filterVaultIdContains, requestParameters.filterVaultIdStartsWith, requestParameters.filterVaultIdEndsWith, requestParameters.filterVaultIdIn, requestParameters.filterVaultIdNotIn, requestParameters.filterVaultIdIsNull, requestParameters.filterWalletIdEq, requestParameters.filterWalletIdNotEq, requestParameters.filterWalletIdContains, requestParameters.filterWalletIdStartsWith, requestParameters.filterWalletIdEndsWith, requestParameters.filterWalletIdIn, requestParameters.filterWalletIdNotIn, requestParameters.filterWalletIdIsNull, requestParameters.filterAssetSymbolEq, requestParameters.filterAssetSymbolNotEq, requestParameters.filterAssetSymbolContains, requestParameters.filterAssetSymbolStartsWith, requestParameters.filterAssetSymbolEndsWith, requestParameters.filterAssetSymbolIn, requestParameters.filterAssetSymbolNotIn, requestParameters.filterAssetSymbolIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterLimitType, requestParameters.filterStatus, requestParameters.filterActiveEq, requestParameters.filterActiveIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all wallet limits within the organization
+     * @summary List organization wallet limits
+     * @param {PoliciesApiPolicyServiceListGlobalWalletLimits2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PoliciesApi
+     */
+    public policyServiceListGlobalWalletLimits2(requestParameters: PoliciesApiPolicyServiceListGlobalWalletLimits2Request, options?: RawAxiosRequestConfig) {
+        return PoliciesApiFp(this.configuration).policyServiceListGlobalWalletLimits2(requestParameters.v2ListGlobalWalletLimitsRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -734,7 +3081,19 @@ export class PoliciesApi extends BaseAPI {
      * @memberof PoliciesApi
      */
     public policyServiceListPermittedDestinations(requestParameters: PoliciesApiPolicyServiceListPermittedDestinationsRequest, options?: RawAxiosRequestConfig) {
-        return PoliciesApiFp(this.configuration).policyServiceListPermittedDestinations(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+        return PoliciesApiFp(this.configuration).policyServiceListPermittedDestinations(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterMatcherType, requestParameters.filterMatcherValueEq, requestParameters.filterMatcherValueNotEq, requestParameters.filterMatcherValueContains, requestParameters.filterMatcherValueStartsWith, requestParameters.filterMatcherValueEndsWith, requestParameters.filterMatcherValueIn, requestParameters.filterMatcherValueNotIn, requestParameters.filterMatcherValueIsNull, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all permitted destinations for this wallet
+     * @summary List permitted destinations
+     * @param {PoliciesApiPolicyServiceListPermittedDestinations2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PoliciesApi
+     */
+    public policyServiceListPermittedDestinations2(requestParameters: PoliciesApiPolicyServiceListPermittedDestinations2Request, options?: RawAxiosRequestConfig) {
+        return PoliciesApiFp(this.configuration).policyServiceListPermittedDestinations2(requestParameters.vaultId, requestParameters.walletId, requestParameters.policyServiceListPermittedDestinations2Request, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -746,7 +3105,268 @@ export class PoliciesApi extends BaseAPI {
      * @memberof PoliciesApi
      */
     public policyServiceListWalletLimits(requestParameters: PoliciesApiPolicyServiceListWalletLimitsRequest, options?: RawAxiosRequestConfig) {
-        return PoliciesApiFp(this.configuration).policyServiceListWalletLimits(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+        return PoliciesApiFp(this.configuration).policyServiceListWalletLimits(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.blockchain, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterVaultIdEq, requestParameters.filterVaultIdNotEq, requestParameters.filterVaultIdContains, requestParameters.filterVaultIdStartsWith, requestParameters.filterVaultIdEndsWith, requestParameters.filterVaultIdIn, requestParameters.filterVaultIdNotIn, requestParameters.filterVaultIdIsNull, requestParameters.filterWalletIdEq, requestParameters.filterWalletIdNotEq, requestParameters.filterWalletIdContains, requestParameters.filterWalletIdStartsWith, requestParameters.filterWalletIdEndsWith, requestParameters.filterWalletIdIn, requestParameters.filterWalletIdNotIn, requestParameters.filterWalletIdIsNull, requestParameters.filterAssetSymbolEq, requestParameters.filterAssetSymbolNotEq, requestParameters.filterAssetSymbolContains, requestParameters.filterAssetSymbolStartsWith, requestParameters.filterAssetSymbolEndsWith, requestParameters.filterAssetSymbolIn, requestParameters.filterAssetSymbolNotIn, requestParameters.filterAssetSymbolIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterLimitType, requestParameters.filterStatus, requestParameters.filterActiveEq, requestParameters.filterActiveIsNull, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List wallet limit policies for the specified wallet
+     * @summary List wallet limit policies
+     * @param {PoliciesApiPolicyServiceListWalletLimits2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PoliciesApi
+     */
+    public policyServiceListWalletLimits2(requestParameters: PoliciesApiPolicyServiceListWalletLimits2Request, options?: RawAxiosRequestConfig) {
+        return PoliciesApiFp(this.configuration).policyServiceListWalletLimits2(requestParameters.vaultId, requestParameters.walletId, requestParameters.policyServiceListWalletLimits2Request, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
+/**
+ * @export
+ */
+export const PolicyServiceListGlobalWalletLimitsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type PolicyServiceListGlobalWalletLimitsPaginationOrderEnum = typeof PolicyServiceListGlobalWalletLimitsPaginationOrderEnum[keyof typeof PolicyServiceListGlobalWalletLimitsPaginationOrderEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListGlobalWalletLimitsFilterBlockchainEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type PolicyServiceListGlobalWalletLimitsFilterBlockchainEqEnum = typeof PolicyServiceListGlobalWalletLimitsFilterBlockchainEqEnum[keyof typeof PolicyServiceListGlobalWalletLimitsFilterBlockchainEqEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListGlobalWalletLimitsFilterBlockchainNotEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type PolicyServiceListGlobalWalletLimitsFilterBlockchainNotEqEnum = typeof PolicyServiceListGlobalWalletLimitsFilterBlockchainNotEqEnum[keyof typeof PolicyServiceListGlobalWalletLimitsFilterBlockchainNotEqEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListGlobalWalletLimitsFilterBlockchainInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type PolicyServiceListGlobalWalletLimitsFilterBlockchainInEnum = typeof PolicyServiceListGlobalWalletLimitsFilterBlockchainInEnum[keyof typeof PolicyServiceListGlobalWalletLimitsFilterBlockchainInEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListGlobalWalletLimitsFilterBlockchainNotInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type PolicyServiceListGlobalWalletLimitsFilterBlockchainNotInEnum = typeof PolicyServiceListGlobalWalletLimitsFilterBlockchainNotInEnum[keyof typeof PolicyServiceListGlobalWalletLimitsFilterBlockchainNotInEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListGlobalWalletLimitsFilterLimitTypeEnum = {
+    PerTx: 'PER_TX',
+    Constant: 'CONSTANT',
+    RollingDuration: 'ROLLING_DURATION'
+} as const;
+export type PolicyServiceListGlobalWalletLimitsFilterLimitTypeEnum = typeof PolicyServiceListGlobalWalletLimitsFilterLimitTypeEnum[keyof typeof PolicyServiceListGlobalWalletLimitsFilterLimitTypeEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListGlobalWalletLimitsFilterStatusEnum = {
+    LimitCreated: 'LIMIT_CREATED',
+    LimitEnabled: 'LIMIT_ENABLED',
+    LimitRejected: 'LIMIT_REJECTED',
+    LimitDeleted: 'LIMIT_DELETED',
+    LimitError: 'LIMIT_ERROR',
+    LimitCreationApprovalPending: 'LIMIT_CREATION_APPROVAL_PENDING',
+    LimitCreationApprovalComplete: 'LIMIT_CREATION_APPROVAL_COMPLETE',
+    LimitDeletionApprovalPending: 'LIMIT_DELETION_APPROVAL_PENDING',
+    LimitDeletionApprovalComplete: 'LIMIT_DELETION_APPROVAL_COMPLETE'
+} as const;
+export type PolicyServiceListGlobalWalletLimitsFilterStatusEnum = typeof PolicyServiceListGlobalWalletLimitsFilterStatusEnum[keyof typeof PolicyServiceListGlobalWalletLimitsFilterStatusEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListPermittedDestinationsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type PolicyServiceListPermittedDestinationsPaginationOrderEnum = typeof PolicyServiceListPermittedDestinationsPaginationOrderEnum[keyof typeof PolicyServiceListPermittedDestinationsPaginationOrderEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListPermittedDestinationsFilterMatcherTypeEnum = {
+    User: 'USER',
+    ApiCredential: 'API_CREDENTIAL',
+    Counterparty: 'COUNTERPARTY',
+    TransactionType: 'TRANSACTION_TYPE',
+    SignFor: 'SIGN_FOR',
+    CounterpartyId: 'COUNTERPARTY_ID',
+    AddressId: 'ADDRESS_ID',
+    WalletId: 'WALLET_ID',
+    ChainId: 'CHAIN_ID'
+} as const;
+export type PolicyServiceListPermittedDestinationsFilterMatcherTypeEnum = typeof PolicyServiceListPermittedDestinationsFilterMatcherTypeEnum[keyof typeof PolicyServiceListPermittedDestinationsFilterMatcherTypeEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListWalletLimitsBlockchainEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type PolicyServiceListWalletLimitsBlockchainEnum = typeof PolicyServiceListWalletLimitsBlockchainEnum[keyof typeof PolicyServiceListWalletLimitsBlockchainEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListWalletLimitsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type PolicyServiceListWalletLimitsPaginationOrderEnum = typeof PolicyServiceListWalletLimitsPaginationOrderEnum[keyof typeof PolicyServiceListWalletLimitsPaginationOrderEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListWalletLimitsFilterBlockchainEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type PolicyServiceListWalletLimitsFilterBlockchainEqEnum = typeof PolicyServiceListWalletLimitsFilterBlockchainEqEnum[keyof typeof PolicyServiceListWalletLimitsFilterBlockchainEqEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListWalletLimitsFilterBlockchainNotEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type PolicyServiceListWalletLimitsFilterBlockchainNotEqEnum = typeof PolicyServiceListWalletLimitsFilterBlockchainNotEqEnum[keyof typeof PolicyServiceListWalletLimitsFilterBlockchainNotEqEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListWalletLimitsFilterBlockchainInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type PolicyServiceListWalletLimitsFilterBlockchainInEnum = typeof PolicyServiceListWalletLimitsFilterBlockchainInEnum[keyof typeof PolicyServiceListWalletLimitsFilterBlockchainInEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListWalletLimitsFilterBlockchainNotInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type PolicyServiceListWalletLimitsFilterBlockchainNotInEnum = typeof PolicyServiceListWalletLimitsFilterBlockchainNotInEnum[keyof typeof PolicyServiceListWalletLimitsFilterBlockchainNotInEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListWalletLimitsFilterLimitTypeEnum = {
+    PerTx: 'PER_TX',
+    Constant: 'CONSTANT',
+    RollingDuration: 'ROLLING_DURATION'
+} as const;
+export type PolicyServiceListWalletLimitsFilterLimitTypeEnum = typeof PolicyServiceListWalletLimitsFilterLimitTypeEnum[keyof typeof PolicyServiceListWalletLimitsFilterLimitTypeEnum];
+/**
+ * @export
+ */
+export const PolicyServiceListWalletLimitsFilterStatusEnum = {
+    LimitCreated: 'LIMIT_CREATED',
+    LimitEnabled: 'LIMIT_ENABLED',
+    LimitRejected: 'LIMIT_REJECTED',
+    LimitDeleted: 'LIMIT_DELETED',
+    LimitError: 'LIMIT_ERROR',
+    LimitCreationApprovalPending: 'LIMIT_CREATION_APPROVAL_PENDING',
+    LimitCreationApprovalComplete: 'LIMIT_CREATION_APPROVAL_COMPLETE',
+    LimitDeletionApprovalPending: 'LIMIT_DELETION_APPROVAL_PENDING',
+    LimitDeletionApprovalComplete: 'LIMIT_DELETION_APPROVAL_COMPLETE'
+} as const;
+export type PolicyServiceListWalletLimitsFilterStatusEnum = typeof PolicyServiceListWalletLimitsFilterStatusEnum[keyof typeof PolicyServiceListWalletLimitsFilterStatusEnum];

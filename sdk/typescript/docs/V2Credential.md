@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** | The credential ID | [default to undefined]
 **name** | **string** | The credential name | [default to undefined]
-**description** | **string** | The credential description | [default to undefined]
+**description** | **string** | The credential description | [optional] [default to undefined]
 **category** | [**V2Category**](V2Category.md) |  | [default to undefined]
 **permissions** | **Array&lt;string&gt;** | The credential permissions | [default to undefined]
 **createdBy** | **string** | The ID of the user who created the credential | [default to undefined]

@@ -14,6 +14,10 @@ Name | Type | Description | Notes
 **legalName** | **string** | The full legal name of the organization | [default to undefined]
 **vaspName** | **string** | The Virtual Asset Service Provider | [default to undefined]
 **vaspDid** | **string** | The Virtual Asset Service Providers\&#39; Decentralized Identifier | [default to undefined]
+**allowRawSigning** | **boolean** | Whether the organization can create raw signed transactions (PALISADE_RAW). Defaults based on organization_type: false for CUSTODIAL, true for NON_CUSTODIAL. | [optional] [default to undefined]
+**allowNonVettedAssets** | **boolean** | Whether the organization can transact with non-vetted assets. Defaults based on organization_type: false for CUSTODIAL, true for NON_CUSTODIAL. | [optional] [default to undefined]
+**allowConnections** | **boolean** | Whether the organization can use WalletConnect/Web3 connections (WEB3_RAW, WEB3_SIGN). Defaults based on organization_type: false for CUSTODIAL, true for NON_CUSTODIAL. | [optional] [default to undefined]
+**allowFreeze** | **boolean** | Whether Palisade can freeze/unfreeze transactions. Defaults based on organization_type: true for CUSTODIAL, false for NON_CUSTODIAL. | [optional] [default to undefined]
 
 ## Example
 
@@ -30,6 +34,10 @@ const instance: V2OrganizationSettings = {
     legalName,
     vaspName,
     vaspDid,
+    allowRawSigning,
+    allowNonVettedAssets,
+    allowConnections,
+    allowFreeze,
 };
 ```
 

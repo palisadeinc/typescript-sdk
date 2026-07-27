@@ -26,7 +26,15 @@ import type { RpcStatus } from '../models';
 // @ts-ignore
 import type { V2Connection } from '../models';
 // @ts-ignore
+import type { V2ListConnectionsResponse } from '../models';
+// @ts-ignore
+import type { V2ListGlobalConnectionsRequest } from '../models';
+// @ts-ignore
+import type { V2ListGlobalConnectionsResponse } from '../models';
+// @ts-ignore
 import type { WalletConnectServiceCreateConnectionRequest } from '../models';
+// @ts-ignore
+import type { WalletConnectServiceListConnections2Request } from '../models';
 /**
  * WalletConnectApi - axios parameter creator
  * @export
@@ -220,17 +228,19 @@ export const WalletConnectApiAxiosParamCreator = function (configuration?: Confi
          * @summary List connections for the wallet
          * @param {string} vaultId The vault ID that the connection is associated with
          * @param {string} walletId The wallet ID that the connection is associated with
-         * @param {WalletConnectServiceListConnectionsStatusEnum} status The connection status
+         * @param {WalletConnectServiceListConnectionsStatusEnum} [status] The connection status
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {WalletConnectServiceListConnectionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        walletConnectServiceListConnections: async (vaultId: string, walletId: string, status: WalletConnectServiceListConnectionsStatusEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        walletConnectServiceListConnections: async (vaultId: string, walletId: string, status?: WalletConnectServiceListConnectionsStatusEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: WalletConnectServiceListConnectionsPaginationOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vaultId' is not null or undefined
             assertParamExists('walletConnectServiceListConnections', 'vaultId', vaultId)
             // verify required parameter 'walletId' is not null or undefined
             assertParamExists('walletConnectServiceListConnections', 'walletId', walletId)
-            // verify required parameter 'status' is not null or undefined
-            assertParamExists('walletConnectServiceListConnections', 'status', status)
             const localVarPath = `/v2/vaults/{vaultId}/wallets/{walletId}/connections`
                 .replace(`{${"vaultId"}}`, encodeURIComponent(String(vaultId)))
                 .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
@@ -252,6 +262,22 @@ export const WalletConnectApiAxiosParamCreator = function (configuration?: Confi
                 localVarQueryParameter['status'] = status;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -264,15 +290,64 @@ export const WalletConnectApiAxiosParamCreator = function (configuration?: Confi
             };
         },
         /**
-         * List all wallet connect connections for the organization
-         * @summary List connections for the organization
-         * @param {WalletConnectServiceListGlobalConnectionsStatusEnum} status The connection status
+         * List all wallet connect connections for the wallet
+         * @summary List connections for the wallet
+         * @param {string} vaultId The vault ID that the connection is associated with
+         * @param {string} walletId The wallet ID that the connection is associated with
+         * @param {WalletConnectServiceListConnections2Request} walletConnectServiceListConnections2Request 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        walletConnectServiceListGlobalConnections: async (status: WalletConnectServiceListGlobalConnectionsStatusEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'status' is not null or undefined
-            assertParamExists('walletConnectServiceListGlobalConnections', 'status', status)
+        walletConnectServiceListConnections2: async (vaultId: string, walletId: string, walletConnectServiceListConnections2Request: WalletConnectServiceListConnections2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'vaultId' is not null or undefined
+            assertParamExists('walletConnectServiceListConnections2', 'vaultId', vaultId)
+            // verify required parameter 'walletId' is not null or undefined
+            assertParamExists('walletConnectServiceListConnections2', 'walletId', walletId)
+            // verify required parameter 'walletConnectServiceListConnections2Request' is not null or undefined
+            assertParamExists('walletConnectServiceListConnections2', 'walletConnectServiceListConnections2Request', walletConnectServiceListConnections2Request)
+            const localVarPath = `/v2/vaults/{vaultId}/wallets/{walletId}/connections:list`
+                .replace(`{${"vaultId"}}`, encodeURIComponent(String(vaultId)))
+                .replace(`{${"walletId"}}`, encodeURIComponent(String(walletId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(walletConnectServiceListConnections2Request, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List all wallet connect connections for the organization
+         * @summary List connections for the organization
+         * @param {WalletConnectServiceListGlobalConnectionsStatusEnum} [status] The connection status
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {WalletConnectServiceListGlobalConnectionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        walletConnectServiceListGlobalConnections: async (status?: WalletConnectServiceListGlobalConnectionsStatusEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: WalletConnectServiceListGlobalConnectionsPaginationOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/connections`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -292,11 +367,66 @@ export const WalletConnectApiAxiosParamCreator = function (configuration?: Confi
                 localVarQueryParameter['status'] = status;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List all wallet connect connections for the organization
+         * @summary List connections for the organization
+         * @param {V2ListGlobalConnectionsRequest} v2ListGlobalConnectionsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        walletConnectServiceListGlobalConnections2: async (v2ListGlobalConnectionsRequest: V2ListGlobalConnectionsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListGlobalConnectionsRequest' is not null or undefined
+            assertParamExists('walletConnectServiceListGlobalConnections2', 'v2ListGlobalConnectionsRequest', v2ListGlobalConnectionsRequest)
+            const localVarPath = `/v2/connections:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListGlobalConnectionsRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -423,27 +553,63 @@ export const WalletConnectApiFp = function(configuration?: Configuration) {
          * @summary List connections for the wallet
          * @param {string} vaultId The vault ID that the connection is associated with
          * @param {string} walletId The wallet ID that the connection is associated with
-         * @param {WalletConnectServiceListConnectionsStatusEnum} status The connection status
+         * @param {WalletConnectServiceListConnectionsStatusEnum} [status] The connection status
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {WalletConnectServiceListConnectionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async walletConnectServiceListConnections(vaultId: string, walletId: string, status: WalletConnectServiceListConnectionsStatusEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<V2Connection>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.walletConnectServiceListConnections(vaultId, walletId, status, options);
+        async walletConnectServiceListConnections(vaultId: string, walletId: string, status?: WalletConnectServiceListConnectionsStatusEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: WalletConnectServiceListConnectionsPaginationOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListConnectionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.walletConnectServiceListConnections(vaultId, walletId, status, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WalletConnectApi.walletConnectServiceListConnections']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * List all wallet connect connections for the organization
-         * @summary List connections for the organization
-         * @param {WalletConnectServiceListGlobalConnectionsStatusEnum} status The connection status
+         * List all wallet connect connections for the wallet
+         * @summary List connections for the wallet
+         * @param {string} vaultId The vault ID that the connection is associated with
+         * @param {string} walletId The wallet ID that the connection is associated with
+         * @param {WalletConnectServiceListConnections2Request} walletConnectServiceListConnections2Request 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async walletConnectServiceListGlobalConnections(status: WalletConnectServiceListGlobalConnectionsStatusEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<V2Connection>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.walletConnectServiceListGlobalConnections(status, options);
+        async walletConnectServiceListConnections2(vaultId: string, walletId: string, walletConnectServiceListConnections2Request: WalletConnectServiceListConnections2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListConnectionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.walletConnectServiceListConnections2(vaultId, walletId, walletConnectServiceListConnections2Request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WalletConnectApi.walletConnectServiceListConnections2']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all wallet connect connections for the organization
+         * @summary List connections for the organization
+         * @param {WalletConnectServiceListGlobalConnectionsStatusEnum} [status] The connection status
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {WalletConnectServiceListGlobalConnectionsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async walletConnectServiceListGlobalConnections(status?: WalletConnectServiceListGlobalConnectionsStatusEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: WalletConnectServiceListGlobalConnectionsPaginationOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalConnectionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.walletConnectServiceListGlobalConnections(status, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WalletConnectApi.walletConnectServiceListGlobalConnections']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all wallet connect connections for the organization
+         * @summary List connections for the organization
+         * @param {V2ListGlobalConnectionsRequest} v2ListGlobalConnectionsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async walletConnectServiceListGlobalConnections2(v2ListGlobalConnectionsRequest: V2ListGlobalConnectionsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalConnectionsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.walletConnectServiceListGlobalConnections2(v2ListGlobalConnectionsRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WalletConnectApi.walletConnectServiceListGlobalConnections2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -518,8 +684,18 @@ export const WalletConnectApiFactory = function (configuration?: Configuration, 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        walletConnectServiceListConnections(requestParameters: WalletConnectApiWalletConnectServiceListConnectionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<V2Connection>> {
-            return localVarFp.walletConnectServiceListConnections(requestParameters.vaultId, requestParameters.walletId, requestParameters.status, options).then((request) => request(axios, basePath));
+        walletConnectServiceListConnections(requestParameters: WalletConnectApiWalletConnectServiceListConnectionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2ListConnectionsResponse> {
+            return localVarFp.walletConnectServiceListConnections(requestParameters.vaultId, requestParameters.walletId, requestParameters.status, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all wallet connect connections for the wallet
+         * @summary List connections for the wallet
+         * @param {WalletConnectApiWalletConnectServiceListConnections2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        walletConnectServiceListConnections2(requestParameters: WalletConnectApiWalletConnectServiceListConnections2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListConnectionsResponse> {
+            return localVarFp.walletConnectServiceListConnections2(requestParameters.vaultId, requestParameters.walletId, requestParameters.walletConnectServiceListConnections2Request, options).then((request) => request(axios, basePath));
         },
         /**
          * List all wallet connect connections for the organization
@@ -528,8 +704,18 @@ export const WalletConnectApiFactory = function (configuration?: Configuration, 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        walletConnectServiceListGlobalConnections(requestParameters: WalletConnectApiWalletConnectServiceListGlobalConnectionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<V2Connection>> {
-            return localVarFp.walletConnectServiceListGlobalConnections(requestParameters.status, options).then((request) => request(axios, basePath));
+        walletConnectServiceListGlobalConnections(requestParameters: WalletConnectApiWalletConnectServiceListGlobalConnectionsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListGlobalConnectionsResponse> {
+            return localVarFp.walletConnectServiceListGlobalConnections(requestParameters.status, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all wallet connect connections for the organization
+         * @summary List connections for the organization
+         * @param {WalletConnectApiWalletConnectServiceListGlobalConnections2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        walletConnectServiceListGlobalConnections2(requestParameters: WalletConnectApiWalletConnectServiceListGlobalConnections2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListGlobalConnectionsResponse> {
+            return localVarFp.walletConnectServiceListGlobalConnections2(requestParameters.v2ListGlobalConnectionsRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Reject a wallet connect connection by ID
@@ -681,7 +867,63 @@ export interface WalletConnectApiWalletConnectServiceListConnectionsRequest {
      * @type {'CREATED' | 'PROPOSING' | 'PROPOSED' | 'CONNECTED' | 'DISCONNECTED' | 'REJECTED' | 'UNSUPPORTED' | 'EXPIRED' | 'ERROR'}
      * @memberof WalletConnectApiWalletConnectServiceListConnections
      */
-    readonly status: WalletConnectServiceListConnectionsStatusEnum
+    readonly status?: WalletConnectServiceListConnectionsStatusEnum
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof WalletConnectApiWalletConnectServiceListConnections
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof WalletConnectApiWalletConnectServiceListConnections
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof WalletConnectApiWalletConnectServiceListConnections
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof WalletConnectApiWalletConnectServiceListConnections
+     */
+    readonly paginationOrder?: WalletConnectServiceListConnectionsPaginationOrderEnum
+}
+
+/**
+ * Request parameters for walletConnectServiceListConnections2 operation in WalletConnectApi.
+ * @export
+ * @interface WalletConnectApiWalletConnectServiceListConnections2Request
+ */
+export interface WalletConnectApiWalletConnectServiceListConnections2Request {
+    /**
+     * The vault ID that the connection is associated with
+     * @type {string}
+     * @memberof WalletConnectApiWalletConnectServiceListConnections2
+     */
+    readonly vaultId: string
+
+    /**
+     * The wallet ID that the connection is associated with
+     * @type {string}
+     * @memberof WalletConnectApiWalletConnectServiceListConnections2
+     */
+    readonly walletId: string
+
+    /**
+     * 
+     * @type {WalletConnectServiceListConnections2Request}
+     * @memberof WalletConnectApiWalletConnectServiceListConnections2
+     */
+    readonly walletConnectServiceListConnections2Request: WalletConnectServiceListConnections2Request
 }
 
 /**
@@ -695,7 +937,49 @@ export interface WalletConnectApiWalletConnectServiceListGlobalConnectionsReques
      * @type {'CREATED' | 'PROPOSING' | 'PROPOSED' | 'CONNECTED' | 'DISCONNECTED' | 'REJECTED' | 'UNSUPPORTED' | 'EXPIRED' | 'ERROR'}
      * @memberof WalletConnectApiWalletConnectServiceListGlobalConnections
      */
-    readonly status: WalletConnectServiceListGlobalConnectionsStatusEnum
+    readonly status?: WalletConnectServiceListGlobalConnectionsStatusEnum
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof WalletConnectApiWalletConnectServiceListGlobalConnections
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof WalletConnectApiWalletConnectServiceListGlobalConnections
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof WalletConnectApiWalletConnectServiceListGlobalConnections
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof WalletConnectApiWalletConnectServiceListGlobalConnections
+     */
+    readonly paginationOrder?: WalletConnectServiceListGlobalConnectionsPaginationOrderEnum
+}
+
+/**
+ * Request parameters for walletConnectServiceListGlobalConnections2 operation in WalletConnectApi.
+ * @export
+ * @interface WalletConnectApiWalletConnectServiceListGlobalConnections2Request
+ */
+export interface WalletConnectApiWalletConnectServiceListGlobalConnections2Request {
+    /**
+     * 
+     * @type {V2ListGlobalConnectionsRequest}
+     * @memberof WalletConnectApiWalletConnectServiceListGlobalConnections2
+     */
+    readonly v2ListGlobalConnectionsRequest: V2ListGlobalConnectionsRequest
 }
 
 /**
@@ -790,7 +1074,19 @@ export class WalletConnectApi extends BaseAPI {
      * @memberof WalletConnectApi
      */
     public walletConnectServiceListConnections(requestParameters: WalletConnectApiWalletConnectServiceListConnectionsRequest, options?: RawAxiosRequestConfig) {
-        return WalletConnectApiFp(this.configuration).walletConnectServiceListConnections(requestParameters.vaultId, requestParameters.walletId, requestParameters.status, options).then((request) => request(this.axios, this.basePath));
+        return WalletConnectApiFp(this.configuration).walletConnectServiceListConnections(requestParameters.vaultId, requestParameters.walletId, requestParameters.status, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all wallet connect connections for the wallet
+     * @summary List connections for the wallet
+     * @param {WalletConnectApiWalletConnectServiceListConnections2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WalletConnectApi
+     */
+    public walletConnectServiceListConnections2(requestParameters: WalletConnectApiWalletConnectServiceListConnections2Request, options?: RawAxiosRequestConfig) {
+        return WalletConnectApiFp(this.configuration).walletConnectServiceListConnections2(requestParameters.vaultId, requestParameters.walletId, requestParameters.walletConnectServiceListConnections2Request, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -801,8 +1097,20 @@ export class WalletConnectApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof WalletConnectApi
      */
-    public walletConnectServiceListGlobalConnections(requestParameters: WalletConnectApiWalletConnectServiceListGlobalConnectionsRequest, options?: RawAxiosRequestConfig) {
-        return WalletConnectApiFp(this.configuration).walletConnectServiceListGlobalConnections(requestParameters.status, options).then((request) => request(this.axios, this.basePath));
+    public walletConnectServiceListGlobalConnections(requestParameters: WalletConnectApiWalletConnectServiceListGlobalConnectionsRequest = {}, options?: RawAxiosRequestConfig) {
+        return WalletConnectApiFp(this.configuration).walletConnectServiceListGlobalConnections(requestParameters.status, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all wallet connect connections for the organization
+     * @summary List connections for the organization
+     * @param {WalletConnectApiWalletConnectServiceListGlobalConnections2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WalletConnectApi
+     */
+    public walletConnectServiceListGlobalConnections2(requestParameters: WalletConnectApiWalletConnectServiceListGlobalConnections2Request, options?: RawAxiosRequestConfig) {
+        return WalletConnectApiFp(this.configuration).walletConnectServiceListGlobalConnections2(requestParameters.v2ListGlobalConnectionsRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -836,6 +1144,14 @@ export type WalletConnectServiceListConnectionsStatusEnum = typeof WalletConnect
 /**
  * @export
  */
+export const WalletConnectServiceListConnectionsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type WalletConnectServiceListConnectionsPaginationOrderEnum = typeof WalletConnectServiceListConnectionsPaginationOrderEnum[keyof typeof WalletConnectServiceListConnectionsPaginationOrderEnum];
+/**
+ * @export
+ */
 export const WalletConnectServiceListGlobalConnectionsStatusEnum = {
     Created: 'CREATED',
     Proposing: 'PROPOSING',
@@ -848,3 +1164,11 @@ export const WalletConnectServiceListGlobalConnectionsStatusEnum = {
     Error: 'ERROR'
 } as const;
 export type WalletConnectServiceListGlobalConnectionsStatusEnum = typeof WalletConnectServiceListGlobalConnectionsStatusEnum[keyof typeof WalletConnectServiceListGlobalConnectionsStatusEnum];
+/**
+ * @export
+ */
+export const WalletConnectServiceListGlobalConnectionsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type WalletConnectServiceListGlobalConnectionsPaginationOrderEnum = typeof WalletConnectServiceListGlobalConnectionsPaginationOrderEnum[keyof typeof WalletConnectServiceListGlobalConnectionsPaginationOrderEnum];

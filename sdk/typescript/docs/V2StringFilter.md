@@ -12,9 +12,7 @@ Name | Type | Description | Notes
 **endsWith** | **string** | Ends with suffix (case-insensitive) | [optional] [default to undefined]
 **_in** | **Array&lt;string&gt;** | Value is in the list | [optional] [default to undefined]
 **notIn** | **Array&lt;string&gt;** | Value is not in the list | [optional] [default to undefined]
-**regex** | **string** | Regular expression match | [optional] [default to undefined]
 **isNull** | **boolean** | Check if field is null | [optional] [default to undefined]
-**fuzzy** | [**V2FuzzyMatch**](V2FuzzyMatch.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -29,9 +27,7 @@ const instance: V2StringFilter = {
     endsWith,
     _in,
     notIn,
-    regex,
     isNull,
-    fuzzy,
 };
 ```
 

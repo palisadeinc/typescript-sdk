@@ -38,5 +38,11 @@ export interface V2SigningPayload {
      * @memberof V2SigningPayload
      */
     'signature'?: string;
+    /**
+     * The wallet ID that owns this signing payload. If omitted, signers use the parent transaction wallet. Native multi-wallet transactions must set this on every signing payload.
+     * @type {string}
+     * @memberof V2SigningPayload
+     */
+    'walletId'?: string;
 }
 

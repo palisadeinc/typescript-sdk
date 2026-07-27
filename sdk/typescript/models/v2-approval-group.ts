@@ -15,6 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2ApprovalGroupStatus } from './v2-approval-group-status';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { V2ApprovalGroupTargetScope } from './v2-approval-group-target-scope';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2SourceType } from './v2-source-type';
 
 /**
@@ -41,6 +47,36 @@ export interface V2ApprovalGroup {
      * @memberof V2ApprovalGroup
      */
     'sourceType': V2SourceType;
+    /**
+     * Approval timeout duration. Defaults to 1 hour (3600s) if not specified. Minimum 5 minutes, maximum 24 hours.
+     * @type {string}
+     * @memberof V2ApprovalGroup
+     */
+    'timeoutDuration'?: string;
+    /**
+     * 
+     * @type {V2ApprovalGroupStatus}
+     * @memberof V2ApprovalGroup
+     */
+    'status'?: V2ApprovalGroupStatus;
+    /**
+     * The approval set ID for pending changes
+     * @type {string}
+     * @memberof V2ApprovalGroup
+     */
+    'approvalSetId'?: string;
+    /**
+     * 
+     * @type {V2ApprovalGroupTargetScope}
+     * @memberof V2ApprovalGroup
+     */
+    'targetScope'?: V2ApprovalGroupTargetScope;
+    /**
+     * The target organization or wallet ID for the approval group
+     * @type {string}
+     * @memberof V2ApprovalGroup
+     */
+    'targetId'?: string;
 }
 
 

@@ -15,10 +15,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { V2IntFilter } from './v2-int-filter';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { V2StringFilter } from './v2-string-filter';
+import type { V2Blockchain } from './v2-blockchain';
 
 /**
  * 
@@ -28,33 +25,29 @@ import type { V2StringFilter } from './v2-string-filter';
 export interface V2BlockchainFilter {
     /**
      * 
-     * @type {V2IntFilter}
+     * @type {V2Blockchain}
      * @memberof V2BlockchainFilter
      */
-    'status'?: V2IntFilter;
+    'eq'?: V2Blockchain;
     /**
      * 
-     * @type {V2StringFilter}
+     * @type {V2Blockchain}
      * @memberof V2BlockchainFilter
      */
-    'name'?: V2StringFilter;
+    'notEq'?: V2Blockchain;
     /**
-     * 
-     * @type {V2StringFilter}
+     * Blockchain is in this list
+     * @type {Array<V2Blockchain>}
      * @memberof V2BlockchainFilter
      */
-    'chainId'?: V2StringFilter;
+    'in'?: Array<V2Blockchain>;
     /**
-     * 
-     * @type {V2IntFilter}
+     * Blockchain is not in this list
+     * @type {Array<V2Blockchain>}
      * @memberof V2BlockchainFilter
      */
-    'checksumType'?: V2IntFilter;
-    /**
-     * 
-     * @type {V2StringFilter}
-     * @memberof V2BlockchainFilter
-     */
-    'chain'?: V2StringFilter;
+    'notIn'?: Array<V2Blockchain>;
 }
+
+
 

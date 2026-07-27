@@ -57,7 +57,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **auditServiceSetFirehoseConfiguration**
-> V2FirehoseConfiguration auditServiceSetFirehoseConfiguration(v2FirehoseConfiguration)
+> V2FirehoseConfiguration auditServiceSetFirehoseConfiguration(v2SetFirehoseConfigurationRequest)
 
 Set the Firehose configuration for streaming audit events
 
@@ -67,16 +67,16 @@ Set the Firehose configuration for streaming audit events
 import {
     AuditApi,
     Configuration,
-    V2FirehoseConfiguration
+    V2SetFirehoseConfigurationRequest
 } from '@palisade-inc/typescript-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new AuditApi(configuration);
 
-let v2FirehoseConfiguration: V2FirehoseConfiguration; //
+let v2SetFirehoseConfigurationRequest: V2SetFirehoseConfigurationRequest; //
 
 const { status, data } = await apiInstance.auditServiceSetFirehoseConfiguration(
-    v2FirehoseConfiguration
+    v2SetFirehoseConfigurationRequest
 );
 ```
 
@@ -84,7 +84,7 @@ const { status, data } = await apiInstance.auditServiceSetFirehoseConfiguration(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **v2FirehoseConfiguration** | **V2FirehoseConfiguration**|  | |
+| **v2SetFirehoseConfigurationRequest** | **V2SetFirehoseConfigurationRequest**|  | |
 
 
 ### Return type

@@ -24,11 +24,15 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { CounterpartyServiceCreateAddressRequest } from '../models';
 // @ts-ignore
+import type { CounterpartyServiceListAddresses2Request } from '../models';
+// @ts-ignore
 import type { Counterpartyv2Address } from '../models';
 // @ts-ignore
 import type { RpcStatus } from '../models';
 // @ts-ignore
 import type { V2ListAddressesResponse } from '../models';
+// @ts-ignore
+import type { V2ListGlobalAddressesRequest } from '../models';
 // @ts-ignore
 import type { V2ListGlobalAddressesResponse } from '../models';
 /**
@@ -168,10 +172,82 @@ export const AddressesApiAxiosParamCreator = function (configuration?: Configura
          * @param {string} counterpartyId The counterparty ID
          * @param {number} [pageSize] The number of results to return per page (default 50, max 100)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {CounterpartyServiceListAddressesPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterAddressIdEq] Exact match
+         * @param {string} [filterAddressIdNotEq] Not equal to
+         * @param {string} [filterAddressIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIdIn] Value is in the list
+         * @param {Array<string>} [filterAddressIdNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIdIsNull] Check if field is null
+         * @param {string} [filterCounterpartyIdEq] Exact match
+         * @param {string} [filterCounterpartyIdNotEq] Not equal to
+         * @param {string} [filterCounterpartyIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCounterpartyIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCounterpartyIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCounterpartyIdIn] Value is in the list
+         * @param {Array<string>} [filterCounterpartyIdNotIn] Value is not in the list
+         * @param {boolean} [filterCounterpartyIdIsNull] Check if field is null
+         * @param {string} [filterAddressEq] Exact match
+         * @param {string} [filterAddressNotEq] Not equal to
+         * @param {string} [filterAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIn] Value is in the list
+         * @param {Array<string>} [filterAddressNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {CounterpartyServiceListAddressesFilterStatusEnum} [filterStatus] Filter by address status
+         * @param {boolean} [filterActiveEq] Equals
+         * @param {boolean} [filterActiveIsNull] Check if field is null
+         * @param {CounterpartyServiceListAddressesFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {CounterpartyServiceListAddressesFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<CounterpartyServiceListAddressesFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<CounterpartyServiceListAddressesFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over address ID, on-chain address, name, and description.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        counterpartyServiceListAddresses: async (counterpartyId: string, pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        counterpartyServiceListAddresses: async (counterpartyId: string, pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: CounterpartyServiceListAddressesPaginationOrderEnum, filterAddressIdEq?: string, filterAddressIdNotEq?: string, filterAddressIdContains?: string, filterAddressIdStartsWith?: string, filterAddressIdEndsWith?: string, filterAddressIdIn?: Array<string>, filterAddressIdNotIn?: Array<string>, filterAddressIdIsNull?: boolean, filterCounterpartyIdEq?: string, filterCounterpartyIdNotEq?: string, filterCounterpartyIdContains?: string, filterCounterpartyIdStartsWith?: string, filterCounterpartyIdEndsWith?: string, filterCounterpartyIdIn?: Array<string>, filterCounterpartyIdNotIn?: Array<string>, filterCounterpartyIdIsNull?: boolean, filterAddressEq?: string, filterAddressNotEq?: string, filterAddressContains?: string, filterAddressStartsWith?: string, filterAddressEndsWith?: string, filterAddressIn?: Array<string>, filterAddressNotIn?: Array<string>, filterAddressIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterStatus?: CounterpartyServiceListAddressesFilterStatusEnum, filterActiveEq?: boolean, filterActiveIsNull?: boolean, filterBlockchainEq?: CounterpartyServiceListAddressesFilterBlockchainEqEnum, filterBlockchainNotEq?: CounterpartyServiceListAddressesFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<CounterpartyServiceListAddressesFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<CounterpartyServiceListAddressesFilterBlockchainNotInEnum>, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'counterpartyId' is not null or undefined
             assertParamExists('counterpartyServiceListAddresses', 'counterpartyId', counterpartyId)
             const localVarPath = `/v2/counterparties/{counterpartyId}/addresses`
@@ -198,6 +274,326 @@ export const AddressesApiAxiosParamCreator = function (configuration?: Configura
                 localVarQueryParameter['pageToken'] = pageToken;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterAddressIdEq !== undefined) {
+                localVarQueryParameter['filter.addressId.eq'] = filterAddressIdEq;
+            }
+
+            if (filterAddressIdNotEq !== undefined) {
+                localVarQueryParameter['filter.addressId.notEq'] = filterAddressIdNotEq;
+            }
+
+            if (filterAddressIdContains !== undefined) {
+                localVarQueryParameter['filter.addressId.contains'] = filterAddressIdContains;
+            }
+
+            if (filterAddressIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.addressId.startsWith'] = filterAddressIdStartsWith;
+            }
+
+            if (filterAddressIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.addressId.endsWith'] = filterAddressIdEndsWith;
+            }
+
+            if (filterAddressIdIn) {
+                localVarQueryParameter['filter.addressId.in'] = filterAddressIdIn;
+            }
+
+            if (filterAddressIdNotIn) {
+                localVarQueryParameter['filter.addressId.notIn'] = filterAddressIdNotIn;
+            }
+
+            if (filterAddressIdIsNull !== undefined) {
+                localVarQueryParameter['filter.addressId.isNull'] = filterAddressIdIsNull;
+            }
+
+            if (filterCounterpartyIdEq !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.eq'] = filterCounterpartyIdEq;
+            }
+
+            if (filterCounterpartyIdNotEq !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.notEq'] = filterCounterpartyIdNotEq;
+            }
+
+            if (filterCounterpartyIdContains !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.contains'] = filterCounterpartyIdContains;
+            }
+
+            if (filterCounterpartyIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.startsWith'] = filterCounterpartyIdStartsWith;
+            }
+
+            if (filterCounterpartyIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.endsWith'] = filterCounterpartyIdEndsWith;
+            }
+
+            if (filterCounterpartyIdIn) {
+                localVarQueryParameter['filter.counterpartyId.in'] = filterCounterpartyIdIn;
+            }
+
+            if (filterCounterpartyIdNotIn) {
+                localVarQueryParameter['filter.counterpartyId.notIn'] = filterCounterpartyIdNotIn;
+            }
+
+            if (filterCounterpartyIdIsNull !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.isNull'] = filterCounterpartyIdIsNull;
+            }
+
+            if (filterAddressEq !== undefined) {
+                localVarQueryParameter['filter.address.eq'] = filterAddressEq;
+            }
+
+            if (filterAddressNotEq !== undefined) {
+                localVarQueryParameter['filter.address.notEq'] = filterAddressNotEq;
+            }
+
+            if (filterAddressContains !== undefined) {
+                localVarQueryParameter['filter.address.contains'] = filterAddressContains;
+            }
+
+            if (filterAddressStartsWith !== undefined) {
+                localVarQueryParameter['filter.address.startsWith'] = filterAddressStartsWith;
+            }
+
+            if (filterAddressEndsWith !== undefined) {
+                localVarQueryParameter['filter.address.endsWith'] = filterAddressEndsWith;
+            }
+
+            if (filterAddressIn) {
+                localVarQueryParameter['filter.address.in'] = filterAddressIn;
+            }
+
+            if (filterAddressNotIn) {
+                localVarQueryParameter['filter.address.notIn'] = filterAddressNotIn;
+            }
+
+            if (filterAddressIsNull !== undefined) {
+                localVarQueryParameter['filter.address.isNull'] = filterAddressIsNull;
+            }
+
+            if (filterNameEq !== undefined) {
+                localVarQueryParameter['filter.name.eq'] = filterNameEq;
+            }
+
+            if (filterNameNotEq !== undefined) {
+                localVarQueryParameter['filter.name.notEq'] = filterNameNotEq;
+            }
+
+            if (filterNameContains !== undefined) {
+                localVarQueryParameter['filter.name.contains'] = filterNameContains;
+            }
+
+            if (filterNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.name.startsWith'] = filterNameStartsWith;
+            }
+
+            if (filterNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.name.endsWith'] = filterNameEndsWith;
+            }
+
+            if (filterNameIn) {
+                localVarQueryParameter['filter.name.in'] = filterNameIn;
+            }
+
+            if (filterNameNotIn) {
+                localVarQueryParameter['filter.name.notIn'] = filterNameNotIn;
+            }
+
+            if (filterNameIsNull !== undefined) {
+                localVarQueryParameter['filter.name.isNull'] = filterNameIsNull;
+            }
+
+            if (filterDescriptionEq !== undefined) {
+                localVarQueryParameter['filter.description.eq'] = filterDescriptionEq;
+            }
+
+            if (filterDescriptionNotEq !== undefined) {
+                localVarQueryParameter['filter.description.notEq'] = filterDescriptionNotEq;
+            }
+
+            if (filterDescriptionContains !== undefined) {
+                localVarQueryParameter['filter.description.contains'] = filterDescriptionContains;
+            }
+
+            if (filterDescriptionStartsWith !== undefined) {
+                localVarQueryParameter['filter.description.startsWith'] = filterDescriptionStartsWith;
+            }
+
+            if (filterDescriptionEndsWith !== undefined) {
+                localVarQueryParameter['filter.description.endsWith'] = filterDescriptionEndsWith;
+            }
+
+            if (filterDescriptionIn) {
+                localVarQueryParameter['filter.description.in'] = filterDescriptionIn;
+            }
+
+            if (filterDescriptionNotIn) {
+                localVarQueryParameter['filter.description.notIn'] = filterDescriptionNotIn;
+            }
+
+            if (filterDescriptionIsNull !== undefined) {
+                localVarQueryParameter['filter.description.isNull'] = filterDescriptionIsNull;
+            }
+
+            if (filterStatus !== undefined) {
+                localVarQueryParameter['filter.status'] = filterStatus;
+            }
+
+            if (filterActiveEq !== undefined) {
+                localVarQueryParameter['filter.active.eq'] = filterActiveEq;
+            }
+
+            if (filterActiveIsNull !== undefined) {
+                localVarQueryParameter['filter.active.isNull'] = filterActiveIsNull;
+            }
+
+            if (filterBlockchainEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.eq'] = filterBlockchainEq;
+            }
+
+            if (filterBlockchainNotEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.notEq'] = filterBlockchainNotEq;
+            }
+
+            if (filterBlockchainIn) {
+                localVarQueryParameter['filter.blockchain.in'] = filterBlockchainIn;
+            }
+
+            if (filterBlockchainNotIn) {
+                localVarQueryParameter['filter.blockchain.notIn'] = filterBlockchainNotIn;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -210,15 +606,130 @@ export const AddressesApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
+         * List all addresses within a counterparty
+         * @summary List counterparty addresses
+         * @param {string} counterpartyId The counterparty ID
+         * @param {CounterpartyServiceListAddresses2Request} counterpartyServiceListAddresses2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        counterpartyServiceListAddresses2: async (counterpartyId: string, counterpartyServiceListAddresses2Request: CounterpartyServiceListAddresses2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'counterpartyId' is not null or undefined
+            assertParamExists('counterpartyServiceListAddresses2', 'counterpartyId', counterpartyId)
+            // verify required parameter 'counterpartyServiceListAddresses2Request' is not null or undefined
+            assertParamExists('counterpartyServiceListAddresses2', 'counterpartyServiceListAddresses2Request', counterpartyServiceListAddresses2Request)
+            const localVarPath = `/v2/counterparties/{counterpartyId}/addresses:list`
+                .replace(`{${"counterpartyId"}}`, encodeURIComponent(String(counterpartyId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(counterpartyServiceListAddresses2Request, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * List all addresses within the organization
          * @summary List organization addresses
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
          * @param {string} [address] The on-chain address to search for
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {CounterpartyServiceListGlobalAddressesPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterAddressIdEq] Exact match
+         * @param {string} [filterAddressIdNotEq] Not equal to
+         * @param {string} [filterAddressIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIdIn] Value is in the list
+         * @param {Array<string>} [filterAddressIdNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIdIsNull] Check if field is null
+         * @param {string} [filterCounterpartyIdEq] Exact match
+         * @param {string} [filterCounterpartyIdNotEq] Not equal to
+         * @param {string} [filterCounterpartyIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCounterpartyIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCounterpartyIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCounterpartyIdIn] Value is in the list
+         * @param {Array<string>} [filterCounterpartyIdNotIn] Value is not in the list
+         * @param {boolean} [filterCounterpartyIdIsNull] Check if field is null
+         * @param {string} [filterAddressEq] Exact match
+         * @param {string} [filterAddressNotEq] Not equal to
+         * @param {string} [filterAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIn] Value is in the list
+         * @param {Array<string>} [filterAddressNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {CounterpartyServiceListGlobalAddressesFilterStatusEnum} [filterStatus] Filter by address status
+         * @param {boolean} [filterActiveEq] Equals
+         * @param {boolean} [filterActiveIsNull] Check if field is null
+         * @param {CounterpartyServiceListGlobalAddressesFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {CounterpartyServiceListGlobalAddressesFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<CounterpartyServiceListGlobalAddressesFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<CounterpartyServiceListGlobalAddressesFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over address ID, on-chain address, name, and description.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        counterpartyServiceListGlobalAddresses: async (pageSize?: number, pageToken?: string, address?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        counterpartyServiceListGlobalAddresses: async (pageSize?: number, pageToken?: string, address?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: CounterpartyServiceListGlobalAddressesPaginationOrderEnum, filterAddressIdEq?: string, filterAddressIdNotEq?: string, filterAddressIdContains?: string, filterAddressIdStartsWith?: string, filterAddressIdEndsWith?: string, filterAddressIdIn?: Array<string>, filterAddressIdNotIn?: Array<string>, filterAddressIdIsNull?: boolean, filterCounterpartyIdEq?: string, filterCounterpartyIdNotEq?: string, filterCounterpartyIdContains?: string, filterCounterpartyIdStartsWith?: string, filterCounterpartyIdEndsWith?: string, filterCounterpartyIdIn?: Array<string>, filterCounterpartyIdNotIn?: Array<string>, filterCounterpartyIdIsNull?: boolean, filterAddressEq?: string, filterAddressNotEq?: string, filterAddressContains?: string, filterAddressStartsWith?: string, filterAddressEndsWith?: string, filterAddressIn?: Array<string>, filterAddressNotIn?: Array<string>, filterAddressIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterStatus?: CounterpartyServiceListGlobalAddressesFilterStatusEnum, filterActiveEq?: boolean, filterActiveIsNull?: boolean, filterBlockchainEq?: CounterpartyServiceListGlobalAddressesFilterBlockchainEqEnum, filterBlockchainNotEq?: CounterpartyServiceListGlobalAddressesFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<CounterpartyServiceListGlobalAddressesFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<CounterpartyServiceListGlobalAddressesFilterBlockchainNotInEnum>, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/addresses`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -246,11 +757,370 @@ export const AddressesApiAxiosParamCreator = function (configuration?: Configura
                 localVarQueryParameter['address'] = address;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterAddressIdEq !== undefined) {
+                localVarQueryParameter['filter.addressId.eq'] = filterAddressIdEq;
+            }
+
+            if (filterAddressIdNotEq !== undefined) {
+                localVarQueryParameter['filter.addressId.notEq'] = filterAddressIdNotEq;
+            }
+
+            if (filterAddressIdContains !== undefined) {
+                localVarQueryParameter['filter.addressId.contains'] = filterAddressIdContains;
+            }
+
+            if (filterAddressIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.addressId.startsWith'] = filterAddressIdStartsWith;
+            }
+
+            if (filterAddressIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.addressId.endsWith'] = filterAddressIdEndsWith;
+            }
+
+            if (filterAddressIdIn) {
+                localVarQueryParameter['filter.addressId.in'] = filterAddressIdIn;
+            }
+
+            if (filterAddressIdNotIn) {
+                localVarQueryParameter['filter.addressId.notIn'] = filterAddressIdNotIn;
+            }
+
+            if (filterAddressIdIsNull !== undefined) {
+                localVarQueryParameter['filter.addressId.isNull'] = filterAddressIdIsNull;
+            }
+
+            if (filterCounterpartyIdEq !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.eq'] = filterCounterpartyIdEq;
+            }
+
+            if (filterCounterpartyIdNotEq !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.notEq'] = filterCounterpartyIdNotEq;
+            }
+
+            if (filterCounterpartyIdContains !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.contains'] = filterCounterpartyIdContains;
+            }
+
+            if (filterCounterpartyIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.startsWith'] = filterCounterpartyIdStartsWith;
+            }
+
+            if (filterCounterpartyIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.endsWith'] = filterCounterpartyIdEndsWith;
+            }
+
+            if (filterCounterpartyIdIn) {
+                localVarQueryParameter['filter.counterpartyId.in'] = filterCounterpartyIdIn;
+            }
+
+            if (filterCounterpartyIdNotIn) {
+                localVarQueryParameter['filter.counterpartyId.notIn'] = filterCounterpartyIdNotIn;
+            }
+
+            if (filterCounterpartyIdIsNull !== undefined) {
+                localVarQueryParameter['filter.counterpartyId.isNull'] = filterCounterpartyIdIsNull;
+            }
+
+            if (filterAddressEq !== undefined) {
+                localVarQueryParameter['filter.address.eq'] = filterAddressEq;
+            }
+
+            if (filterAddressNotEq !== undefined) {
+                localVarQueryParameter['filter.address.notEq'] = filterAddressNotEq;
+            }
+
+            if (filterAddressContains !== undefined) {
+                localVarQueryParameter['filter.address.contains'] = filterAddressContains;
+            }
+
+            if (filterAddressStartsWith !== undefined) {
+                localVarQueryParameter['filter.address.startsWith'] = filterAddressStartsWith;
+            }
+
+            if (filterAddressEndsWith !== undefined) {
+                localVarQueryParameter['filter.address.endsWith'] = filterAddressEndsWith;
+            }
+
+            if (filterAddressIn) {
+                localVarQueryParameter['filter.address.in'] = filterAddressIn;
+            }
+
+            if (filterAddressNotIn) {
+                localVarQueryParameter['filter.address.notIn'] = filterAddressNotIn;
+            }
+
+            if (filterAddressIsNull !== undefined) {
+                localVarQueryParameter['filter.address.isNull'] = filterAddressIsNull;
+            }
+
+            if (filterNameEq !== undefined) {
+                localVarQueryParameter['filter.name.eq'] = filterNameEq;
+            }
+
+            if (filterNameNotEq !== undefined) {
+                localVarQueryParameter['filter.name.notEq'] = filterNameNotEq;
+            }
+
+            if (filterNameContains !== undefined) {
+                localVarQueryParameter['filter.name.contains'] = filterNameContains;
+            }
+
+            if (filterNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.name.startsWith'] = filterNameStartsWith;
+            }
+
+            if (filterNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.name.endsWith'] = filterNameEndsWith;
+            }
+
+            if (filterNameIn) {
+                localVarQueryParameter['filter.name.in'] = filterNameIn;
+            }
+
+            if (filterNameNotIn) {
+                localVarQueryParameter['filter.name.notIn'] = filterNameNotIn;
+            }
+
+            if (filterNameIsNull !== undefined) {
+                localVarQueryParameter['filter.name.isNull'] = filterNameIsNull;
+            }
+
+            if (filterDescriptionEq !== undefined) {
+                localVarQueryParameter['filter.description.eq'] = filterDescriptionEq;
+            }
+
+            if (filterDescriptionNotEq !== undefined) {
+                localVarQueryParameter['filter.description.notEq'] = filterDescriptionNotEq;
+            }
+
+            if (filterDescriptionContains !== undefined) {
+                localVarQueryParameter['filter.description.contains'] = filterDescriptionContains;
+            }
+
+            if (filterDescriptionStartsWith !== undefined) {
+                localVarQueryParameter['filter.description.startsWith'] = filterDescriptionStartsWith;
+            }
+
+            if (filterDescriptionEndsWith !== undefined) {
+                localVarQueryParameter['filter.description.endsWith'] = filterDescriptionEndsWith;
+            }
+
+            if (filterDescriptionIn) {
+                localVarQueryParameter['filter.description.in'] = filterDescriptionIn;
+            }
+
+            if (filterDescriptionNotIn) {
+                localVarQueryParameter['filter.description.notIn'] = filterDescriptionNotIn;
+            }
+
+            if (filterDescriptionIsNull !== undefined) {
+                localVarQueryParameter['filter.description.isNull'] = filterDescriptionIsNull;
+            }
+
+            if (filterStatus !== undefined) {
+                localVarQueryParameter['filter.status'] = filterStatus;
+            }
+
+            if (filterActiveEq !== undefined) {
+                localVarQueryParameter['filter.active.eq'] = filterActiveEq;
+            }
+
+            if (filterActiveIsNull !== undefined) {
+                localVarQueryParameter['filter.active.isNull'] = filterActiveIsNull;
+            }
+
+            if (filterBlockchainEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.eq'] = filterBlockchainEq;
+            }
+
+            if (filterBlockchainNotEq !== undefined) {
+                localVarQueryParameter['filter.blockchain.notEq'] = filterBlockchainNotEq;
+            }
+
+            if (filterBlockchainIn) {
+                localVarQueryParameter['filter.blockchain.in'] = filterBlockchainIn;
+            }
+
+            if (filterBlockchainNotIn) {
+                localVarQueryParameter['filter.blockchain.notIn'] = filterBlockchainNotIn;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List all addresses within the organization
+         * @summary List organization addresses
+         * @param {V2ListGlobalAddressesRequest} v2ListGlobalAddressesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        counterpartyServiceListGlobalAddresses2: async (v2ListGlobalAddressesRequest: V2ListGlobalAddressesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListGlobalAddressesRequest' is not null or undefined
+            assertParamExists('counterpartyServiceListGlobalAddresses2', 'v2ListGlobalAddressesRequest', v2ListGlobalAddressesRequest)
+            const localVarPath = `/v2/addresses:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListGlobalAddressesRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -315,13 +1185,99 @@ export const AddressesApiFp = function(configuration?: Configuration) {
          * @param {string} counterpartyId The counterparty ID
          * @param {number} [pageSize] The number of results to return per page (default 50, max 100)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {CounterpartyServiceListAddressesPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterAddressIdEq] Exact match
+         * @param {string} [filterAddressIdNotEq] Not equal to
+         * @param {string} [filterAddressIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIdIn] Value is in the list
+         * @param {Array<string>} [filterAddressIdNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIdIsNull] Check if field is null
+         * @param {string} [filterCounterpartyIdEq] Exact match
+         * @param {string} [filterCounterpartyIdNotEq] Not equal to
+         * @param {string} [filterCounterpartyIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCounterpartyIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCounterpartyIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCounterpartyIdIn] Value is in the list
+         * @param {Array<string>} [filterCounterpartyIdNotIn] Value is not in the list
+         * @param {boolean} [filterCounterpartyIdIsNull] Check if field is null
+         * @param {string} [filterAddressEq] Exact match
+         * @param {string} [filterAddressNotEq] Not equal to
+         * @param {string} [filterAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIn] Value is in the list
+         * @param {Array<string>} [filterAddressNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {CounterpartyServiceListAddressesFilterStatusEnum} [filterStatus] Filter by address status
+         * @param {boolean} [filterActiveEq] Equals
+         * @param {boolean} [filterActiveIsNull] Check if field is null
+         * @param {CounterpartyServiceListAddressesFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {CounterpartyServiceListAddressesFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<CounterpartyServiceListAddressesFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<CounterpartyServiceListAddressesFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over address ID, on-chain address, name, and description.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async counterpartyServiceListAddresses(counterpartyId: string, pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListAddressesResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.counterpartyServiceListAddresses(counterpartyId, pageSize, pageToken, options);
+        async counterpartyServiceListAddresses(counterpartyId: string, pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: CounterpartyServiceListAddressesPaginationOrderEnum, filterAddressIdEq?: string, filterAddressIdNotEq?: string, filterAddressIdContains?: string, filterAddressIdStartsWith?: string, filterAddressIdEndsWith?: string, filterAddressIdIn?: Array<string>, filterAddressIdNotIn?: Array<string>, filterAddressIdIsNull?: boolean, filterCounterpartyIdEq?: string, filterCounterpartyIdNotEq?: string, filterCounterpartyIdContains?: string, filterCounterpartyIdStartsWith?: string, filterCounterpartyIdEndsWith?: string, filterCounterpartyIdIn?: Array<string>, filterCounterpartyIdNotIn?: Array<string>, filterCounterpartyIdIsNull?: boolean, filterAddressEq?: string, filterAddressNotEq?: string, filterAddressContains?: string, filterAddressStartsWith?: string, filterAddressEndsWith?: string, filterAddressIn?: Array<string>, filterAddressNotIn?: Array<string>, filterAddressIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterStatus?: CounterpartyServiceListAddressesFilterStatusEnum, filterActiveEq?: boolean, filterActiveIsNull?: boolean, filterBlockchainEq?: CounterpartyServiceListAddressesFilterBlockchainEqEnum, filterBlockchainNotEq?: CounterpartyServiceListAddressesFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<CounterpartyServiceListAddressesFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<CounterpartyServiceListAddressesFilterBlockchainNotInEnum>, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListAddressesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.counterpartyServiceListAddresses(counterpartyId, pageSize, pageToken, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterAddressIdEq, filterAddressIdNotEq, filterAddressIdContains, filterAddressIdStartsWith, filterAddressIdEndsWith, filterAddressIdIn, filterAddressIdNotIn, filterAddressIdIsNull, filterCounterpartyIdEq, filterCounterpartyIdNotEq, filterCounterpartyIdContains, filterCounterpartyIdStartsWith, filterCounterpartyIdEndsWith, filterCounterpartyIdIn, filterCounterpartyIdNotIn, filterCounterpartyIdIsNull, filterAddressEq, filterAddressNotEq, filterAddressContains, filterAddressStartsWith, filterAddressEndsWith, filterAddressIn, filterAddressNotIn, filterAddressIsNull, filterNameEq, filterNameNotEq, filterNameContains, filterNameStartsWith, filterNameEndsWith, filterNameIn, filterNameNotIn, filterNameIsNull, filterDescriptionEq, filterDescriptionNotEq, filterDescriptionContains, filterDescriptionStartsWith, filterDescriptionEndsWith, filterDescriptionIn, filterDescriptionNotIn, filterDescriptionIsNull, filterStatus, filterActiveEq, filterActiveIsNull, filterBlockchainEq, filterBlockchainNotEq, filterBlockchainIn, filterBlockchainNotIn, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AddressesApi.counterpartyServiceListAddresses']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all addresses within a counterparty
+         * @summary List counterparty addresses
+         * @param {string} counterpartyId The counterparty ID
+         * @param {CounterpartyServiceListAddresses2Request} counterpartyServiceListAddresses2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async counterpartyServiceListAddresses2(counterpartyId: string, counterpartyServiceListAddresses2Request: CounterpartyServiceListAddresses2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListAddressesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.counterpartyServiceListAddresses2(counterpartyId, counterpartyServiceListAddresses2Request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AddressesApi.counterpartyServiceListAddresses2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -330,13 +1286,98 @@ export const AddressesApiFp = function(configuration?: Configuration) {
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
          * @param {string} [address] The on-chain address to search for
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {CounterpartyServiceListGlobalAddressesPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterAddressIdEq] Exact match
+         * @param {string} [filterAddressIdNotEq] Not equal to
+         * @param {string} [filterAddressIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIdIn] Value is in the list
+         * @param {Array<string>} [filterAddressIdNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIdIsNull] Check if field is null
+         * @param {string} [filterCounterpartyIdEq] Exact match
+         * @param {string} [filterCounterpartyIdNotEq] Not equal to
+         * @param {string} [filterCounterpartyIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterCounterpartyIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterCounterpartyIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterCounterpartyIdIn] Value is in the list
+         * @param {Array<string>} [filterCounterpartyIdNotIn] Value is not in the list
+         * @param {boolean} [filterCounterpartyIdIsNull] Check if field is null
+         * @param {string} [filterAddressEq] Exact match
+         * @param {string} [filterAddressNotEq] Not equal to
+         * @param {string} [filterAddressContains] Contains substring (case-insensitive)
+         * @param {string} [filterAddressStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterAddressEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterAddressIn] Value is in the list
+         * @param {Array<string>} [filterAddressNotIn] Value is not in the list
+         * @param {boolean} [filterAddressIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {CounterpartyServiceListGlobalAddressesFilterStatusEnum} [filterStatus] Filter by address status
+         * @param {boolean} [filterActiveEq] Equals
+         * @param {boolean} [filterActiveIsNull] Check if field is null
+         * @param {CounterpartyServiceListGlobalAddressesFilterBlockchainEqEnum} [filterBlockchainEq] Exact blockchain match
+         * @param {CounterpartyServiceListGlobalAddressesFilterBlockchainNotEqEnum} [filterBlockchainNotEq] Exclude this blockchain
+         * @param {Array<CounterpartyServiceListGlobalAddressesFilterBlockchainInEnum>} [filterBlockchainIn] Blockchain is in this list
+         * @param {Array<CounterpartyServiceListGlobalAddressesFilterBlockchainNotInEnum>} [filterBlockchainNotIn] Blockchain is not in this list
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over address ID, on-chain address, name, and description.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async counterpartyServiceListGlobalAddresses(pageSize?: number, pageToken?: string, address?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalAddressesResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.counterpartyServiceListGlobalAddresses(pageSize, pageToken, address, options);
+        async counterpartyServiceListGlobalAddresses(pageSize?: number, pageToken?: string, address?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: CounterpartyServiceListGlobalAddressesPaginationOrderEnum, filterAddressIdEq?: string, filterAddressIdNotEq?: string, filterAddressIdContains?: string, filterAddressIdStartsWith?: string, filterAddressIdEndsWith?: string, filterAddressIdIn?: Array<string>, filterAddressIdNotIn?: Array<string>, filterAddressIdIsNull?: boolean, filterCounterpartyIdEq?: string, filterCounterpartyIdNotEq?: string, filterCounterpartyIdContains?: string, filterCounterpartyIdStartsWith?: string, filterCounterpartyIdEndsWith?: string, filterCounterpartyIdIn?: Array<string>, filterCounterpartyIdNotIn?: Array<string>, filterCounterpartyIdIsNull?: boolean, filterAddressEq?: string, filterAddressNotEq?: string, filterAddressContains?: string, filterAddressStartsWith?: string, filterAddressEndsWith?: string, filterAddressIn?: Array<string>, filterAddressNotIn?: Array<string>, filterAddressIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterStatus?: CounterpartyServiceListGlobalAddressesFilterStatusEnum, filterActiveEq?: boolean, filterActiveIsNull?: boolean, filterBlockchainEq?: CounterpartyServiceListGlobalAddressesFilterBlockchainEqEnum, filterBlockchainNotEq?: CounterpartyServiceListGlobalAddressesFilterBlockchainNotEqEnum, filterBlockchainIn?: Array<CounterpartyServiceListGlobalAddressesFilterBlockchainInEnum>, filterBlockchainNotIn?: Array<CounterpartyServiceListGlobalAddressesFilterBlockchainNotInEnum>, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalAddressesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.counterpartyServiceListGlobalAddresses(pageSize, pageToken, address, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterAddressIdEq, filterAddressIdNotEq, filterAddressIdContains, filterAddressIdStartsWith, filterAddressIdEndsWith, filterAddressIdIn, filterAddressIdNotIn, filterAddressIdIsNull, filterCounterpartyIdEq, filterCounterpartyIdNotEq, filterCounterpartyIdContains, filterCounterpartyIdStartsWith, filterCounterpartyIdEndsWith, filterCounterpartyIdIn, filterCounterpartyIdNotIn, filterCounterpartyIdIsNull, filterAddressEq, filterAddressNotEq, filterAddressContains, filterAddressStartsWith, filterAddressEndsWith, filterAddressIn, filterAddressNotIn, filterAddressIsNull, filterNameEq, filterNameNotEq, filterNameContains, filterNameStartsWith, filterNameEndsWith, filterNameIn, filterNameNotIn, filterNameIsNull, filterDescriptionEq, filterDescriptionNotEq, filterDescriptionContains, filterDescriptionStartsWith, filterDescriptionEndsWith, filterDescriptionIn, filterDescriptionNotIn, filterDescriptionIsNull, filterStatus, filterActiveEq, filterActiveIsNull, filterBlockchainEq, filterBlockchainNotEq, filterBlockchainIn, filterBlockchainNotIn, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AddressesApi.counterpartyServiceListGlobalAddresses']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all addresses within the organization
+         * @summary List organization addresses
+         * @param {V2ListGlobalAddressesRequest} v2ListGlobalAddressesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async counterpartyServiceListGlobalAddresses2(v2ListGlobalAddressesRequest: V2ListGlobalAddressesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalAddressesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.counterpartyServiceListGlobalAddresses2(v2ListGlobalAddressesRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AddressesApi.counterpartyServiceListGlobalAddresses2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -387,7 +1428,17 @@ export const AddressesApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         counterpartyServiceListAddresses(requestParameters: AddressesApiCounterpartyServiceListAddressesRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2ListAddressesResponse> {
-            return localVarFp.counterpartyServiceListAddresses(requestParameters.counterpartyId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+            return localVarFp.counterpartyServiceListAddresses(requestParameters.counterpartyId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterAddressIdEq, requestParameters.filterAddressIdNotEq, requestParameters.filterAddressIdContains, requestParameters.filterAddressIdStartsWith, requestParameters.filterAddressIdEndsWith, requestParameters.filterAddressIdIn, requestParameters.filterAddressIdNotIn, requestParameters.filterAddressIdIsNull, requestParameters.filterCounterpartyIdEq, requestParameters.filterCounterpartyIdNotEq, requestParameters.filterCounterpartyIdContains, requestParameters.filterCounterpartyIdStartsWith, requestParameters.filterCounterpartyIdEndsWith, requestParameters.filterCounterpartyIdIn, requestParameters.filterCounterpartyIdNotIn, requestParameters.filterCounterpartyIdIsNull, requestParameters.filterAddressEq, requestParameters.filterAddressNotEq, requestParameters.filterAddressContains, requestParameters.filterAddressStartsWith, requestParameters.filterAddressEndsWith, requestParameters.filterAddressIn, requestParameters.filterAddressNotIn, requestParameters.filterAddressIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterStatus, requestParameters.filterActiveEq, requestParameters.filterActiveIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all addresses within a counterparty
+         * @summary List counterparty addresses
+         * @param {AddressesApiCounterpartyServiceListAddresses2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        counterpartyServiceListAddresses2(requestParameters: AddressesApiCounterpartyServiceListAddresses2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListAddressesResponse> {
+            return localVarFp.counterpartyServiceListAddresses2(requestParameters.counterpartyId, requestParameters.counterpartyServiceListAddresses2Request, options).then((request) => request(axios, basePath));
         },
         /**
          * List all addresses within the organization
@@ -397,7 +1448,17 @@ export const AddressesApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         counterpartyServiceListGlobalAddresses(requestParameters: AddressesApiCounterpartyServiceListGlobalAddressesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListGlobalAddressesResponse> {
-            return localVarFp.counterpartyServiceListGlobalAddresses(requestParameters.pageSize, requestParameters.pageToken, requestParameters.address, options).then((request) => request(axios, basePath));
+            return localVarFp.counterpartyServiceListGlobalAddresses(requestParameters.pageSize, requestParameters.pageToken, requestParameters.address, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterAddressIdEq, requestParameters.filterAddressIdNotEq, requestParameters.filterAddressIdContains, requestParameters.filterAddressIdStartsWith, requestParameters.filterAddressIdEndsWith, requestParameters.filterAddressIdIn, requestParameters.filterAddressIdNotIn, requestParameters.filterAddressIdIsNull, requestParameters.filterCounterpartyIdEq, requestParameters.filterCounterpartyIdNotEq, requestParameters.filterCounterpartyIdContains, requestParameters.filterCounterpartyIdStartsWith, requestParameters.filterCounterpartyIdEndsWith, requestParameters.filterCounterpartyIdIn, requestParameters.filterCounterpartyIdNotIn, requestParameters.filterCounterpartyIdIsNull, requestParameters.filterAddressEq, requestParameters.filterAddressNotEq, requestParameters.filterAddressContains, requestParameters.filterAddressStartsWith, requestParameters.filterAddressEndsWith, requestParameters.filterAddressIn, requestParameters.filterAddressNotIn, requestParameters.filterAddressIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterStatus, requestParameters.filterActiveEq, requestParameters.filterActiveIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all addresses within the organization
+         * @summary List organization addresses
+         * @param {AddressesApiCounterpartyServiceListGlobalAddresses2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        counterpartyServiceListGlobalAddresses2(requestParameters: AddressesApiCounterpartyServiceListGlobalAddresses2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListGlobalAddressesResponse> {
+            return localVarFp.counterpartyServiceListGlobalAddresses2(requestParameters.v2ListGlobalAddressesRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -491,6 +1552,531 @@ export interface AddressesApiCounterpartyServiceListAddressesRequest {
      * @memberof AddressesApiCounterpartyServiceListAddresses
      */
     readonly pageToken?: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly paginationOrder?: CounterpartyServiceListAddressesPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCounterpartyIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCounterpartyIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCounterpartyIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCounterpartyIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCounterpartyIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCounterpartyIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCounterpartyIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCounterpartyIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterAddressIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterNameIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterDescriptionEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterDescriptionNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterDescriptionContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterDescriptionStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterDescriptionEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterDescriptionIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterDescriptionNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterDescriptionIsNull?: boolean
+
+    /**
+     * Filter by address status
+     * @type {'CREATED' | 'ENABLED' | 'REJECTED' | 'DELETED' | 'ERROR' | 'COMPLIANCE_PENDING' | 'COMPLIANCE_COMPLETE' | 'CREATION_APPROVAL_PENDING' | 'CREATION_APPROVAL_COMPLETE' | 'DELETION_APPROVAL_PENDING' | 'DELETION_APPROVAL_COMPLETE'}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterStatus?: CounterpartyServiceListAddressesFilterStatusEnum
+
+    /**
+     * Equals
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterActiveEq?: boolean
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterActiveIsNull?: boolean
+
+    /**
+     * Exact blockchain match
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterBlockchainEq?: CounterpartyServiceListAddressesFilterBlockchainEqEnum
+
+    /**
+     * Exclude this blockchain
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterBlockchainNotEq?: CounterpartyServiceListAddressesFilterBlockchainNotEqEnum
+
+    /**
+     * Blockchain is in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterBlockchainIn?: Array<CounterpartyServiceListAddressesFilterBlockchainInEnum>
+
+    /**
+     * Blockchain is not in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterBlockchainNotIn?: Array<CounterpartyServiceListAddressesFilterBlockchainNotInEnum>
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Case-insensitive search over address ID, on-chain address, name, and description.
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for counterpartyServiceListAddresses2 operation in AddressesApi.
+ * @export
+ * @interface AddressesApiCounterpartyServiceListAddresses2Request
+ */
+export interface AddressesApiCounterpartyServiceListAddresses2Request {
+    /**
+     * The counterparty ID
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListAddresses2
+     */
+    readonly counterpartyId: string
+
+    /**
+     * 
+     * @type {CounterpartyServiceListAddresses2Request}
+     * @memberof AddressesApiCounterpartyServiceListAddresses2
+     */
+    readonly counterpartyServiceListAddresses2Request: CounterpartyServiceListAddresses2Request
 }
 
 /**
@@ -519,6 +2105,524 @@ export interface AddressesApiCounterpartyServiceListGlobalAddressesRequest {
      * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
      */
     readonly address?: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly paginationOrder?: CounterpartyServiceListGlobalAddressesPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCounterpartyIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCounterpartyIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCounterpartyIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCounterpartyIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCounterpartyIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCounterpartyIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCounterpartyIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCounterpartyIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterAddressIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterNameIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterDescriptionEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterDescriptionNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterDescriptionContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterDescriptionStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterDescriptionEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterDescriptionIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterDescriptionNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterDescriptionIsNull?: boolean
+
+    /**
+     * Filter by address status
+     * @type {'CREATED' | 'ENABLED' | 'REJECTED' | 'DELETED' | 'ERROR' | 'COMPLIANCE_PENDING' | 'COMPLIANCE_COMPLETE' | 'CREATION_APPROVAL_PENDING' | 'CREATION_APPROVAL_COMPLETE' | 'DELETION_APPROVAL_PENDING' | 'DELETION_APPROVAL_COMPLETE'}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterStatus?: CounterpartyServiceListGlobalAddressesFilterStatusEnum
+
+    /**
+     * Equals
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterActiveEq?: boolean
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterActiveIsNull?: boolean
+
+    /**
+     * Exact blockchain match
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterBlockchainEq?: CounterpartyServiceListGlobalAddressesFilterBlockchainEqEnum
+
+    /**
+     * Exclude this blockchain
+     * @type {'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterBlockchainNotEq?: CounterpartyServiceListGlobalAddressesFilterBlockchainNotEqEnum
+
+    /**
+     * Blockchain is in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterBlockchainIn?: Array<CounterpartyServiceListGlobalAddressesFilterBlockchainInEnum>
+
+    /**
+     * Blockchain is not in this list
+     * @type {Array<'AVALANCHE' | 'ETHEREUM' | 'XRP_LEDGER' | 'POLYGON' | 'BNBCHAIN' | 'BASE' | 'HEDERA' | 'ARBITRUM' | 'ONE_MONEY' | 'SOLANA' | 'TRON' | 'BITCOIN'>}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterBlockchainNotIn?: Array<CounterpartyServiceListGlobalAddressesFilterBlockchainNotInEnum>
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Case-insensitive search over address ID, on-chain address, name, and description.
+     * @type {string}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for counterpartyServiceListGlobalAddresses2 operation in AddressesApi.
+ * @export
+ * @interface AddressesApiCounterpartyServiceListGlobalAddresses2Request
+ */
+export interface AddressesApiCounterpartyServiceListGlobalAddresses2Request {
+    /**
+     * 
+     * @type {V2ListGlobalAddressesRequest}
+     * @memberof AddressesApiCounterpartyServiceListGlobalAddresses2
+     */
+    readonly v2ListGlobalAddressesRequest: V2ListGlobalAddressesRequest
 }
 
 /**
@@ -573,7 +2677,19 @@ export class AddressesApi extends BaseAPI {
      * @memberof AddressesApi
      */
     public counterpartyServiceListAddresses(requestParameters: AddressesApiCounterpartyServiceListAddressesRequest, options?: RawAxiosRequestConfig) {
-        return AddressesApiFp(this.configuration).counterpartyServiceListAddresses(requestParameters.counterpartyId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+        return AddressesApiFp(this.configuration).counterpartyServiceListAddresses(requestParameters.counterpartyId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterAddressIdEq, requestParameters.filterAddressIdNotEq, requestParameters.filterAddressIdContains, requestParameters.filterAddressIdStartsWith, requestParameters.filterAddressIdEndsWith, requestParameters.filterAddressIdIn, requestParameters.filterAddressIdNotIn, requestParameters.filterAddressIdIsNull, requestParameters.filterCounterpartyIdEq, requestParameters.filterCounterpartyIdNotEq, requestParameters.filterCounterpartyIdContains, requestParameters.filterCounterpartyIdStartsWith, requestParameters.filterCounterpartyIdEndsWith, requestParameters.filterCounterpartyIdIn, requestParameters.filterCounterpartyIdNotIn, requestParameters.filterCounterpartyIdIsNull, requestParameters.filterAddressEq, requestParameters.filterAddressNotEq, requestParameters.filterAddressContains, requestParameters.filterAddressStartsWith, requestParameters.filterAddressEndsWith, requestParameters.filterAddressIn, requestParameters.filterAddressNotIn, requestParameters.filterAddressIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterStatus, requestParameters.filterActiveEq, requestParameters.filterActiveIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all addresses within a counterparty
+     * @summary List counterparty addresses
+     * @param {AddressesApiCounterpartyServiceListAddresses2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AddressesApi
+     */
+    public counterpartyServiceListAddresses2(requestParameters: AddressesApiCounterpartyServiceListAddresses2Request, options?: RawAxiosRequestConfig) {
+        return AddressesApiFp(this.configuration).counterpartyServiceListAddresses2(requestParameters.counterpartyId, requestParameters.counterpartyServiceListAddresses2Request, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -585,7 +2701,213 @@ export class AddressesApi extends BaseAPI {
      * @memberof AddressesApi
      */
     public counterpartyServiceListGlobalAddresses(requestParameters: AddressesApiCounterpartyServiceListGlobalAddressesRequest = {}, options?: RawAxiosRequestConfig) {
-        return AddressesApiFp(this.configuration).counterpartyServiceListGlobalAddresses(requestParameters.pageSize, requestParameters.pageToken, requestParameters.address, options).then((request) => request(this.axios, this.basePath));
+        return AddressesApiFp(this.configuration).counterpartyServiceListGlobalAddresses(requestParameters.pageSize, requestParameters.pageToken, requestParameters.address, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterAddressIdEq, requestParameters.filterAddressIdNotEq, requestParameters.filterAddressIdContains, requestParameters.filterAddressIdStartsWith, requestParameters.filterAddressIdEndsWith, requestParameters.filterAddressIdIn, requestParameters.filterAddressIdNotIn, requestParameters.filterAddressIdIsNull, requestParameters.filterCounterpartyIdEq, requestParameters.filterCounterpartyIdNotEq, requestParameters.filterCounterpartyIdContains, requestParameters.filterCounterpartyIdStartsWith, requestParameters.filterCounterpartyIdEndsWith, requestParameters.filterCounterpartyIdIn, requestParameters.filterCounterpartyIdNotIn, requestParameters.filterCounterpartyIdIsNull, requestParameters.filterAddressEq, requestParameters.filterAddressNotEq, requestParameters.filterAddressContains, requestParameters.filterAddressStartsWith, requestParameters.filterAddressEndsWith, requestParameters.filterAddressIn, requestParameters.filterAddressNotIn, requestParameters.filterAddressIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterStatus, requestParameters.filterActiveEq, requestParameters.filterActiveIsNull, requestParameters.filterBlockchainEq, requestParameters.filterBlockchainNotEq, requestParameters.filterBlockchainIn, requestParameters.filterBlockchainNotIn, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all addresses within the organization
+     * @summary List organization addresses
+     * @param {AddressesApiCounterpartyServiceListGlobalAddresses2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AddressesApi
+     */
+    public counterpartyServiceListGlobalAddresses2(requestParameters: AddressesApiCounterpartyServiceListGlobalAddresses2Request, options?: RawAxiosRequestConfig) {
+        return AddressesApiFp(this.configuration).counterpartyServiceListGlobalAddresses2(requestParameters.v2ListGlobalAddressesRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
+/**
+ * @export
+ */
+export const CounterpartyServiceListAddressesPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type CounterpartyServiceListAddressesPaginationOrderEnum = typeof CounterpartyServiceListAddressesPaginationOrderEnum[keyof typeof CounterpartyServiceListAddressesPaginationOrderEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListAddressesFilterStatusEnum = {
+    Created: 'CREATED',
+    Enabled: 'ENABLED',
+    Rejected: 'REJECTED',
+    Deleted: 'DELETED',
+    Error: 'ERROR',
+    CompliancePending: 'COMPLIANCE_PENDING',
+    ComplianceComplete: 'COMPLIANCE_COMPLETE',
+    CreationApprovalPending: 'CREATION_APPROVAL_PENDING',
+    CreationApprovalComplete: 'CREATION_APPROVAL_COMPLETE',
+    DeletionApprovalPending: 'DELETION_APPROVAL_PENDING',
+    DeletionApprovalComplete: 'DELETION_APPROVAL_COMPLETE'
+} as const;
+export type CounterpartyServiceListAddressesFilterStatusEnum = typeof CounterpartyServiceListAddressesFilterStatusEnum[keyof typeof CounterpartyServiceListAddressesFilterStatusEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListAddressesFilterBlockchainEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type CounterpartyServiceListAddressesFilterBlockchainEqEnum = typeof CounterpartyServiceListAddressesFilterBlockchainEqEnum[keyof typeof CounterpartyServiceListAddressesFilterBlockchainEqEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListAddressesFilterBlockchainNotEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type CounterpartyServiceListAddressesFilterBlockchainNotEqEnum = typeof CounterpartyServiceListAddressesFilterBlockchainNotEqEnum[keyof typeof CounterpartyServiceListAddressesFilterBlockchainNotEqEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListAddressesFilterBlockchainInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type CounterpartyServiceListAddressesFilterBlockchainInEnum = typeof CounterpartyServiceListAddressesFilterBlockchainInEnum[keyof typeof CounterpartyServiceListAddressesFilterBlockchainInEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListAddressesFilterBlockchainNotInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type CounterpartyServiceListAddressesFilterBlockchainNotInEnum = typeof CounterpartyServiceListAddressesFilterBlockchainNotInEnum[keyof typeof CounterpartyServiceListAddressesFilterBlockchainNotInEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListGlobalAddressesPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type CounterpartyServiceListGlobalAddressesPaginationOrderEnum = typeof CounterpartyServiceListGlobalAddressesPaginationOrderEnum[keyof typeof CounterpartyServiceListGlobalAddressesPaginationOrderEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListGlobalAddressesFilterStatusEnum = {
+    Created: 'CREATED',
+    Enabled: 'ENABLED',
+    Rejected: 'REJECTED',
+    Deleted: 'DELETED',
+    Error: 'ERROR',
+    CompliancePending: 'COMPLIANCE_PENDING',
+    ComplianceComplete: 'COMPLIANCE_COMPLETE',
+    CreationApprovalPending: 'CREATION_APPROVAL_PENDING',
+    CreationApprovalComplete: 'CREATION_APPROVAL_COMPLETE',
+    DeletionApprovalPending: 'DELETION_APPROVAL_PENDING',
+    DeletionApprovalComplete: 'DELETION_APPROVAL_COMPLETE'
+} as const;
+export type CounterpartyServiceListGlobalAddressesFilterStatusEnum = typeof CounterpartyServiceListGlobalAddressesFilterStatusEnum[keyof typeof CounterpartyServiceListGlobalAddressesFilterStatusEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListGlobalAddressesFilterBlockchainEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type CounterpartyServiceListGlobalAddressesFilterBlockchainEqEnum = typeof CounterpartyServiceListGlobalAddressesFilterBlockchainEqEnum[keyof typeof CounterpartyServiceListGlobalAddressesFilterBlockchainEqEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListGlobalAddressesFilterBlockchainNotEqEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type CounterpartyServiceListGlobalAddressesFilterBlockchainNotEqEnum = typeof CounterpartyServiceListGlobalAddressesFilterBlockchainNotEqEnum[keyof typeof CounterpartyServiceListGlobalAddressesFilterBlockchainNotEqEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListGlobalAddressesFilterBlockchainInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type CounterpartyServiceListGlobalAddressesFilterBlockchainInEnum = typeof CounterpartyServiceListGlobalAddressesFilterBlockchainInEnum[keyof typeof CounterpartyServiceListGlobalAddressesFilterBlockchainInEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListGlobalAddressesFilterBlockchainNotInEnum = {
+    Avalanche: 'AVALANCHE',
+    Ethereum: 'ETHEREUM',
+    XrpLedger: 'XRP_LEDGER',
+    Polygon: 'POLYGON',
+    Bnbchain: 'BNBCHAIN',
+    Base: 'BASE',
+    Hedera: 'HEDERA',
+    Arbitrum: 'ARBITRUM',
+    OneMoney: 'ONE_MONEY',
+    Solana: 'SOLANA',
+    Tron: 'TRON',
+    Bitcoin: 'BITCOIN'
+} as const;
+export type CounterpartyServiceListGlobalAddressesFilterBlockchainNotInEnum = typeof CounterpartyServiceListGlobalAddressesFilterBlockchainNotInEnum[keyof typeof CounterpartyServiceListGlobalAddressesFilterBlockchainNotInEnum];

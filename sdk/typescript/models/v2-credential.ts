@@ -43,7 +43,7 @@ export interface V2Credential {
      * @type {string}
      * @memberof V2Credential
      */
-    'description': string;
+    'description'?: string;
     /**
      * 
      * @type {V2Category}

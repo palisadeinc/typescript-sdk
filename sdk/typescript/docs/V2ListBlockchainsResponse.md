@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**blockchains** | [**Array&lt;V2BlockchainInfo&gt;**](V2BlockchainInfo.md) |  | [optional] [default to undefined]
-**pagination** | [**V2PaginationResponse**](V2PaginationResponse.md) |  | [optional] [default to undefined]
+**blockchains** | [**Array&lt;V2BlockchainSummary&gt;**](V2BlockchainSummary.md) |  | [optional] [default to undefined]
+**pagination** | [**V2FilterResponse**](V2FilterResponse.md) |  | [optional] [default to undefined]
 
 ## Example
 

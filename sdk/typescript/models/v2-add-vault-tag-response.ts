@@ -18,7 +18,7 @@
 import type { V2VaultTag } from './v2-vault-tag';
 
 /**
- * Contains the updated list of tags for the vault.
+ * 
  * @export
  * @interface V2AddVaultTagResponse
  */

@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { V2Connection } from './v2-connection';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { V2FilterResponse } from './v2-filter-response';
 
 /**
  * 
@@ -28,6 +31,12 @@ export interface V2ListConnectionsResponse {
      * @type {Array<V2Connection>}
      * @memberof V2ListConnectionsResponse
      */
-    'connections'?: Array<V2Connection>;
+    'connections': Array<V2Connection>;
+    /**
+     * 
+     * @type {V2FilterResponse}
+     * @memberof V2ListConnectionsResponse
+     */
+    'filter'?: V2FilterResponse;
 }
 

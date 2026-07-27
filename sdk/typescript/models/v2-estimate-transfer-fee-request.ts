@@ -47,6 +47,12 @@ export interface V2EstimateTransferFeeRequest {
      * @memberof V2EstimateTransferFeeRequest
      */
     'originAddress': string;
+    /**
+     * Optional destination address. When provided, allows for more accurate fee estimation on chains where transfer costs vary based on recipient state (e.g., TRON, Solana).
+     * @type {string}
+     * @memberof V2EstimateTransferFeeRequest
+     */
+    'destinationAddress'?: string;
 }
 
 

@@ -25,6 +25,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 import type { RpcStatus } from '../models';
 // @ts-ignore
 import type { V2FirehoseConfiguration } from '../models';
+// @ts-ignore
+import type { V2SetFirehoseConfigurationRequest } from '../models';
 /**
  * AuditApi - axios parameter creator
  * @export
@@ -67,13 +69,13 @@ export const AuditApiAxiosParamCreator = function (configuration?: Configuration
         /**
          * Set the Firehose configuration for streaming audit events
          * @summary Set the Firehose configuration for streaming audit events
-         * @param {V2FirehoseConfiguration} v2FirehoseConfiguration 
+         * @param {V2SetFirehoseConfigurationRequest} v2SetFirehoseConfigurationRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        auditServiceSetFirehoseConfiguration: async (v2FirehoseConfiguration: V2FirehoseConfiguration, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'v2FirehoseConfiguration' is not null or undefined
-            assertParamExists('auditServiceSetFirehoseConfiguration', 'v2FirehoseConfiguration', v2FirehoseConfiguration)
+        auditServiceSetFirehoseConfiguration: async (v2SetFirehoseConfigurationRequest: V2SetFirehoseConfigurationRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2SetFirehoseConfigurationRequest' is not null or undefined
+            assertParamExists('auditServiceSetFirehoseConfiguration', 'v2SetFirehoseConfigurationRequest', v2SetFirehoseConfigurationRequest)
             const localVarPath = `/v2/audit/firehose/configuration`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -96,7 +98,7 @@ export const AuditApiAxiosParamCreator = function (configuration?: Configuration
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(v2FirehoseConfiguration, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(v2SetFirehoseConfigurationRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -128,12 +130,12 @@ export const AuditApiFp = function(configuration?: Configuration) {
         /**
          * Set the Firehose configuration for streaming audit events
          * @summary Set the Firehose configuration for streaming audit events
-         * @param {V2FirehoseConfiguration} v2FirehoseConfiguration 
+         * @param {V2SetFirehoseConfigurationRequest} v2SetFirehoseConfigurationRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async auditServiceSetFirehoseConfiguration(v2FirehoseConfiguration: V2FirehoseConfiguration, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2FirehoseConfiguration>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.auditServiceSetFirehoseConfiguration(v2FirehoseConfiguration, options);
+        async auditServiceSetFirehoseConfiguration(v2SetFirehoseConfigurationRequest: V2SetFirehoseConfigurationRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2FirehoseConfiguration>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.auditServiceSetFirehoseConfiguration(v2SetFirehoseConfigurationRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuditApi.auditServiceSetFirehoseConfiguration']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -165,7 +167,7 @@ export const AuditApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         auditServiceSetFirehoseConfiguration(requestParameters: AuditApiAuditServiceSetFirehoseConfigurationRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2FirehoseConfiguration> {
-            return localVarFp.auditServiceSetFirehoseConfiguration(requestParameters.v2FirehoseConfiguration, options).then((request) => request(axios, basePath));
+            return localVarFp.auditServiceSetFirehoseConfiguration(requestParameters.v2SetFirehoseConfigurationRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -178,10 +180,10 @@ export const AuditApiFactory = function (configuration?: Configuration, basePath
 export interface AuditApiAuditServiceSetFirehoseConfigurationRequest {
     /**
      * 
-     * @type {V2FirehoseConfiguration}
+     * @type {V2SetFirehoseConfigurationRequest}
      * @memberof AuditApiAuditServiceSetFirehoseConfiguration
      */
-    readonly v2FirehoseConfiguration: V2FirehoseConfiguration
+    readonly v2SetFirehoseConfigurationRequest: V2SetFirehoseConfigurationRequest
 }
 
 /**
@@ -211,7 +213,7 @@ export class AuditApi extends BaseAPI {
      * @memberof AuditApi
      */
     public auditServiceSetFirehoseConfiguration(requestParameters: AuditApiAuditServiceSetFirehoseConfigurationRequest, options?: RawAxiosRequestConfig) {
-        return AuditApiFp(this.configuration).auditServiceSetFirehoseConfiguration(requestParameters.v2FirehoseConfiguration, options).then((request) => request(this.axios, this.basePath));
+        return AuditApiFp(this.configuration).auditServiceSetFirehoseConfiguration(requestParameters.v2SetFirehoseConfigurationRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

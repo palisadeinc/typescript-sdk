@@ -22,11 +22,15 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { MpcServiceListSessionSets2Request } from '../models';
+// @ts-ignore
+import type { MpcServiceSubmitSessionRequest } from '../models';
+// @ts-ignore
 import type { RpcStatus } from '../models';
 // @ts-ignore
-import type { SESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018 } from '../models';
-// @ts-ignore
 import type { V2GetDeviceSessionDataResponse } from '../models';
+// @ts-ignore
+import type { V2ListSessionsForDeviceRequest } from '../models';
 // @ts-ignore
 import type { V2Session } from '../models';
 // @ts-ignore
@@ -117,10 +121,14 @@ export const MPCSessionsApiAxiosParamCreator = function (configuration?: Configu
          * List session sets
          * @summary List session sets
          * @param {string} quorumId 
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {MpcServiceListSessionSetsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        mpcServiceListSessionSets: async (quorumId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        mpcServiceListSessionSets: async (quorumId: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: MpcServiceListSessionSetsPaginationOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'quorumId' is not null or undefined
             assertParamExists('mpcServiceListSessionSets', 'quorumId', quorumId)
             const localVarPath = `/v2/mpc/sessions/{quorumId}`
@@ -139,6 +147,22 @@ export const MPCSessionsApiAxiosParamCreator = function (configuration?: Configu
             // authentication TokenAuth required
             await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -151,13 +175,60 @@ export const MPCSessionsApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * List sessions for device
-         * @summary List sessions for device
-         * @param {MpcServiceListSessionsForDeviceStateFilterEnum} stateFilter  - SESSION_STATE_SUBMITTED: Session has completed &amp; submitted data from this device  - SESSION_STATE_COMPLETED: Session has completed but this device did not submit data  - SESSION_STATE_SUPER: FSM USE ONLY: Super state  - SESSION_STATE_INITIAL: FSM USE ONLY: Initial state
+         * List session sets
+         * @summary List session sets
+         * @param {string} quorumId 
+         * @param {MpcServiceListSessionSets2Request} mpcServiceListSessionSets2Request 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        mpcServiceListSessionsForDevice: async (stateFilter: MpcServiceListSessionsForDeviceStateFilterEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        mpcServiceListSessionSets2: async (quorumId: string, mpcServiceListSessionSets2Request: MpcServiceListSessionSets2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'quorumId' is not null or undefined
+            assertParamExists('mpcServiceListSessionSets2', 'quorumId', quorumId)
+            // verify required parameter 'mpcServiceListSessionSets2Request' is not null or undefined
+            assertParamExists('mpcServiceListSessionSets2', 'mpcServiceListSessionSets2Request', mpcServiceListSessionSets2Request)
+            const localVarPath = `/v2/mpc/sessions/{quorumId}:list`
+                .replace(`{${"quorumId"}}`, encodeURIComponent(String(quorumId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(mpcServiceListSessionSets2Request, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List sessions for device
+         * @summary List sessions for device
+         * @param {MpcServiceListSessionsForDeviceStateFilterEnum} stateFilter  - SESSION_STATE_SUBMITTED: Session has completed &amp; submitted data from this device  - SESSION_STATE_COMPLETED: Session has completed but this device did not submit data  - SESSION_STATE_SUPER: FSM USE ONLY: Super state  - SESSION_STATE_INITIAL: FSM USE ONLY: Initial state
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {MpcServiceListSessionsForDevicePaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mpcServiceListSessionsForDevice: async (stateFilter: MpcServiceListSessionsForDeviceStateFilterEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: MpcServiceListSessionsForDevicePaginationOrderEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'stateFilter' is not null or undefined
             assertParamExists('mpcServiceListSessionsForDevice', 'stateFilter', stateFilter)
             const localVarPath = `/v2/mpc/device/sessions`;
@@ -179,11 +250,66 @@ export const MPCSessionsApiAxiosParamCreator = function (configuration?: Configu
                 localVarQueryParameter['stateFilter'] = stateFilter;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List sessions for device
+         * @summary List sessions for device
+         * @param {V2ListSessionsForDeviceRequest} v2ListSessionsForDeviceRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mpcServiceListSessionsForDevice2: async (v2ListSessionsForDeviceRequest: V2ListSessionsForDeviceRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListSessionsForDeviceRequest' is not null or undefined
+            assertParamExists('mpcServiceListSessionsForDevice2', 'v2ListSessionsForDeviceRequest', v2ListSessionsForDeviceRequest)
+            const localVarPath = `/v2/mpc/device/sessions:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListSessionsForDeviceRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -231,15 +357,15 @@ export const MPCSessionsApiAxiosParamCreator = function (configuration?: Configu
          * Submit session
          * @summary Submit session
          * @param {string} sessionId 
-         * @param {SESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018} sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018 
+         * @param {MpcServiceSubmitSessionRequest} mpcServiceSubmitSessionRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        mpcServiceSubmitSession: async (sessionId: string, sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018: SESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        mpcServiceSubmitSession: async (sessionId: string, mpcServiceSubmitSessionRequest: MpcServiceSubmitSessionRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'sessionId' is not null or undefined
             assertParamExists('mpcServiceSubmitSession', 'sessionId', sessionId)
-            // verify required parameter 'sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018' is not null or undefined
-            assertParamExists('mpcServiceSubmitSession', 'sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018', sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018)
+            // verify required parameter 'mpcServiceSubmitSessionRequest' is not null or undefined
+            assertParamExists('mpcServiceSubmitSession', 'mpcServiceSubmitSessionRequest', mpcServiceSubmitSessionRequest)
             const localVarPath = `/v2/mpc/device/{sessionId}`
                 .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -263,7 +389,7 @@ export const MPCSessionsApiAxiosParamCreator = function (configuration?: Configu
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(mpcServiceSubmitSessionRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -310,26 +436,61 @@ export const MPCSessionsApiFp = function(configuration?: Configuration) {
          * List session sets
          * @summary List session sets
          * @param {string} quorumId 
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {MpcServiceListSessionSetsPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async mpcServiceListSessionSets(quorumId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<V2SessionSet>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.mpcServiceListSessionSets(quorumId, options);
+        async mpcServiceListSessionSets(quorumId: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: MpcServiceListSessionSetsPaginationOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<V2SessionSet>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.mpcServiceListSessionSets(quorumId, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MPCSessionsApi.mpcServiceListSessionSets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List session sets
+         * @summary List session sets
+         * @param {string} quorumId 
+         * @param {MpcServiceListSessionSets2Request} mpcServiceListSessionSets2Request 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async mpcServiceListSessionSets2(quorumId: string, mpcServiceListSessionSets2Request: MpcServiceListSessionSets2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<V2SessionSet>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.mpcServiceListSessionSets2(quorumId, mpcServiceListSessionSets2Request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MPCSessionsApi.mpcServiceListSessionSets2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * List sessions for device
          * @summary List sessions for device
          * @param {MpcServiceListSessionsForDeviceStateFilterEnum} stateFilter  - SESSION_STATE_SUBMITTED: Session has completed &amp; submitted data from this device  - SESSION_STATE_COMPLETED: Session has completed but this device did not submit data  - SESSION_STATE_SUPER: FSM USE ONLY: Super state  - SESSION_STATE_INITIAL: FSM USE ONLY: Initial state
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {MpcServiceListSessionsForDevicePaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async mpcServiceListSessionsForDevice(stateFilter: MpcServiceListSessionsForDeviceStateFilterEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<V2Session>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.mpcServiceListSessionsForDevice(stateFilter, options);
+        async mpcServiceListSessionsForDevice(stateFilter: MpcServiceListSessionsForDeviceStateFilterEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: MpcServiceListSessionsForDevicePaginationOrderEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<V2Session>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.mpcServiceListSessionsForDevice(stateFilter, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MPCSessionsApi.mpcServiceListSessionsForDevice']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List sessions for device
+         * @summary List sessions for device
+         * @param {V2ListSessionsForDeviceRequest} v2ListSessionsForDeviceRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async mpcServiceListSessionsForDevice2(v2ListSessionsForDeviceRequest: V2ListSessionsForDeviceRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<V2Session>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.mpcServiceListSessionsForDevice2(v2ListSessionsForDeviceRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MPCSessionsApi.mpcServiceListSessionsForDevice2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -349,12 +510,12 @@ export const MPCSessionsApiFp = function(configuration?: Configuration) {
          * Submit session
          * @summary Submit session
          * @param {string} sessionId 
-         * @param {SESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018} sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018 
+         * @param {MpcServiceSubmitSessionRequest} mpcServiceSubmitSessionRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async mpcServiceSubmitSession(sessionId: string, sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018: SESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2Session>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.mpcServiceSubmitSession(sessionId, sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018, options);
+        async mpcServiceSubmitSession(sessionId: string, mpcServiceSubmitSessionRequest: MpcServiceSubmitSessionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2Session>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.mpcServiceSubmitSession(sessionId, mpcServiceSubmitSessionRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MPCSessionsApi.mpcServiceSubmitSession']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -397,7 +558,17 @@ export const MPCSessionsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         mpcServiceListSessionSets(requestParameters: MPCSessionsApiMpcServiceListSessionSetsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<V2SessionSet>> {
-            return localVarFp.mpcServiceListSessionSets(requestParameters.quorumId, options).then((request) => request(axios, basePath));
+            return localVarFp.mpcServiceListSessionSets(requestParameters.quorumId, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List session sets
+         * @summary List session sets
+         * @param {MPCSessionsApiMpcServiceListSessionSets2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mpcServiceListSessionSets2(requestParameters: MPCSessionsApiMpcServiceListSessionSets2Request, options?: RawAxiosRequestConfig): AxiosPromise<Array<V2SessionSet>> {
+            return localVarFp.mpcServiceListSessionSets2(requestParameters.quorumId, requestParameters.mpcServiceListSessionSets2Request, options).then((request) => request(axios, basePath));
         },
         /**
          * List sessions for device
@@ -407,7 +578,17 @@ export const MPCSessionsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         mpcServiceListSessionsForDevice(requestParameters: MPCSessionsApiMpcServiceListSessionsForDeviceRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<V2Session>> {
-            return localVarFp.mpcServiceListSessionsForDevice(requestParameters.stateFilter, options).then((request) => request(axios, basePath));
+            return localVarFp.mpcServiceListSessionsForDevice(requestParameters.stateFilter, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List sessions for device
+         * @summary List sessions for device
+         * @param {MPCSessionsApiMpcServiceListSessionsForDevice2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mpcServiceListSessionsForDevice2(requestParameters: MPCSessionsApiMpcServiceListSessionsForDevice2Request, options?: RawAxiosRequestConfig): AxiosPromise<Array<V2Session>> {
+            return localVarFp.mpcServiceListSessionsForDevice2(requestParameters.v2ListSessionsForDeviceRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Poll session set status
@@ -427,7 +608,7 @@ export const MPCSessionsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         mpcServiceSubmitSession(requestParameters: MPCSessionsApiMpcServiceSubmitSessionRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2Session> {
-            return localVarFp.mpcServiceSubmitSession(requestParameters.sessionId, requestParameters.sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018, options).then((request) => request(axios, basePath));
+            return localVarFp.mpcServiceSubmitSession(requestParameters.sessionId, requestParameters.mpcServiceSubmitSessionRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -472,6 +653,55 @@ export interface MPCSessionsApiMpcServiceListSessionSetsRequest {
      * @memberof MPCSessionsApiMpcServiceListSessionSets
      */
     readonly quorumId: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof MPCSessionsApiMpcServiceListSessionSets
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof MPCSessionsApiMpcServiceListSessionSets
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof MPCSessionsApiMpcServiceListSessionSets
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof MPCSessionsApiMpcServiceListSessionSets
+     */
+    readonly paginationOrder?: MpcServiceListSessionSetsPaginationOrderEnum
+}
+
+/**
+ * Request parameters for mpcServiceListSessionSets2 operation in MPCSessionsApi.
+ * @export
+ * @interface MPCSessionsApiMpcServiceListSessionSets2Request
+ */
+export interface MPCSessionsApiMpcServiceListSessionSets2Request {
+    /**
+     * 
+     * @type {string}
+     * @memberof MPCSessionsApiMpcServiceListSessionSets2
+     */
+    readonly quorumId: string
+
+    /**
+     * 
+     * @type {MpcServiceListSessionSets2Request}
+     * @memberof MPCSessionsApiMpcServiceListSessionSets2
+     */
+    readonly mpcServiceListSessionSets2Request: MpcServiceListSessionSets2Request
 }
 
 /**
@@ -486,6 +716,48 @@ export interface MPCSessionsApiMpcServiceListSessionsForDeviceRequest {
      * @memberof MPCSessionsApiMpcServiceListSessionsForDevice
      */
     readonly stateFilter: MpcServiceListSessionsForDeviceStateFilterEnum
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof MPCSessionsApiMpcServiceListSessionsForDevice
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof MPCSessionsApiMpcServiceListSessionsForDevice
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof MPCSessionsApiMpcServiceListSessionsForDevice
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof MPCSessionsApiMpcServiceListSessionsForDevice
+     */
+    readonly paginationOrder?: MpcServiceListSessionsForDevicePaginationOrderEnum
+}
+
+/**
+ * Request parameters for mpcServiceListSessionsForDevice2 operation in MPCSessionsApi.
+ * @export
+ * @interface MPCSessionsApiMpcServiceListSessionsForDevice2Request
+ */
+export interface MPCSessionsApiMpcServiceListSessionsForDevice2Request {
+    /**
+     * 
+     * @type {V2ListSessionsForDeviceRequest}
+     * @memberof MPCSessionsApiMpcServiceListSessionsForDevice2
+     */
+    readonly v2ListSessionsForDeviceRequest: V2ListSessionsForDeviceRequest
 }
 
 /**
@@ -517,10 +789,10 @@ export interface MPCSessionsApiMpcServiceSubmitSessionRequest {
 
     /**
      * 
-     * @type {SESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018}
+     * @type {MpcServiceSubmitSessionRequest}
      * @memberof MPCSessionsApiMpcServiceSubmitSession
      */
-    readonly sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018: SESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018
+    readonly mpcServiceSubmitSessionRequest: MpcServiceSubmitSessionRequest
 }
 
 /**
@@ -563,7 +835,19 @@ export class MPCSessionsApi extends BaseAPI {
      * @memberof MPCSessionsApi
      */
     public mpcServiceListSessionSets(requestParameters: MPCSessionsApiMpcServiceListSessionSetsRequest, options?: RawAxiosRequestConfig) {
-        return MPCSessionsApiFp(this.configuration).mpcServiceListSessionSets(requestParameters.quorumId, options).then((request) => request(this.axios, this.basePath));
+        return MPCSessionsApiFp(this.configuration).mpcServiceListSessionSets(requestParameters.quorumId, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List session sets
+     * @summary List session sets
+     * @param {MPCSessionsApiMpcServiceListSessionSets2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MPCSessionsApi
+     */
+    public mpcServiceListSessionSets2(requestParameters: MPCSessionsApiMpcServiceListSessionSets2Request, options?: RawAxiosRequestConfig) {
+        return MPCSessionsApiFp(this.configuration).mpcServiceListSessionSets2(requestParameters.quorumId, requestParameters.mpcServiceListSessionSets2Request, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -575,7 +859,19 @@ export class MPCSessionsApi extends BaseAPI {
      * @memberof MPCSessionsApi
      */
     public mpcServiceListSessionsForDevice(requestParameters: MPCSessionsApiMpcServiceListSessionsForDeviceRequest, options?: RawAxiosRequestConfig) {
-        return MPCSessionsApiFp(this.configuration).mpcServiceListSessionsForDevice(requestParameters.stateFilter, options).then((request) => request(this.axios, this.basePath));
+        return MPCSessionsApiFp(this.configuration).mpcServiceListSessionsForDevice(requestParameters.stateFilter, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List sessions for device
+     * @summary List sessions for device
+     * @param {MPCSessionsApiMpcServiceListSessionsForDevice2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MPCSessionsApi
+     */
+    public mpcServiceListSessionsForDevice2(requestParameters: MPCSessionsApiMpcServiceListSessionsForDevice2Request, options?: RawAxiosRequestConfig) {
+        return MPCSessionsApiFp(this.configuration).mpcServiceListSessionsForDevice2(requestParameters.v2ListSessionsForDeviceRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -599,10 +895,18 @@ export class MPCSessionsApi extends BaseAPI {
      * @memberof MPCSessionsApi
      */
     public mpcServiceSubmitSession(requestParameters: MPCSessionsApiMpcServiceSubmitSessionRequest, options?: RawAxiosRequestConfig) {
-        return MPCSessionsApiFp(this.configuration).mpcServiceSubmitSession(requestParameters.sessionId, requestParameters.sESSIONSubmitSessionTODOWeShouldCheckTheDeviceIDFromTheJWTToEnsureUserASDeviceXDoesnTAccidentallySubmitOnBehalfOfDeviceYForTheSameUserHttpsPalisadeIncAtlassianNetBrowseENG1018, options).then((request) => request(this.axios, this.basePath));
+        return MPCSessionsApiFp(this.configuration).mpcServiceSubmitSession(requestParameters.sessionId, requestParameters.mpcServiceSubmitSessionRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
+/**
+ * @export
+ */
+export const MpcServiceListSessionSetsPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type MpcServiceListSessionSetsPaginationOrderEnum = typeof MpcServiceListSessionSetsPaginationOrderEnum[keyof typeof MpcServiceListSessionSetsPaginationOrderEnum];
 /**
  * @export
  */
@@ -618,3 +922,11 @@ export const MpcServiceListSessionsForDeviceStateFilterEnum = {
     SessionStateInitial: 'SESSION_STATE_INITIAL'
 } as const;
 export type MpcServiceListSessionsForDeviceStateFilterEnum = typeof MpcServiceListSessionsForDeviceStateFilterEnum[keyof typeof MpcServiceListSessionsForDeviceStateFilterEnum];
+/**
+ * @export
+ */
+export const MpcServiceListSessionsForDevicePaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type MpcServiceListSessionsForDevicePaginationOrderEnum = typeof MpcServiceListSessionsForDevicePaginationOrderEnum[keyof typeof MpcServiceListSessionsForDevicePaginationOrderEnum];

@@ -30,6 +30,8 @@ import type { V2Counterparty } from '../models';
 // @ts-ignore
 import type { V2CreateCounterpartyRequest } from '../models';
 // @ts-ignore
+import type { V2ListCounterpartiesRequest } from '../models';
+// @ts-ignore
 import type { V2ListCounterpartiesResponse } from '../models';
 /**
  * CounterpartiesApi - axios parameter creator
@@ -155,10 +157,60 @@ export const CounterpartiesApiAxiosParamCreator = function (configuration?: Conf
          * @summary List counterparties
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {CounterpartyServiceListCounterpartiesPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {CounterpartyServiceListCounterpartiesFilterTypeEnum} [filterType] Filter by counterparty type
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over counterparty ID, name, description, and counterparty details.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        counterpartyServiceListCounterparties: async (pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        counterpartyServiceListCounterparties: async (pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: CounterpartyServiceListCounterpartiesPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterType?: CounterpartyServiceListCounterpartiesFilterTypeEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/counterparties`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -182,11 +234,282 @@ export const CounterpartiesApiAxiosParamCreator = function (configuration?: Conf
                 localVarQueryParameter['pageToken'] = pageToken;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterNameEq !== undefined) {
+                localVarQueryParameter['filter.name.eq'] = filterNameEq;
+            }
+
+            if (filterNameNotEq !== undefined) {
+                localVarQueryParameter['filter.name.notEq'] = filterNameNotEq;
+            }
+
+            if (filterNameContains !== undefined) {
+                localVarQueryParameter['filter.name.contains'] = filterNameContains;
+            }
+
+            if (filterNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.name.startsWith'] = filterNameStartsWith;
+            }
+
+            if (filterNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.name.endsWith'] = filterNameEndsWith;
+            }
+
+            if (filterNameIn) {
+                localVarQueryParameter['filter.name.in'] = filterNameIn;
+            }
+
+            if (filterNameNotIn) {
+                localVarQueryParameter['filter.name.notIn'] = filterNameNotIn;
+            }
+
+            if (filterNameIsNull !== undefined) {
+                localVarQueryParameter['filter.name.isNull'] = filterNameIsNull;
+            }
+
+            if (filterDescriptionEq !== undefined) {
+                localVarQueryParameter['filter.description.eq'] = filterDescriptionEq;
+            }
+
+            if (filterDescriptionNotEq !== undefined) {
+                localVarQueryParameter['filter.description.notEq'] = filterDescriptionNotEq;
+            }
+
+            if (filterDescriptionContains !== undefined) {
+                localVarQueryParameter['filter.description.contains'] = filterDescriptionContains;
+            }
+
+            if (filterDescriptionStartsWith !== undefined) {
+                localVarQueryParameter['filter.description.startsWith'] = filterDescriptionStartsWith;
+            }
+
+            if (filterDescriptionEndsWith !== undefined) {
+                localVarQueryParameter['filter.description.endsWith'] = filterDescriptionEndsWith;
+            }
+
+            if (filterDescriptionIn) {
+                localVarQueryParameter['filter.description.in'] = filterDescriptionIn;
+            }
+
+            if (filterDescriptionNotIn) {
+                localVarQueryParameter['filter.description.notIn'] = filterDescriptionNotIn;
+            }
+
+            if (filterDescriptionIsNull !== undefined) {
+                localVarQueryParameter['filter.description.isNull'] = filterDescriptionIsNull;
+            }
+
+            if (filterType !== undefined) {
+                localVarQueryParameter['filter.type'] = filterType;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List counterparties
+         * @summary List counterparties
+         * @param {V2ListCounterpartiesRequest} v2ListCounterpartiesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        counterpartyServiceListCounterparties2: async (v2ListCounterpartiesRequest: V2ListCounterpartiesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListCounterpartiesRequest' is not null or undefined
+            assertParamExists('counterpartyServiceListCounterparties2', 'v2ListCounterpartiesRequest', v2ListCounterpartiesRequest)
+            const localVarPath = `/v2/counterparties:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListCounterpartiesRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -290,13 +613,76 @@ export const CounterpartiesApiFp = function(configuration?: Configuration) {
          * @summary List counterparties
          * @param {number} [pageSize] The number of results to return per page (default 50, max 1000)
          * @param {string} [pageToken] The token to retrieve the next page of results
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {CounterpartyServiceListCounterpartiesPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterNameEq] Exact match
+         * @param {string} [filterNameNotEq] Not equal to
+         * @param {string} [filterNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterNameIn] Value is in the list
+         * @param {Array<string>} [filterNameNotIn] Value is not in the list
+         * @param {boolean} [filterNameIsNull] Check if field is null
+         * @param {string} [filterDescriptionEq] Exact match
+         * @param {string} [filterDescriptionNotEq] Not equal to
+         * @param {string} [filterDescriptionContains] Contains substring (case-insensitive)
+         * @param {string} [filterDescriptionStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDescriptionEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDescriptionIn] Value is in the list
+         * @param {Array<string>} [filterDescriptionNotIn] Value is not in the list
+         * @param {boolean} [filterDescriptionIsNull] Check if field is null
+         * @param {CounterpartyServiceListCounterpartiesFilterTypeEnum} [filterType] Filter by counterparty type
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over counterparty ID, name, description, and counterparty details.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async counterpartyServiceListCounterparties(pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListCounterpartiesResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.counterpartyServiceListCounterparties(pageSize, pageToken, options);
+        async counterpartyServiceListCounterparties(pageSize?: number, pageToken?: string, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: CounterpartyServiceListCounterpartiesPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterNameEq?: string, filterNameNotEq?: string, filterNameContains?: string, filterNameStartsWith?: string, filterNameEndsWith?: string, filterNameIn?: Array<string>, filterNameNotIn?: Array<string>, filterNameIsNull?: boolean, filterDescriptionEq?: string, filterDescriptionNotEq?: string, filterDescriptionContains?: string, filterDescriptionStartsWith?: string, filterDescriptionEndsWith?: string, filterDescriptionIn?: Array<string>, filterDescriptionNotIn?: Array<string>, filterDescriptionIsNull?: boolean, filterType?: CounterpartyServiceListCounterpartiesFilterTypeEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListCounterpartiesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.counterpartyServiceListCounterparties(pageSize, pageToken, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterNameEq, filterNameNotEq, filterNameContains, filterNameStartsWith, filterNameEndsWith, filterNameIn, filterNameNotIn, filterNameIsNull, filterDescriptionEq, filterDescriptionNotEq, filterDescriptionContains, filterDescriptionStartsWith, filterDescriptionEndsWith, filterDescriptionIn, filterDescriptionNotIn, filterDescriptionIsNull, filterType, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CounterpartiesApi.counterpartyServiceListCounterparties']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List counterparties
+         * @summary List counterparties
+         * @param {V2ListCounterpartiesRequest} v2ListCounterpartiesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async counterpartyServiceListCounterparties2(v2ListCounterpartiesRequest: V2ListCounterpartiesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListCounterpartiesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.counterpartyServiceListCounterparties2(v2ListCounterpartiesRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CounterpartiesApi.counterpartyServiceListCounterparties2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -361,7 +747,17 @@ export const CounterpartiesApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         counterpartyServiceListCounterparties(requestParameters: CounterpartiesApiCounterpartyServiceListCounterpartiesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListCounterpartiesResponse> {
-            return localVarFp.counterpartyServiceListCounterparties(requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+            return localVarFp.counterpartyServiceListCounterparties(requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterType, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List counterparties
+         * @summary List counterparties
+         * @param {CounterpartiesApiCounterpartyServiceListCounterparties2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        counterpartyServiceListCounterparties2(requestParameters: CounterpartiesApiCounterpartyServiceListCounterparties2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListCounterpartiesResponse> {
+            return localVarFp.counterpartyServiceListCounterparties2(requestParameters.v2ListCounterpartiesRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Update a counterparty
@@ -437,6 +833,370 @@ export interface CounterpartiesApiCounterpartyServiceListCounterpartiesRequest {
      * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
      */
     readonly pageToken?: string
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly paginationOrder?: CounterpartyServiceListCounterpartiesPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterNameIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterDescriptionEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterDescriptionNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterDescriptionContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterDescriptionStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterDescriptionEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterDescriptionIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterDescriptionNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterDescriptionIsNull?: boolean
+
+    /**
+     * Filter by counterparty type
+     * @type {'ORGANIZATION' | 'INDIVIDUAL' | 'DAPP'}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterType?: CounterpartyServiceListCounterpartiesFilterTypeEnum
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Case-insensitive search over counterparty ID, name, description, and counterparty details.
+     * @type {string}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for counterpartyServiceListCounterparties2 operation in CounterpartiesApi.
+ * @export
+ * @interface CounterpartiesApiCounterpartyServiceListCounterparties2Request
+ */
+export interface CounterpartiesApiCounterpartyServiceListCounterparties2Request {
+    /**
+     * 
+     * @type {V2ListCounterpartiesRequest}
+     * @memberof CounterpartiesApiCounterpartyServiceListCounterparties2
+     */
+    readonly v2ListCounterpartiesRequest: V2ListCounterpartiesRequest
 }
 
 /**
@@ -512,7 +1272,19 @@ export class CounterpartiesApi extends BaseAPI {
      * @memberof CounterpartiesApi
      */
     public counterpartyServiceListCounterparties(requestParameters: CounterpartiesApiCounterpartyServiceListCounterpartiesRequest = {}, options?: RawAxiosRequestConfig) {
-        return CounterpartiesApiFp(this.configuration).counterpartyServiceListCounterparties(requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+        return CounterpartiesApiFp(this.configuration).counterpartyServiceListCounterparties(requestParameters.pageSize, requestParameters.pageToken, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterNameEq, requestParameters.filterNameNotEq, requestParameters.filterNameContains, requestParameters.filterNameStartsWith, requestParameters.filterNameEndsWith, requestParameters.filterNameIn, requestParameters.filterNameNotIn, requestParameters.filterNameIsNull, requestParameters.filterDescriptionEq, requestParameters.filterDescriptionNotEq, requestParameters.filterDescriptionContains, requestParameters.filterDescriptionStartsWith, requestParameters.filterDescriptionEndsWith, requestParameters.filterDescriptionIn, requestParameters.filterDescriptionNotIn, requestParameters.filterDescriptionIsNull, requestParameters.filterType, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List counterparties
+     * @summary List counterparties
+     * @param {CounterpartiesApiCounterpartyServiceListCounterparties2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CounterpartiesApi
+     */
+    public counterpartyServiceListCounterparties2(requestParameters: CounterpartiesApiCounterpartyServiceListCounterparties2Request, options?: RawAxiosRequestConfig) {
+        return CounterpartiesApiFp(this.configuration).counterpartyServiceListCounterparties2(requestParameters.v2ListCounterpartiesRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -528,3 +1300,20 @@ export class CounterpartiesApi extends BaseAPI {
     }
 }
 
+/**
+ * @export
+ */
+export const CounterpartyServiceListCounterpartiesPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type CounterpartyServiceListCounterpartiesPaginationOrderEnum = typeof CounterpartyServiceListCounterpartiesPaginationOrderEnum[keyof typeof CounterpartyServiceListCounterpartiesPaginationOrderEnum];
+/**
+ * @export
+ */
+export const CounterpartyServiceListCounterpartiesFilterTypeEnum = {
+    Organization: 'ORGANIZATION',
+    Individual: 'INDIVIDUAL',
+    Dapp: 'DAPP'
+} as const;
+export type CounterpartyServiceListCounterpartiesFilterTypeEnum = typeof CounterpartyServiceListCounterpartiesFilterTypeEnum[keyof typeof CounterpartyServiceListCounterpartiesFilterTypeEnum];

@@ -42,6 +42,12 @@ import type { V2GetDeviceCredentialsResponse } from '../models';
 // @ts-ignore
 import type { V2GetPushTokenResponse } from '../models';
 // @ts-ignore
+import type { V2HeartbeatRequest } from '../models';
+// @ts-ignore
+import type { V2ListDevicesRequest } from '../models';
+// @ts-ignore
+import type { V2ListDevicesResponse } from '../models';
+// @ts-ignore
 import type { V2PairDeviceWithCredentialRequest } from '../models';
 // @ts-ignore
 import type { V2PairingCredentials } from '../models';
@@ -344,14 +350,119 @@ export const DevicesApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Report the liveness, version, and metadata of the device specified in the JWT
+         * @summary Report device heartbeat
+         * @param {V2HeartbeatRequest} v2HeartbeatRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deviceServiceHeartbeat: async (v2HeartbeatRequest: V2HeartbeatRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2HeartbeatRequest' is not null or undefined
+            assertParamExists('deviceServiceHeartbeat', 'v2HeartbeatRequest', v2HeartbeatRequest)
+            const localVarPath = `/v2/devices/heartbeat`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2HeartbeatRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * List all devices associated with a user or organization
          * @summary List all devices
          * @param {DeviceServiceListDevicesDeviceTypeEnum} deviceType The device type
          * @param {DeviceServiceListDevicesDeviceOwnerEnum} [deviceOwner] The device owner
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {DeviceServiceListDevicesPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterDisplayNameEq] Exact match
+         * @param {string} [filterDisplayNameNotEq] Not equal to
+         * @param {string} [filterDisplayNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterDisplayNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDisplayNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDisplayNameIn] Value is in the list
+         * @param {Array<string>} [filterDisplayNameNotIn] Value is not in the list
+         * @param {boolean} [filterDisplayNameIsNull] Check if field is null
+         * @param {DeviceServiceListDevicesFilterDeviceTypeEnum} [filterDeviceType] Filter by device type
+         * @param {DeviceServiceListDevicesFilterDeviceOwnerEnum} [filterDeviceOwner] Filter by device owner
+         * @param {DeviceServiceListDevicesFilterApprovalStatusEnum} [filterApprovalStatus] Filter by approval status
+         * @param {DeviceServiceListDevicesFilterEnabledStatusEnum} [filterEnabledStatus] Filter by enabled status
+         * @param {DeviceServiceListDevicesFilterConnectionStatusEnum} [filterConnectionStatus] Filter by connection status
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterPairedAtEq] Exact timestamp match
+         * @param {string} [filterPairedAtNotEq] Not equal to timestamp
+         * @param {string} [filterPairedAtBefore] Before this timestamp
+         * @param {string} [filterPairedAtAfter] After this timestamp
+         * @param {string} [filterPairedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterPairedAtLte] Less than or equal to timestamp
+         * @param {string} [filterPairedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterPairedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterPairedAtIsNull] Check if field is null
+         * @param {number} [filterPairedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterLastHeartbeatAtEq] Exact timestamp match
+         * @param {string} [filterLastHeartbeatAtNotEq] Not equal to timestamp
+         * @param {string} [filterLastHeartbeatAtBefore] Before this timestamp
+         * @param {string} [filterLastHeartbeatAtAfter] After this timestamp
+         * @param {string} [filterLastHeartbeatAtGte] Greater than or equal to timestamp
+         * @param {string} [filterLastHeartbeatAtLte] Less than or equal to timestamp
+         * @param {string} [filterLastHeartbeatAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterLastHeartbeatAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterLastHeartbeatAtIsNull] Check if field is null
+         * @param {number} [filterLastHeartbeatAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over device ID and display name.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deviceServiceListDevices: async (deviceType: DeviceServiceListDevicesDeviceTypeEnum, deviceOwner?: DeviceServiceListDevicesDeviceOwnerEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        deviceServiceListDevices: async (deviceType: DeviceServiceListDevicesDeviceTypeEnum, deviceOwner?: DeviceServiceListDevicesDeviceOwnerEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: DeviceServiceListDevicesPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterDisplayNameEq?: string, filterDisplayNameNotEq?: string, filterDisplayNameContains?: string, filterDisplayNameStartsWith?: string, filterDisplayNameEndsWith?: string, filterDisplayNameIn?: Array<string>, filterDisplayNameNotIn?: Array<string>, filterDisplayNameIsNull?: boolean, filterDeviceType?: DeviceServiceListDevicesFilterDeviceTypeEnum, filterDeviceOwner?: DeviceServiceListDevicesFilterDeviceOwnerEnum, filterApprovalStatus?: DeviceServiceListDevicesFilterApprovalStatusEnum, filterEnabledStatus?: DeviceServiceListDevicesFilterEnabledStatusEnum, filterConnectionStatus?: DeviceServiceListDevicesFilterConnectionStatusEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterPairedAtEq?: string, filterPairedAtNotEq?: string, filterPairedAtBefore?: string, filterPairedAtAfter?: string, filterPairedAtGte?: string, filterPairedAtLte?: string, filterPairedAtBetweenStart?: string, filterPairedAtBetweenEnd?: string, filterPairedAtIsNull?: boolean, filterPairedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, filterLastHeartbeatAtEq?: string, filterLastHeartbeatAtNotEq?: string, filterLastHeartbeatAtBefore?: string, filterLastHeartbeatAtAfter?: string, filterLastHeartbeatAtGte?: string, filterLastHeartbeatAtLte?: string, filterLastHeartbeatAtBetweenStart?: string, filterLastHeartbeatAtBetweenEnd?: string, filterLastHeartbeatAtIsNull?: boolean, filterLastHeartbeatAtRelativeDays?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'deviceType' is not null or undefined
             assertParamExists('deviceServiceListDevices', 'deviceType', deviceType)
             const localVarPath = `/v2/devices`;
@@ -377,11 +488,378 @@ export const DevicesApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['deviceOwner'] = deviceOwner;
             }
 
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterDisplayNameEq !== undefined) {
+                localVarQueryParameter['filter.displayName.eq'] = filterDisplayNameEq;
+            }
+
+            if (filterDisplayNameNotEq !== undefined) {
+                localVarQueryParameter['filter.displayName.notEq'] = filterDisplayNameNotEq;
+            }
+
+            if (filterDisplayNameContains !== undefined) {
+                localVarQueryParameter['filter.displayName.contains'] = filterDisplayNameContains;
+            }
+
+            if (filterDisplayNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.displayName.startsWith'] = filterDisplayNameStartsWith;
+            }
+
+            if (filterDisplayNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.displayName.endsWith'] = filterDisplayNameEndsWith;
+            }
+
+            if (filterDisplayNameIn) {
+                localVarQueryParameter['filter.displayName.in'] = filterDisplayNameIn;
+            }
+
+            if (filterDisplayNameNotIn) {
+                localVarQueryParameter['filter.displayName.notIn'] = filterDisplayNameNotIn;
+            }
+
+            if (filterDisplayNameIsNull !== undefined) {
+                localVarQueryParameter['filter.displayName.isNull'] = filterDisplayNameIsNull;
+            }
+
+            if (filterDeviceType !== undefined) {
+                localVarQueryParameter['filter.deviceType'] = filterDeviceType;
+            }
+
+            if (filterDeviceOwner !== undefined) {
+                localVarQueryParameter['filter.deviceOwner'] = filterDeviceOwner;
+            }
+
+            if (filterApprovalStatus !== undefined) {
+                localVarQueryParameter['filter.approvalStatus'] = filterApprovalStatus;
+            }
+
+            if (filterEnabledStatus !== undefined) {
+                localVarQueryParameter['filter.enabledStatus'] = filterEnabledStatus;
+            }
+
+            if (filterConnectionStatus !== undefined) {
+                localVarQueryParameter['filter.connectionStatus'] = filterConnectionStatus;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterPairedAtEq !== undefined) {
+                localVarQueryParameter['filter.pairedAt.eq'] = (filterPairedAtEq as any instanceof Date) ?
+                    (filterPairedAtEq as any).toISOString() :
+                    filterPairedAtEq;
+            }
+
+            if (filterPairedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.pairedAt.notEq'] = (filterPairedAtNotEq as any instanceof Date) ?
+                    (filterPairedAtNotEq as any).toISOString() :
+                    filterPairedAtNotEq;
+            }
+
+            if (filterPairedAtBefore !== undefined) {
+                localVarQueryParameter['filter.pairedAt.before'] = (filterPairedAtBefore as any instanceof Date) ?
+                    (filterPairedAtBefore as any).toISOString() :
+                    filterPairedAtBefore;
+            }
+
+            if (filterPairedAtAfter !== undefined) {
+                localVarQueryParameter['filter.pairedAt.after'] = (filterPairedAtAfter as any instanceof Date) ?
+                    (filterPairedAtAfter as any).toISOString() :
+                    filterPairedAtAfter;
+            }
+
+            if (filterPairedAtGte !== undefined) {
+                localVarQueryParameter['filter.pairedAt.gte'] = (filterPairedAtGte as any instanceof Date) ?
+                    (filterPairedAtGte as any).toISOString() :
+                    filterPairedAtGte;
+            }
+
+            if (filterPairedAtLte !== undefined) {
+                localVarQueryParameter['filter.pairedAt.lte'] = (filterPairedAtLte as any instanceof Date) ?
+                    (filterPairedAtLte as any).toISOString() :
+                    filterPairedAtLte;
+            }
+
+            if (filterPairedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.pairedAt.between.start'] = (filterPairedAtBetweenStart as any instanceof Date) ?
+                    (filterPairedAtBetweenStart as any).toISOString() :
+                    filterPairedAtBetweenStart;
+            }
+
+            if (filterPairedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.pairedAt.between.end'] = (filterPairedAtBetweenEnd as any instanceof Date) ?
+                    (filterPairedAtBetweenEnd as any).toISOString() :
+                    filterPairedAtBetweenEnd;
+            }
+
+            if (filterPairedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.pairedAt.isNull'] = filterPairedAtIsNull;
+            }
+
+            if (filterPairedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.pairedAt.relativeDays'] = filterPairedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (filterLastHeartbeatAtEq !== undefined) {
+                localVarQueryParameter['filter.lastHeartbeatAt.eq'] = (filterLastHeartbeatAtEq as any instanceof Date) ?
+                    (filterLastHeartbeatAtEq as any).toISOString() :
+                    filterLastHeartbeatAtEq;
+            }
+
+            if (filterLastHeartbeatAtNotEq !== undefined) {
+                localVarQueryParameter['filter.lastHeartbeatAt.notEq'] = (filterLastHeartbeatAtNotEq as any instanceof Date) ?
+                    (filterLastHeartbeatAtNotEq as any).toISOString() :
+                    filterLastHeartbeatAtNotEq;
+            }
+
+            if (filterLastHeartbeatAtBefore !== undefined) {
+                localVarQueryParameter['filter.lastHeartbeatAt.before'] = (filterLastHeartbeatAtBefore as any instanceof Date) ?
+                    (filterLastHeartbeatAtBefore as any).toISOString() :
+                    filterLastHeartbeatAtBefore;
+            }
+
+            if (filterLastHeartbeatAtAfter !== undefined) {
+                localVarQueryParameter['filter.lastHeartbeatAt.after'] = (filterLastHeartbeatAtAfter as any instanceof Date) ?
+                    (filterLastHeartbeatAtAfter as any).toISOString() :
+                    filterLastHeartbeatAtAfter;
+            }
+
+            if (filterLastHeartbeatAtGte !== undefined) {
+                localVarQueryParameter['filter.lastHeartbeatAt.gte'] = (filterLastHeartbeatAtGte as any instanceof Date) ?
+                    (filterLastHeartbeatAtGte as any).toISOString() :
+                    filterLastHeartbeatAtGte;
+            }
+
+            if (filterLastHeartbeatAtLte !== undefined) {
+                localVarQueryParameter['filter.lastHeartbeatAt.lte'] = (filterLastHeartbeatAtLte as any instanceof Date) ?
+                    (filterLastHeartbeatAtLte as any).toISOString() :
+                    filterLastHeartbeatAtLte;
+            }
+
+            if (filterLastHeartbeatAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.lastHeartbeatAt.between.start'] = (filterLastHeartbeatAtBetweenStart as any instanceof Date) ?
+                    (filterLastHeartbeatAtBetweenStart as any).toISOString() :
+                    filterLastHeartbeatAtBetweenStart;
+            }
+
+            if (filterLastHeartbeatAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.lastHeartbeatAt.between.end'] = (filterLastHeartbeatAtBetweenEnd as any instanceof Date) ?
+                    (filterLastHeartbeatAtBetweenEnd as any).toISOString() :
+                    filterLastHeartbeatAtBetweenEnd;
+            }
+
+            if (filterLastHeartbeatAtIsNull !== undefined) {
+                localVarQueryParameter['filter.lastHeartbeatAt.isNull'] = filterLastHeartbeatAtIsNull;
+            }
+
+            if (filterLastHeartbeatAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.lastHeartbeatAt.relativeDays'] = filterLastHeartbeatAtRelativeDays;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List all devices associated with a user or organization
+         * @summary List all devices
+         * @param {V2ListDevicesRequest} v2ListDevicesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deviceServiceListDevices2: async (v2ListDevicesRequest: V2ListDevicesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListDevicesRequest' is not null or undefined
+            assertParamExists('deviceServiceListDevices2', 'v2ListDevicesRequest', v2ListDevicesRequest)
+            const localVarPath = `/v2/devices:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListDevicesRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -750,17 +1228,109 @@ export const DevicesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Report the liveness, version, and metadata of the device specified in the JWT
+         * @summary Report device heartbeat
+         * @param {V2HeartbeatRequest} v2HeartbeatRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deviceServiceHeartbeat(v2HeartbeatRequest: V2HeartbeatRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deviceServiceHeartbeat(v2HeartbeatRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DevicesApi.deviceServiceHeartbeat']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * List all devices associated with a user or organization
          * @summary List all devices
          * @param {DeviceServiceListDevicesDeviceTypeEnum} deviceType The device type
          * @param {DeviceServiceListDevicesDeviceOwnerEnum} [deviceOwner] The device owner
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {DeviceServiceListDevicesPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterDisplayNameEq] Exact match
+         * @param {string} [filterDisplayNameNotEq] Not equal to
+         * @param {string} [filterDisplayNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterDisplayNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterDisplayNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterDisplayNameIn] Value is in the list
+         * @param {Array<string>} [filterDisplayNameNotIn] Value is not in the list
+         * @param {boolean} [filterDisplayNameIsNull] Check if field is null
+         * @param {DeviceServiceListDevicesFilterDeviceTypeEnum} [filterDeviceType] Filter by device type
+         * @param {DeviceServiceListDevicesFilterDeviceOwnerEnum} [filterDeviceOwner] Filter by device owner
+         * @param {DeviceServiceListDevicesFilterApprovalStatusEnum} [filterApprovalStatus] Filter by approval status
+         * @param {DeviceServiceListDevicesFilterEnabledStatusEnum} [filterEnabledStatus] Filter by enabled status
+         * @param {DeviceServiceListDevicesFilterConnectionStatusEnum} [filterConnectionStatus] Filter by connection status
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterPairedAtEq] Exact timestamp match
+         * @param {string} [filterPairedAtNotEq] Not equal to timestamp
+         * @param {string} [filterPairedAtBefore] Before this timestamp
+         * @param {string} [filterPairedAtAfter] After this timestamp
+         * @param {string} [filterPairedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterPairedAtLte] Less than or equal to timestamp
+         * @param {string} [filterPairedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterPairedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterPairedAtIsNull] Check if field is null
+         * @param {number} [filterPairedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterLastHeartbeatAtEq] Exact timestamp match
+         * @param {string} [filterLastHeartbeatAtNotEq] Not equal to timestamp
+         * @param {string} [filterLastHeartbeatAtBefore] Before this timestamp
+         * @param {string} [filterLastHeartbeatAtAfter] After this timestamp
+         * @param {string} [filterLastHeartbeatAtGte] Greater than or equal to timestamp
+         * @param {string} [filterLastHeartbeatAtLte] Less than or equal to timestamp
+         * @param {string} [filterLastHeartbeatAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterLastHeartbeatAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterLastHeartbeatAtIsNull] Check if field is null
+         * @param {number} [filterLastHeartbeatAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [search] Case-insensitive search over device ID and display name.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deviceServiceListDevices(deviceType: DeviceServiceListDevicesDeviceTypeEnum, deviceOwner?: DeviceServiceListDevicesDeviceOwnerEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<V2Device>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deviceServiceListDevices(deviceType, deviceOwner, options);
+        async deviceServiceListDevices(deviceType: DeviceServiceListDevicesDeviceTypeEnum, deviceOwner?: DeviceServiceListDevicesDeviceOwnerEnum, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: DeviceServiceListDevicesPaginationOrderEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterDisplayNameEq?: string, filterDisplayNameNotEq?: string, filterDisplayNameContains?: string, filterDisplayNameStartsWith?: string, filterDisplayNameEndsWith?: string, filterDisplayNameIn?: Array<string>, filterDisplayNameNotIn?: Array<string>, filterDisplayNameIsNull?: boolean, filterDeviceType?: DeviceServiceListDevicesFilterDeviceTypeEnum, filterDeviceOwner?: DeviceServiceListDevicesFilterDeviceOwnerEnum, filterApprovalStatus?: DeviceServiceListDevicesFilterApprovalStatusEnum, filterEnabledStatus?: DeviceServiceListDevicesFilterEnabledStatusEnum, filterConnectionStatus?: DeviceServiceListDevicesFilterConnectionStatusEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterPairedAtEq?: string, filterPairedAtNotEq?: string, filterPairedAtBefore?: string, filterPairedAtAfter?: string, filterPairedAtGte?: string, filterPairedAtLte?: string, filterPairedAtBetweenStart?: string, filterPairedAtBetweenEnd?: string, filterPairedAtIsNull?: boolean, filterPairedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, filterLastHeartbeatAtEq?: string, filterLastHeartbeatAtNotEq?: string, filterLastHeartbeatAtBefore?: string, filterLastHeartbeatAtAfter?: string, filterLastHeartbeatAtGte?: string, filterLastHeartbeatAtLte?: string, filterLastHeartbeatAtBetweenStart?: string, filterLastHeartbeatAtBetweenEnd?: string, filterLastHeartbeatAtIsNull?: boolean, filterLastHeartbeatAtRelativeDays?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListDevicesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deviceServiceListDevices(deviceType, deviceOwner, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterDisplayNameEq, filterDisplayNameNotEq, filterDisplayNameContains, filterDisplayNameStartsWith, filterDisplayNameEndsWith, filterDisplayNameIn, filterDisplayNameNotIn, filterDisplayNameIsNull, filterDeviceType, filterDeviceOwner, filterApprovalStatus, filterEnabledStatus, filterConnectionStatus, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterPairedAtEq, filterPairedAtNotEq, filterPairedAtBefore, filterPairedAtAfter, filterPairedAtGte, filterPairedAtLte, filterPairedAtBetweenStart, filterPairedAtBetweenEnd, filterPairedAtIsNull, filterPairedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, filterLastHeartbeatAtEq, filterLastHeartbeatAtNotEq, filterLastHeartbeatAtBefore, filterLastHeartbeatAtAfter, filterLastHeartbeatAtGte, filterLastHeartbeatAtLte, filterLastHeartbeatAtBetweenStart, filterLastHeartbeatAtBetweenEnd, filterLastHeartbeatAtIsNull, filterLastHeartbeatAtRelativeDays, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DevicesApi.deviceServiceListDevices']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List all devices associated with a user or organization
+         * @summary List all devices
+         * @param {V2ListDevicesRequest} v2ListDevicesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deviceServiceListDevices2(v2ListDevicesRequest: V2ListDevicesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListDevicesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deviceServiceListDevices2(v2ListDevicesRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DevicesApi.deviceServiceListDevices2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -933,14 +1503,34 @@ export const DevicesApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.deviceServiceGetSelf(options).then((request) => request(axios, basePath));
         },
         /**
+         * Report the liveness, version, and metadata of the device specified in the JWT
+         * @summary Report device heartbeat
+         * @param {DevicesApiDeviceServiceHeartbeatRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deviceServiceHeartbeat(requestParameters: DevicesApiDeviceServiceHeartbeatRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+            return localVarFp.deviceServiceHeartbeat(requestParameters.v2HeartbeatRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * List all devices associated with a user or organization
          * @summary List all devices
          * @param {DevicesApiDeviceServiceListDevicesRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deviceServiceListDevices(requestParameters: DevicesApiDeviceServiceListDevicesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<V2Device>> {
-            return localVarFp.deviceServiceListDevices(requestParameters.deviceType, requestParameters.deviceOwner, options).then((request) => request(axios, basePath));
+        deviceServiceListDevices(requestParameters: DevicesApiDeviceServiceListDevicesRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2ListDevicesResponse> {
+            return localVarFp.deviceServiceListDevices(requestParameters.deviceType, requestParameters.deviceOwner, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterDisplayNameEq, requestParameters.filterDisplayNameNotEq, requestParameters.filterDisplayNameContains, requestParameters.filterDisplayNameStartsWith, requestParameters.filterDisplayNameEndsWith, requestParameters.filterDisplayNameIn, requestParameters.filterDisplayNameNotIn, requestParameters.filterDisplayNameIsNull, requestParameters.filterDeviceType, requestParameters.filterDeviceOwner, requestParameters.filterApprovalStatus, requestParameters.filterEnabledStatus, requestParameters.filterConnectionStatus, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterPairedAtEq, requestParameters.filterPairedAtNotEq, requestParameters.filterPairedAtBefore, requestParameters.filterPairedAtAfter, requestParameters.filterPairedAtGte, requestParameters.filterPairedAtLte, requestParameters.filterPairedAtBetweenStart, requestParameters.filterPairedAtBetweenEnd, requestParameters.filterPairedAtIsNull, requestParameters.filterPairedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.filterLastHeartbeatAtEq, requestParameters.filterLastHeartbeatAtNotEq, requestParameters.filterLastHeartbeatAtBefore, requestParameters.filterLastHeartbeatAtAfter, requestParameters.filterLastHeartbeatAtGte, requestParameters.filterLastHeartbeatAtLte, requestParameters.filterLastHeartbeatAtBetweenStart, requestParameters.filterLastHeartbeatAtBetweenEnd, requestParameters.filterLastHeartbeatAtIsNull, requestParameters.filterLastHeartbeatAtRelativeDays, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List all devices associated with a user or organization
+         * @summary List all devices
+         * @param {DevicesApiDeviceServiceListDevices2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deviceServiceListDevices2(requestParameters: DevicesApiDeviceServiceListDevices2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListDevicesResponse> {
+            return localVarFp.deviceServiceListDevices2(requestParameters.v2ListDevicesRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Pair the device specified in the JWT
@@ -1076,6 +1666,20 @@ export interface DevicesApiDeviceServiceGetDevicePairingCredentialsRequest {
 }
 
 /**
+ * Request parameters for deviceServiceHeartbeat operation in DevicesApi.
+ * @export
+ * @interface DevicesApiDeviceServiceHeartbeatRequest
+ */
+export interface DevicesApiDeviceServiceHeartbeatRequest {
+    /**
+     * 
+     * @type {V2HeartbeatRequest}
+     * @memberof DevicesApiDeviceServiceHeartbeat
+     */
+    readonly v2HeartbeatRequest: V2HeartbeatRequest
+}
+
+/**
  * Request parameters for deviceServiceListDevices operation in DevicesApi.
  * @export
  * @interface DevicesApiDeviceServiceListDevicesRequest
@@ -1094,6 +1698,482 @@ export interface DevicesApiDeviceServiceListDevicesRequest {
      * @memberof DevicesApiDeviceServiceListDevices
      */
     readonly deviceOwner?: DeviceServiceListDevicesDeviceOwnerEnum
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly paginationOrder?: DeviceServiceListDevicesPaginationOrderEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterDisplayNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterDisplayNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterDisplayNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterDisplayNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterDisplayNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterDisplayNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterDisplayNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterDisplayNameIsNull?: boolean
+
+    /**
+     * Filter by device type
+     * @type {'MOBILE' | 'CLOUD'}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterDeviceType?: DeviceServiceListDevicesFilterDeviceTypeEnum
+
+    /**
+     * Filter by device owner
+     * @type {'THIS_ORGANIZATION' | 'TRUSTED_ORGANIZATION'}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterDeviceOwner?: DeviceServiceListDevicesFilterDeviceOwnerEnum
+
+    /**
+     * Filter by approval status
+     * @type {'PENDING' | 'APPROVED' | 'REJECTED'}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterApprovalStatus?: DeviceServiceListDevicesFilterApprovalStatusEnum
+
+    /**
+     * Filter by enabled status
+     * @type {'ENABLED_STATUS_PENDING' | 'ENABLED' | 'DISABLED'}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterEnabledStatus?: DeviceServiceListDevicesFilterEnabledStatusEnum
+
+    /**
+     * Filter by connection status
+     * @type {'ONLINE' | 'OFFLINE' | 'UNKNOWN' | 'UNSUPPORTED'}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterConnectionStatus?: DeviceServiceListDevicesFilterConnectionStatusEnum
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterPairedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterPairedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterPairedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterPairedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterPairedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterPairedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterPairedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterPairedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterPairedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterPairedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterLastHeartbeatAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterLastHeartbeatAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterLastHeartbeatAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterLastHeartbeatAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterLastHeartbeatAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterLastHeartbeatAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterLastHeartbeatAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterLastHeartbeatAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterLastHeartbeatAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly filterLastHeartbeatAtRelativeDays?: number
+
+    /**
+     * Case-insensitive search over device ID and display name.
+     * @type {string}
+     * @memberof DevicesApiDeviceServiceListDevices
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for deviceServiceListDevices2 operation in DevicesApi.
+ * @export
+ * @interface DevicesApiDeviceServiceListDevices2Request
+ */
+export interface DevicesApiDeviceServiceListDevices2Request {
+    /**
+     * 
+     * @type {V2ListDevicesRequest}
+     * @memberof DevicesApiDeviceServiceListDevices2
+     */
+    readonly v2ListDevicesRequest: V2ListDevicesRequest
 }
 
 /**
@@ -1309,6 +2389,18 @@ export class DevicesApi extends BaseAPI {
     }
 
     /**
+     * Report the liveness, version, and metadata of the device specified in the JWT
+     * @summary Report device heartbeat
+     * @param {DevicesApiDeviceServiceHeartbeatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DevicesApi
+     */
+    public deviceServiceHeartbeat(requestParameters: DevicesApiDeviceServiceHeartbeatRequest, options?: RawAxiosRequestConfig) {
+        return DevicesApiFp(this.configuration).deviceServiceHeartbeat(requestParameters.v2HeartbeatRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * List all devices associated with a user or organization
      * @summary List all devices
      * @param {DevicesApiDeviceServiceListDevicesRequest} requestParameters Request parameters.
@@ -1317,7 +2409,19 @@ export class DevicesApi extends BaseAPI {
      * @memberof DevicesApi
      */
     public deviceServiceListDevices(requestParameters: DevicesApiDeviceServiceListDevicesRequest, options?: RawAxiosRequestConfig) {
-        return DevicesApiFp(this.configuration).deviceServiceListDevices(requestParameters.deviceType, requestParameters.deviceOwner, options).then((request) => request(this.axios, this.basePath));
+        return DevicesApiFp(this.configuration).deviceServiceListDevices(requestParameters.deviceType, requestParameters.deviceOwner, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterDisplayNameEq, requestParameters.filterDisplayNameNotEq, requestParameters.filterDisplayNameContains, requestParameters.filterDisplayNameStartsWith, requestParameters.filterDisplayNameEndsWith, requestParameters.filterDisplayNameIn, requestParameters.filterDisplayNameNotIn, requestParameters.filterDisplayNameIsNull, requestParameters.filterDeviceType, requestParameters.filterDeviceOwner, requestParameters.filterApprovalStatus, requestParameters.filterEnabledStatus, requestParameters.filterConnectionStatus, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterPairedAtEq, requestParameters.filterPairedAtNotEq, requestParameters.filterPairedAtBefore, requestParameters.filterPairedAtAfter, requestParameters.filterPairedAtGte, requestParameters.filterPairedAtLte, requestParameters.filterPairedAtBetweenStart, requestParameters.filterPairedAtBetweenEnd, requestParameters.filterPairedAtIsNull, requestParameters.filterPairedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.filterLastHeartbeatAtEq, requestParameters.filterLastHeartbeatAtNotEq, requestParameters.filterLastHeartbeatAtBefore, requestParameters.filterLastHeartbeatAtAfter, requestParameters.filterLastHeartbeatAtGte, requestParameters.filterLastHeartbeatAtLte, requestParameters.filterLastHeartbeatAtBetweenStart, requestParameters.filterLastHeartbeatAtBetweenEnd, requestParameters.filterLastHeartbeatAtIsNull, requestParameters.filterLastHeartbeatAtRelativeDays, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List all devices associated with a user or organization
+     * @summary List all devices
+     * @param {DevicesApiDeviceServiceListDevices2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DevicesApi
+     */
+    public deviceServiceListDevices2(requestParameters: DevicesApiDeviceServiceListDevices2Request, options?: RawAxiosRequestConfig) {
+        return DevicesApiFp(this.configuration).deviceServiceListDevices2(requestParameters.v2ListDevicesRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1409,3 +2513,55 @@ export const DeviceServiceListDevicesDeviceOwnerEnum = {
     TrustedOrganization: 'TRUSTED_ORGANIZATION'
 } as const;
 export type DeviceServiceListDevicesDeviceOwnerEnum = typeof DeviceServiceListDevicesDeviceOwnerEnum[keyof typeof DeviceServiceListDevicesDeviceOwnerEnum];
+/**
+ * @export
+ */
+export const DeviceServiceListDevicesPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type DeviceServiceListDevicesPaginationOrderEnum = typeof DeviceServiceListDevicesPaginationOrderEnum[keyof typeof DeviceServiceListDevicesPaginationOrderEnum];
+/**
+ * @export
+ */
+export const DeviceServiceListDevicesFilterDeviceTypeEnum = {
+    Mobile: 'MOBILE',
+    Cloud: 'CLOUD'
+} as const;
+export type DeviceServiceListDevicesFilterDeviceTypeEnum = typeof DeviceServiceListDevicesFilterDeviceTypeEnum[keyof typeof DeviceServiceListDevicesFilterDeviceTypeEnum];
+/**
+ * @export
+ */
+export const DeviceServiceListDevicesFilterDeviceOwnerEnum = {
+    ThisOrganization: 'THIS_ORGANIZATION',
+    TrustedOrganization: 'TRUSTED_ORGANIZATION'
+} as const;
+export type DeviceServiceListDevicesFilterDeviceOwnerEnum = typeof DeviceServiceListDevicesFilterDeviceOwnerEnum[keyof typeof DeviceServiceListDevicesFilterDeviceOwnerEnum];
+/**
+ * @export
+ */
+export const DeviceServiceListDevicesFilterApprovalStatusEnum = {
+    Pending: 'PENDING',
+    Approved: 'APPROVED',
+    Rejected: 'REJECTED'
+} as const;
+export type DeviceServiceListDevicesFilterApprovalStatusEnum = typeof DeviceServiceListDevicesFilterApprovalStatusEnum[keyof typeof DeviceServiceListDevicesFilterApprovalStatusEnum];
+/**
+ * @export
+ */
+export const DeviceServiceListDevicesFilterEnabledStatusEnum = {
+    EnabledStatusPending: 'ENABLED_STATUS_PENDING',
+    Enabled: 'ENABLED',
+    Disabled: 'DISABLED'
+} as const;
+export type DeviceServiceListDevicesFilterEnabledStatusEnum = typeof DeviceServiceListDevicesFilterEnabledStatusEnum[keyof typeof DeviceServiceListDevicesFilterEnabledStatusEnum];
+/**
+ * @export
+ */
+export const DeviceServiceListDevicesFilterConnectionStatusEnum = {
+    Online: 'ONLINE',
+    Offline: 'OFFLINE',
+    Unknown: 'UNKNOWN',
+    Unsupported: 'UNSUPPORTED'
+} as const;
+export type DeviceServiceListDevicesFilterConnectionStatusEnum = typeof DeviceServiceListDevicesFilterConnectionStatusEnum[keyof typeof DeviceServiceListDevicesFilterConnectionStatusEnum];

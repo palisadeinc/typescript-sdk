@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **qty** | **string** | The quantity of the asset to transfer | [default to undefined]
 **feeQtyLimit** | **string** | The maximum network fee to pay for this transaction in base asset units (eg ETH for Ethereum) | [optional] [default to undefined]
 **sequence** | **string** | The blockchain nonce/sequence to use | [optional] [default to undefined]
-**encodedTransaction** | **string** | The encoded transaction | [optional] [default to undefined]
+**encodedTransaction** | **string** | The encoded transaction. Maximum size is 200KB. | [optional] [default to undefined]
 **signOnly** | **boolean** | Whether to only sign the transaction, or also publish it to the blockchain | [default to undefined]
 **config** | [**V2XRPTransactionConfig**](V2XRPTransactionConfig.md) |  | [optional] [default to undefined]
 **freezeInfo** | [**V2FreezeInfo**](V2FreezeInfo.md) |  | [default to undefined]
@@ -36,11 +36,13 @@ Name | Type | Description | Notes
 **signingHash** | **string** | The transaction signing hash | [optional] [default to undefined]
 **signature** | **string** | The transaction signature | [optional] [default to undefined]
 **transactionType** | **string** | The transaction type | [optional] [default to undefined]
-**reasons** | **Array&lt;string&gt;** | The reasons for transaction failure | [optional] [default to undefined]
+**reasons** | **Array&lt;string&gt;** | Deprecated. Use problems for structured transaction failure details. | [optional] [default to undefined]
 **canonicalSignature** | **string** | The canonical transaction signature | [optional] [default to undefined]
-**signedTransaction** | **string** | The signed transaction (multi-sign is not supported) | [optional] [default to undefined]
+**signedTransaction** | **string** | The signed transaction (multi-sign is not supported). Maximum size is 200KB. | [optional] [default to undefined]
 **proposedAssetChanges** | [**Array&lt;V2AssetChange&gt;**](V2AssetChange.md) | Proposed asset changes | [optional] [default to undefined]
 **confirmedAssetChanges** | [**Array&lt;V2AssetChange&gt;**](V2AssetChange.md) | Confirmed asset changes | [optional] [default to undefined]
+**expiresAt** | **string** | The time after which this transaction will be rejected if not confirmed | [optional] [readonly] [default to undefined]
+**problems** | [**Array&lt;V2Problem&gt;**](V2Problem.md) | Structured transaction failure details. | [optional] [default to undefined]
 **signingPayloads** | [**Array&lt;V2SigningPayload&gt;**](V2SigningPayload.md) | Multiple signing payloads for UTXO-based transactions, one per input | [optional] [default to undefined]
 
 ## Example
@@ -85,6 +87,8 @@ const instance: Transactionsv2Transaction = {
     signedTransaction,
     proposedAssetChanges,
     confirmedAssetChanges,
+    expiresAt,
+    problems,
     signingPayloads,
 };
 ```

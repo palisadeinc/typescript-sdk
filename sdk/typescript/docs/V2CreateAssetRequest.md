@@ -5,13 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**blockchainId** | [**V2Blockchain**](V2Blockchain.md) |  | [default to undefined]
-**contractAddress** | **string** | Contract address (empty for native assets) | [optional] [default to undefined]
+**blockchain** | [**V2Blockchain**](V2Blockchain.md) |  | [default to undefined]
+**standard** | [**V2Standard**](V2Standard.md) |  | [default to undefined]
 **symbol** | **string** | Asset symbol | [default to undefined]
-**name** | **string** | Asset name | [optional] [default to undefined]
-**decimals** | **number** | Number of decimal places | [optional] [default to undefined]
-**coingeckoId** | **string** | CoinGecko identifier for price data | [optional] [default to undefined]
-**enabled** | **boolean** | Whether the asset is enabled (default: true) | [optional] [default to undefined]
+**name** | **string** | Human-readable asset name | [optional] [default to undefined]
+**decimals** | **number** | Asset decimal places | [optional] [default to undefined]
+**contract** | **string** | Token contract address. Omit for native assets. | [optional] [default to undefined]
+**coingeckoId** | **string** | Optional CoinGecko ID used for pricing | [optional] [default to undefined]
 
 ## Example
 
@@ -19,13 +19,13 @@ Name | Type | Description | Notes
 import { V2CreateAssetRequest } from '@palisade-inc/typescript-sdk';
 
 const instance: V2CreateAssetRequest = {
-    blockchainId,
-    contractAddress,
+    blockchain,
+    standard,
     symbol,
     name,
     decimals,
+    contract,
     coingeckoId,
-    enabled,
 };
 ```
 

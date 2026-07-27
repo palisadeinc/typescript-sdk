@@ -1,6 +1,5 @@
 # Identityv1ApprovalStatus
 
-Note for reviewer: we wanted to not have the gateway depend on the approval service, so we redeclare these messages and map.
 
 ## Enum
 

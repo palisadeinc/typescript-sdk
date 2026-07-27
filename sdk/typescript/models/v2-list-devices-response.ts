@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { V2Device } from './v2-device';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { V2FilterResponse } from './v2-filter-response';
 
 /**
  * 
@@ -28,6 +31,12 @@ export interface V2ListDevicesResponse {
      * @type {Array<V2Device>}
      * @memberof V2ListDevicesResponse
      */
-    'devices'?: Array<V2Device>;
+    'devices': Array<V2Device>;
+    /**
+     * 
+     * @type {V2FilterResponse}
+     * @memberof V2ListDevicesResponse
+     */
+    'filter'?: V2FilterResponse;
 }
 

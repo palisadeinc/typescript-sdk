@@ -23,7 +23,8 @@
 export const V2SweepingInstanceStatus = {
     StatusCompleted: 'STATUS_COMPLETED',
     StatusFailed: 'STATUS_FAILED',
-    StatusRunning: 'STATUS_RUNNING'
+    StatusRunning: 'STATUS_RUNNING',
+    StatusConfirmationPending: 'STATUS_CONFIRMATION_PENDING'
 } as const;
 
 export type V2SweepingInstanceStatus = typeof V2SweepingInstanceStatus[keyof typeof V2SweepingInstanceStatus];

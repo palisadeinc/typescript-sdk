@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { V2MPCAlgorithm } from './v2-mpcalgorithm';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { V2QuorumState } from './v2-quorum-state';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -116,6 +119,12 @@ export interface V2Quorum {
      * @memberof V2Quorum
      */
     'modificationRequestJsonBase64'?: string;
+    /**
+     * 
+     * @type {V2MPCAlgorithm}
+     * @memberof V2Quorum
+     */
+    'mpcAlgorithm'?: V2MPCAlgorithm;
 }
 
 

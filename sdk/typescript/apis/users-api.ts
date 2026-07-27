@@ -34,6 +34,8 @@ import type { V2CreateUserRequest } from '../models';
 // @ts-ignore
 import type { V2ListUserInfoResponse } from '../models';
 // @ts-ignore
+import type { V2ListUsersRequest } from '../models';
+// @ts-ignore
 import type { V2ListUsersResponse } from '../models';
 // @ts-ignore
 import type { V2User } from '../models';
@@ -308,10 +310,69 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
          * List users
          * @summary List users
          * @param {AccountServiceListUsersRoleEnum} [role] The role to filter by
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterEmailEq] Exact match
+         * @param {string} [filterEmailNotEq] Not equal to
+         * @param {string} [filterEmailContains] Contains substring (case-insensitive)
+         * @param {string} [filterEmailStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterEmailEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterEmailIn] Value is in the list
+         * @param {Array<string>} [filterEmailNotIn] Value is not in the list
+         * @param {boolean} [filterEmailIsNull] Check if field is null
+         * @param {string} [filterFirstNameEq] Exact match
+         * @param {string} [filterFirstNameNotEq] Not equal to
+         * @param {string} [filterFirstNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterFirstNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterFirstNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterFirstNameIn] Value is in the list
+         * @param {Array<string>} [filterFirstNameNotIn] Value is not in the list
+         * @param {boolean} [filterFirstNameIsNull] Check if field is null
+         * @param {string} [filterLastNameEq] Exact match
+         * @param {string} [filterLastNameNotEq] Not equal to
+         * @param {string} [filterLastNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterLastNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterLastNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterLastNameIn] Value is in the list
+         * @param {Array<string>} [filterLastNameNotIn] Value is not in the list
+         * @param {boolean} [filterLastNameIsNull] Check if field is null
+         * @param {AccountServiceListUsersFilterRoleEnum} [filterRole] Filter by role
+         * @param {AccountServiceListUsersFilterStatusEnum} [filterStatus] Filter by user status
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {AccountServiceListUsersPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [search] Case-insensitive search over user name and email.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        accountServiceListUsers: async (role?: AccountServiceListUsersRoleEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        accountServiceListUsers: async (role?: AccountServiceListUsersRoleEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterEmailEq?: string, filterEmailNotEq?: string, filterEmailContains?: string, filterEmailStartsWith?: string, filterEmailEndsWith?: string, filterEmailIn?: Array<string>, filterEmailNotIn?: Array<string>, filterEmailIsNull?: boolean, filterFirstNameEq?: string, filterFirstNameNotEq?: string, filterFirstNameContains?: string, filterFirstNameStartsWith?: string, filterFirstNameEndsWith?: string, filterFirstNameIn?: Array<string>, filterFirstNameNotIn?: Array<string>, filterFirstNameIsNull?: boolean, filterLastNameEq?: string, filterLastNameNotEq?: string, filterLastNameContains?: string, filterLastNameStartsWith?: string, filterLastNameEndsWith?: string, filterLastNameIn?: Array<string>, filterLastNameNotIn?: Array<string>, filterLastNameIsNull?: boolean, filterRole?: AccountServiceListUsersFilterRoleEnum, filterStatus?: AccountServiceListUsersFilterStatusEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: AccountServiceListUsersPaginationOrderEnum, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/users`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -330,6 +391,350 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
             if (role !== undefined) {
                 localVarQueryParameter['role'] = role;
             }
+
+            if (filterIdEq !== undefined) {
+                localVarQueryParameter['filter.id.eq'] = filterIdEq;
+            }
+
+            if (filterIdNotEq !== undefined) {
+                localVarQueryParameter['filter.id.notEq'] = filterIdNotEq;
+            }
+
+            if (filterIdContains !== undefined) {
+                localVarQueryParameter['filter.id.contains'] = filterIdContains;
+            }
+
+            if (filterIdStartsWith !== undefined) {
+                localVarQueryParameter['filter.id.startsWith'] = filterIdStartsWith;
+            }
+
+            if (filterIdEndsWith !== undefined) {
+                localVarQueryParameter['filter.id.endsWith'] = filterIdEndsWith;
+            }
+
+            if (filterIdIn) {
+                localVarQueryParameter['filter.id.in'] = filterIdIn;
+            }
+
+            if (filterIdNotIn) {
+                localVarQueryParameter['filter.id.notIn'] = filterIdNotIn;
+            }
+
+            if (filterIdIsNull !== undefined) {
+                localVarQueryParameter['filter.id.isNull'] = filterIdIsNull;
+            }
+
+            if (filterEmailEq !== undefined) {
+                localVarQueryParameter['filter.email.eq'] = filterEmailEq;
+            }
+
+            if (filterEmailNotEq !== undefined) {
+                localVarQueryParameter['filter.email.notEq'] = filterEmailNotEq;
+            }
+
+            if (filterEmailContains !== undefined) {
+                localVarQueryParameter['filter.email.contains'] = filterEmailContains;
+            }
+
+            if (filterEmailStartsWith !== undefined) {
+                localVarQueryParameter['filter.email.startsWith'] = filterEmailStartsWith;
+            }
+
+            if (filterEmailEndsWith !== undefined) {
+                localVarQueryParameter['filter.email.endsWith'] = filterEmailEndsWith;
+            }
+
+            if (filterEmailIn) {
+                localVarQueryParameter['filter.email.in'] = filterEmailIn;
+            }
+
+            if (filterEmailNotIn) {
+                localVarQueryParameter['filter.email.notIn'] = filterEmailNotIn;
+            }
+
+            if (filterEmailIsNull !== undefined) {
+                localVarQueryParameter['filter.email.isNull'] = filterEmailIsNull;
+            }
+
+            if (filterFirstNameEq !== undefined) {
+                localVarQueryParameter['filter.firstName.eq'] = filterFirstNameEq;
+            }
+
+            if (filterFirstNameNotEq !== undefined) {
+                localVarQueryParameter['filter.firstName.notEq'] = filterFirstNameNotEq;
+            }
+
+            if (filterFirstNameContains !== undefined) {
+                localVarQueryParameter['filter.firstName.contains'] = filterFirstNameContains;
+            }
+
+            if (filterFirstNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.firstName.startsWith'] = filterFirstNameStartsWith;
+            }
+
+            if (filterFirstNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.firstName.endsWith'] = filterFirstNameEndsWith;
+            }
+
+            if (filterFirstNameIn) {
+                localVarQueryParameter['filter.firstName.in'] = filterFirstNameIn;
+            }
+
+            if (filterFirstNameNotIn) {
+                localVarQueryParameter['filter.firstName.notIn'] = filterFirstNameNotIn;
+            }
+
+            if (filterFirstNameIsNull !== undefined) {
+                localVarQueryParameter['filter.firstName.isNull'] = filterFirstNameIsNull;
+            }
+
+            if (filterLastNameEq !== undefined) {
+                localVarQueryParameter['filter.lastName.eq'] = filterLastNameEq;
+            }
+
+            if (filterLastNameNotEq !== undefined) {
+                localVarQueryParameter['filter.lastName.notEq'] = filterLastNameNotEq;
+            }
+
+            if (filterLastNameContains !== undefined) {
+                localVarQueryParameter['filter.lastName.contains'] = filterLastNameContains;
+            }
+
+            if (filterLastNameStartsWith !== undefined) {
+                localVarQueryParameter['filter.lastName.startsWith'] = filterLastNameStartsWith;
+            }
+
+            if (filterLastNameEndsWith !== undefined) {
+                localVarQueryParameter['filter.lastName.endsWith'] = filterLastNameEndsWith;
+            }
+
+            if (filterLastNameIn) {
+                localVarQueryParameter['filter.lastName.in'] = filterLastNameIn;
+            }
+
+            if (filterLastNameNotIn) {
+                localVarQueryParameter['filter.lastName.notIn'] = filterLastNameNotIn;
+            }
+
+            if (filterLastNameIsNull !== undefined) {
+                localVarQueryParameter['filter.lastName.isNull'] = filterLastNameIsNull;
+            }
+
+            if (filterRole !== undefined) {
+                localVarQueryParameter['filter.role'] = filterRole;
+            }
+
+            if (filterStatus !== undefined) {
+                localVarQueryParameter['filter.status'] = filterStatus;
+            }
+
+            if (filterCreatedAtEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.eq'] = (filterCreatedAtEq as any instanceof Date) ?
+                    (filterCreatedAtEq as any).toISOString() :
+                    filterCreatedAtEq;
+            }
+
+            if (filterCreatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.createdAt.notEq'] = (filterCreatedAtNotEq as any instanceof Date) ?
+                    (filterCreatedAtNotEq as any).toISOString() :
+                    filterCreatedAtNotEq;
+            }
+
+            if (filterCreatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.createdAt.before'] = (filterCreatedAtBefore as any instanceof Date) ?
+                    (filterCreatedAtBefore as any).toISOString() :
+                    filterCreatedAtBefore;
+            }
+
+            if (filterCreatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.createdAt.after'] = (filterCreatedAtAfter as any instanceof Date) ?
+                    (filterCreatedAtAfter as any).toISOString() :
+                    filterCreatedAtAfter;
+            }
+
+            if (filterCreatedAtGte !== undefined) {
+                localVarQueryParameter['filter.createdAt.gte'] = (filterCreatedAtGte as any instanceof Date) ?
+                    (filterCreatedAtGte as any).toISOString() :
+                    filterCreatedAtGte;
+            }
+
+            if (filterCreatedAtLte !== undefined) {
+                localVarQueryParameter['filter.createdAt.lte'] = (filterCreatedAtLte as any instanceof Date) ?
+                    (filterCreatedAtLte as any).toISOString() :
+                    filterCreatedAtLte;
+            }
+
+            if (filterCreatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.start'] = (filterCreatedAtBetweenStart as any instanceof Date) ?
+                    (filterCreatedAtBetweenStart as any).toISOString() :
+                    filterCreatedAtBetweenStart;
+            }
+
+            if (filterCreatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.createdAt.between.end'] = (filterCreatedAtBetweenEnd as any instanceof Date) ?
+                    (filterCreatedAtBetweenEnd as any).toISOString() :
+                    filterCreatedAtBetweenEnd;
+            }
+
+            if (filterCreatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.createdAt.isNull'] = filterCreatedAtIsNull;
+            }
+
+            if (filterCreatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.createdAt.relativeDays'] = filterCreatedAtRelativeDays;
+            }
+
+            if (filterUpdatedAtEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.eq'] = (filterUpdatedAtEq as any instanceof Date) ?
+                    (filterUpdatedAtEq as any).toISOString() :
+                    filterUpdatedAtEq;
+            }
+
+            if (filterUpdatedAtNotEq !== undefined) {
+                localVarQueryParameter['filter.updatedAt.notEq'] = (filterUpdatedAtNotEq as any instanceof Date) ?
+                    (filterUpdatedAtNotEq as any).toISOString() :
+                    filterUpdatedAtNotEq;
+            }
+
+            if (filterUpdatedAtBefore !== undefined) {
+                localVarQueryParameter['filter.updatedAt.before'] = (filterUpdatedAtBefore as any instanceof Date) ?
+                    (filterUpdatedAtBefore as any).toISOString() :
+                    filterUpdatedAtBefore;
+            }
+
+            if (filterUpdatedAtAfter !== undefined) {
+                localVarQueryParameter['filter.updatedAt.after'] = (filterUpdatedAtAfter as any instanceof Date) ?
+                    (filterUpdatedAtAfter as any).toISOString() :
+                    filterUpdatedAtAfter;
+            }
+
+            if (filterUpdatedAtGte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.gte'] = (filterUpdatedAtGte as any instanceof Date) ?
+                    (filterUpdatedAtGte as any).toISOString() :
+                    filterUpdatedAtGte;
+            }
+
+            if (filterUpdatedAtLte !== undefined) {
+                localVarQueryParameter['filter.updatedAt.lte'] = (filterUpdatedAtLte as any instanceof Date) ?
+                    (filterUpdatedAtLte as any).toISOString() :
+                    filterUpdatedAtLte;
+            }
+
+            if (filterUpdatedAtBetweenStart !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.start'] = (filterUpdatedAtBetweenStart as any instanceof Date) ?
+                    (filterUpdatedAtBetweenStart as any).toISOString() :
+                    filterUpdatedAtBetweenStart;
+            }
+
+            if (filterUpdatedAtBetweenEnd !== undefined) {
+                localVarQueryParameter['filter.updatedAt.between.end'] = (filterUpdatedAtBetweenEnd as any instanceof Date) ?
+                    (filterUpdatedAtBetweenEnd as any).toISOString() :
+                    filterUpdatedAtBetweenEnd;
+            }
+
+            if (filterUpdatedAtIsNull !== undefined) {
+                localVarQueryParameter['filter.updatedAt.isNull'] = filterUpdatedAtIsNull;
+            }
+
+            if (filterUpdatedAtRelativeDays !== undefined) {
+                localVarQueryParameter['filter.updatedAt.relativeDays'] = filterUpdatedAtRelativeDays;
+            }
+
+            if (paginationPageSize !== undefined) {
+                localVarQueryParameter['pagination.pageSize'] = paginationPageSize;
+            }
+
+            if (paginationPageToken !== undefined) {
+                localVarQueryParameter['pagination.pageToken'] = paginationPageToken;
+            }
+
+            if (paginationOrderBy !== undefined) {
+                localVarQueryParameter['pagination.orderBy'] = paginationOrderBy;
+            }
+
+            if (paginationOrder !== undefined) {
+                localVarQueryParameter['pagination.order'] = paginationOrder;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List users
+         * @summary List users
+         * @param {V2ListUsersRequest} v2ListUsersRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        accountServiceListUsers2: async (v2ListUsersRequest: V2ListUsersRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'v2ListUsersRequest' is not null or undefined
+            assertParamExists('accountServiceListUsers2', 'v2ListUsersRequest', v2ListUsersRequest)
+            const localVarPath = `/v2/users:list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(v2ListUsersRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Resend an invitation to a user who is in the invited state
+         * @summary Resend invitation
+         * @param {string} id The user ID
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        accountServiceResendInvitation: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('accountServiceResendInvitation', 'id', id)
+            const localVarPath = `/v2/users/{id}/resend-invitation`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication TokenAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
 
 
     
@@ -612,13 +1017,98 @@ export const UsersApiFp = function(configuration?: Configuration) {
          * List users
          * @summary List users
          * @param {AccountServiceListUsersRoleEnum} [role] The role to filter by
+         * @param {string} [filterIdEq] Exact match
+         * @param {string} [filterIdNotEq] Not equal to
+         * @param {string} [filterIdContains] Contains substring (case-insensitive)
+         * @param {string} [filterIdStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterIdEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterIdIn] Value is in the list
+         * @param {Array<string>} [filterIdNotIn] Value is not in the list
+         * @param {boolean} [filterIdIsNull] Check if field is null
+         * @param {string} [filterEmailEq] Exact match
+         * @param {string} [filterEmailNotEq] Not equal to
+         * @param {string} [filterEmailContains] Contains substring (case-insensitive)
+         * @param {string} [filterEmailStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterEmailEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterEmailIn] Value is in the list
+         * @param {Array<string>} [filterEmailNotIn] Value is not in the list
+         * @param {boolean} [filterEmailIsNull] Check if field is null
+         * @param {string} [filterFirstNameEq] Exact match
+         * @param {string} [filterFirstNameNotEq] Not equal to
+         * @param {string} [filterFirstNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterFirstNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterFirstNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterFirstNameIn] Value is in the list
+         * @param {Array<string>} [filterFirstNameNotIn] Value is not in the list
+         * @param {boolean} [filterFirstNameIsNull] Check if field is null
+         * @param {string} [filterLastNameEq] Exact match
+         * @param {string} [filterLastNameNotEq] Not equal to
+         * @param {string} [filterLastNameContains] Contains substring (case-insensitive)
+         * @param {string} [filterLastNameStartsWith] Starts with prefix (case-insensitive)
+         * @param {string} [filterLastNameEndsWith] Ends with suffix (case-insensitive)
+         * @param {Array<string>} [filterLastNameIn] Value is in the list
+         * @param {Array<string>} [filterLastNameNotIn] Value is not in the list
+         * @param {boolean} [filterLastNameIsNull] Check if field is null
+         * @param {AccountServiceListUsersFilterRoleEnum} [filterRole] Filter by role
+         * @param {AccountServiceListUsersFilterStatusEnum} [filterStatus] Filter by user status
+         * @param {string} [filterCreatedAtEq] Exact timestamp match
+         * @param {string} [filterCreatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterCreatedAtBefore] Before this timestamp
+         * @param {string} [filterCreatedAtAfter] After this timestamp
+         * @param {string} [filterCreatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterCreatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterCreatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterCreatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterCreatedAtIsNull] Check if field is null
+         * @param {number} [filterCreatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {string} [filterUpdatedAtEq] Exact timestamp match
+         * @param {string} [filterUpdatedAtNotEq] Not equal to timestamp
+         * @param {string} [filterUpdatedAtBefore] Before this timestamp
+         * @param {string} [filterUpdatedAtAfter] After this timestamp
+         * @param {string} [filterUpdatedAtGte] Greater than or equal to timestamp
+         * @param {string} [filterUpdatedAtLte] Less than or equal to timestamp
+         * @param {string} [filterUpdatedAtBetweenStart] Start of time range (inclusive)
+         * @param {string} [filterUpdatedAtBetweenEnd] End of time range (inclusive)
+         * @param {boolean} [filterUpdatedAtIsNull] Check if field is null
+         * @param {number} [filterUpdatedAtRelativeDays] Relative days from now (negative for past, positive for future)
+         * @param {number} [paginationPageSize] Number of results per page (default 50, max 1000)
+         * @param {string} [paginationPageToken] Token for pagination from previous response
+         * @param {string} [paginationOrderBy] Field to order results by
+         * @param {AccountServiceListUsersPaginationOrderEnum} [paginationOrder] Sort order (ASC or DESC)
+         * @param {string} [search] Case-insensitive search over user name and email.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async accountServiceListUsers(role?: AccountServiceListUsersRoleEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListUsersResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.accountServiceListUsers(role, options);
+        async accountServiceListUsers(role?: AccountServiceListUsersRoleEnum, filterIdEq?: string, filterIdNotEq?: string, filterIdContains?: string, filterIdStartsWith?: string, filterIdEndsWith?: string, filterIdIn?: Array<string>, filterIdNotIn?: Array<string>, filterIdIsNull?: boolean, filterEmailEq?: string, filterEmailNotEq?: string, filterEmailContains?: string, filterEmailStartsWith?: string, filterEmailEndsWith?: string, filterEmailIn?: Array<string>, filterEmailNotIn?: Array<string>, filterEmailIsNull?: boolean, filterFirstNameEq?: string, filterFirstNameNotEq?: string, filterFirstNameContains?: string, filterFirstNameStartsWith?: string, filterFirstNameEndsWith?: string, filterFirstNameIn?: Array<string>, filterFirstNameNotIn?: Array<string>, filterFirstNameIsNull?: boolean, filterLastNameEq?: string, filterLastNameNotEq?: string, filterLastNameContains?: string, filterLastNameStartsWith?: string, filterLastNameEndsWith?: string, filterLastNameIn?: Array<string>, filterLastNameNotIn?: Array<string>, filterLastNameIsNull?: boolean, filterRole?: AccountServiceListUsersFilterRoleEnum, filterStatus?: AccountServiceListUsersFilterStatusEnum, filterCreatedAtEq?: string, filterCreatedAtNotEq?: string, filterCreatedAtBefore?: string, filterCreatedAtAfter?: string, filterCreatedAtGte?: string, filterCreatedAtLte?: string, filterCreatedAtBetweenStart?: string, filterCreatedAtBetweenEnd?: string, filterCreatedAtIsNull?: boolean, filterCreatedAtRelativeDays?: number, filterUpdatedAtEq?: string, filterUpdatedAtNotEq?: string, filterUpdatedAtBefore?: string, filterUpdatedAtAfter?: string, filterUpdatedAtGte?: string, filterUpdatedAtLte?: string, filterUpdatedAtBetweenStart?: string, filterUpdatedAtBetweenEnd?: string, filterUpdatedAtIsNull?: boolean, filterUpdatedAtRelativeDays?: number, paginationPageSize?: number, paginationPageToken?: string, paginationOrderBy?: string, paginationOrder?: AccountServiceListUsersPaginationOrderEnum, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListUsersResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.accountServiceListUsers(role, filterIdEq, filterIdNotEq, filterIdContains, filterIdStartsWith, filterIdEndsWith, filterIdIn, filterIdNotIn, filterIdIsNull, filterEmailEq, filterEmailNotEq, filterEmailContains, filterEmailStartsWith, filterEmailEndsWith, filterEmailIn, filterEmailNotIn, filterEmailIsNull, filterFirstNameEq, filterFirstNameNotEq, filterFirstNameContains, filterFirstNameStartsWith, filterFirstNameEndsWith, filterFirstNameIn, filterFirstNameNotIn, filterFirstNameIsNull, filterLastNameEq, filterLastNameNotEq, filterLastNameContains, filterLastNameStartsWith, filterLastNameEndsWith, filterLastNameIn, filterLastNameNotIn, filterLastNameIsNull, filterRole, filterStatus, filterCreatedAtEq, filterCreatedAtNotEq, filterCreatedAtBefore, filterCreatedAtAfter, filterCreatedAtGte, filterCreatedAtLte, filterCreatedAtBetweenStart, filterCreatedAtBetweenEnd, filterCreatedAtIsNull, filterCreatedAtRelativeDays, filterUpdatedAtEq, filterUpdatedAtNotEq, filterUpdatedAtBefore, filterUpdatedAtAfter, filterUpdatedAtGte, filterUpdatedAtLte, filterUpdatedAtBetweenStart, filterUpdatedAtBetweenEnd, filterUpdatedAtIsNull, filterUpdatedAtRelativeDays, paginationPageSize, paginationPageToken, paginationOrderBy, paginationOrder, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['UsersApi.accountServiceListUsers']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List users
+         * @summary List users
+         * @param {V2ListUsersRequest} v2ListUsersRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async accountServiceListUsers2(v2ListUsersRequest: V2ListUsersRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListUsersResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.accountServiceListUsers2(v2ListUsersRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['UsersApi.accountServiceListUsers2']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Resend an invitation to a user who is in the invited state
+         * @summary Resend invitation
+         * @param {string} id The user ID
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async accountServiceResendInvitation(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2User>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.accountServiceResendInvitation(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['UsersApi.accountServiceResendInvitation']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -763,7 +1253,27 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         accountServiceListUsers(requestParameters: UsersApiAccountServiceListUsersRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListUsersResponse> {
-            return localVarFp.accountServiceListUsers(requestParameters.role, options).then((request) => request(axios, basePath));
+            return localVarFp.accountServiceListUsers(requestParameters.role, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterEmailEq, requestParameters.filterEmailNotEq, requestParameters.filterEmailContains, requestParameters.filterEmailStartsWith, requestParameters.filterEmailEndsWith, requestParameters.filterEmailIn, requestParameters.filterEmailNotIn, requestParameters.filterEmailIsNull, requestParameters.filterFirstNameEq, requestParameters.filterFirstNameNotEq, requestParameters.filterFirstNameContains, requestParameters.filterFirstNameStartsWith, requestParameters.filterFirstNameEndsWith, requestParameters.filterFirstNameIn, requestParameters.filterFirstNameNotIn, requestParameters.filterFirstNameIsNull, requestParameters.filterLastNameEq, requestParameters.filterLastNameNotEq, requestParameters.filterLastNameContains, requestParameters.filterLastNameStartsWith, requestParameters.filterLastNameEndsWith, requestParameters.filterLastNameIn, requestParameters.filterLastNameNotIn, requestParameters.filterLastNameIsNull, requestParameters.filterRole, requestParameters.filterStatus, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List users
+         * @summary List users
+         * @param {UsersApiAccountServiceListUsers2Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        accountServiceListUsers2(requestParameters: UsersApiAccountServiceListUsers2Request, options?: RawAxiosRequestConfig): AxiosPromise<V2ListUsersResponse> {
+            return localVarFp.accountServiceListUsers2(requestParameters.v2ListUsersRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Resend an invitation to a user who is in the invited state
+         * @summary Resend invitation
+         * @param {UsersApiAccountServiceResendInvitationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        accountServiceResendInvitation(requestParameters: UsersApiAccountServiceResendInvitationRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2User> {
+            return localVarFp.accountServiceResendInvitation(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Triggers a password reset and sends an email to the user
@@ -904,6 +1414,447 @@ export interface UsersApiAccountServiceListUsersRequest {
      * @memberof UsersApiAccountServiceListUsers
      */
     readonly role?: AccountServiceListUsersRoleEnum
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterIdEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterIdNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterIdContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterIdStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterIdEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterIdIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterIdNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterIdIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterEmailEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterEmailNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterEmailContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterEmailStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterEmailEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterEmailIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterEmailNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterEmailIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterFirstNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterFirstNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterFirstNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterFirstNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterFirstNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterFirstNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterFirstNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterFirstNameIsNull?: boolean
+
+    /**
+     * Exact match
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterLastNameEq?: string
+
+    /**
+     * Not equal to
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterLastNameNotEq?: string
+
+    /**
+     * Contains substring (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterLastNameContains?: string
+
+    /**
+     * Starts with prefix (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterLastNameStartsWith?: string
+
+    /**
+     * Ends with suffix (case-insensitive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterLastNameEndsWith?: string
+
+    /**
+     * Value is in the list
+     * @type {Array<string>}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterLastNameIn?: Array<string>
+
+    /**
+     * Value is not in the list
+     * @type {Array<string>}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterLastNameNotIn?: Array<string>
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterLastNameIsNull?: boolean
+
+    /**
+     * Filter by role
+     * @type {'ADMINISTRATOR' | 'APPROVER' | 'AUDITOR' | 'OWNER' | 'PROPOSER' | 'VIEWER'}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterRole?: AccountServiceListUsersFilterRoleEnum
+
+    /**
+     * Filter by user status
+     * @type {'CREATED' | 'INVITED' | 'ACTIVATED' | 'BLOCKED' | 'REJECTED' | 'DELETED' | 'ERROR' | 'CREATION_APPROVAL_PENDING' | 'CREATION_APPROVAL_COMPLETE' | 'BLOCK_APPROVAL_PENDING' | 'BLOCK_APPROVAL_COMPLETE' | 'UNBLOCK_APPROVAL_PENDING' | 'UNBLOCK_APPROVAL_COMPLETE' | 'MODIFICATION_APPROVAL_PENDING' | 'MODIFICATION_APPROVAL_COMPLETE'}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterStatus?: AccountServiceListUsersFilterStatusEnum
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterCreatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterCreatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterCreatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterCreatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterCreatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterCreatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterCreatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterCreatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterCreatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterCreatedAtRelativeDays?: number
+
+    /**
+     * Exact timestamp match
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterUpdatedAtEq?: string
+
+    /**
+     * Not equal to timestamp
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterUpdatedAtNotEq?: string
+
+    /**
+     * Before this timestamp
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterUpdatedAtBefore?: string
+
+    /**
+     * After this timestamp
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterUpdatedAtAfter?: string
+
+    /**
+     * Greater than or equal to timestamp
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterUpdatedAtGte?: string
+
+    /**
+     * Less than or equal to timestamp
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterUpdatedAtLte?: string
+
+    /**
+     * Start of time range (inclusive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterUpdatedAtBetweenStart?: string
+
+    /**
+     * End of time range (inclusive)
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterUpdatedAtBetweenEnd?: string
+
+    /**
+     * Check if field is null
+     * @type {boolean}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterUpdatedAtIsNull?: boolean
+
+    /**
+     * Relative days from now (negative for past, positive for future)
+     * @type {number}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly filterUpdatedAtRelativeDays?: number
+
+    /**
+     * Number of results per page (default 50, max 1000)
+     * @type {number}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly paginationPageSize?: number
+
+    /**
+     * Token for pagination from previous response
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly paginationPageToken?: string
+
+    /**
+     * Field to order results by
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly paginationOrderBy?: string
+
+    /**
+     * Sort order (ASC or DESC)
+     * @type {'SORT_ORDER_ASC' | 'SORT_ORDER_DESC'}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly paginationOrder?: AccountServiceListUsersPaginationOrderEnum
+
+    /**
+     * Case-insensitive search over user name and email.
+     * @type {string}
+     * @memberof UsersApiAccountServiceListUsers
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for accountServiceListUsers2 operation in UsersApi.
+ * @export
+ * @interface UsersApiAccountServiceListUsers2Request
+ */
+export interface UsersApiAccountServiceListUsers2Request {
+    /**
+     * 
+     * @type {V2ListUsersRequest}
+     * @memberof UsersApiAccountServiceListUsers2
+     */
+    readonly v2ListUsersRequest: V2ListUsersRequest
+}
+
+/**
+ * Request parameters for accountServiceResendInvitation operation in UsersApi.
+ * @export
+ * @interface UsersApiAccountServiceResendInvitationRequest
+ */
+export interface UsersApiAccountServiceResendInvitationRequest {
+    /**
+     * The user ID
+     * @type {string}
+     * @memberof UsersApiAccountServiceResendInvitation
+     */
+    readonly id: string
 }
 
 /**
@@ -1082,7 +2033,31 @@ export class UsersApi extends BaseAPI {
      * @memberof UsersApi
      */
     public accountServiceListUsers(requestParameters: UsersApiAccountServiceListUsersRequest = {}, options?: RawAxiosRequestConfig) {
-        return UsersApiFp(this.configuration).accountServiceListUsers(requestParameters.role, options).then((request) => request(this.axios, this.basePath));
+        return UsersApiFp(this.configuration).accountServiceListUsers(requestParameters.role, requestParameters.filterIdEq, requestParameters.filterIdNotEq, requestParameters.filterIdContains, requestParameters.filterIdStartsWith, requestParameters.filterIdEndsWith, requestParameters.filterIdIn, requestParameters.filterIdNotIn, requestParameters.filterIdIsNull, requestParameters.filterEmailEq, requestParameters.filterEmailNotEq, requestParameters.filterEmailContains, requestParameters.filterEmailStartsWith, requestParameters.filterEmailEndsWith, requestParameters.filterEmailIn, requestParameters.filterEmailNotIn, requestParameters.filterEmailIsNull, requestParameters.filterFirstNameEq, requestParameters.filterFirstNameNotEq, requestParameters.filterFirstNameContains, requestParameters.filterFirstNameStartsWith, requestParameters.filterFirstNameEndsWith, requestParameters.filterFirstNameIn, requestParameters.filterFirstNameNotIn, requestParameters.filterFirstNameIsNull, requestParameters.filterLastNameEq, requestParameters.filterLastNameNotEq, requestParameters.filterLastNameContains, requestParameters.filterLastNameStartsWith, requestParameters.filterLastNameEndsWith, requestParameters.filterLastNameIn, requestParameters.filterLastNameNotIn, requestParameters.filterLastNameIsNull, requestParameters.filterRole, requestParameters.filterStatus, requestParameters.filterCreatedAtEq, requestParameters.filterCreatedAtNotEq, requestParameters.filterCreatedAtBefore, requestParameters.filterCreatedAtAfter, requestParameters.filterCreatedAtGte, requestParameters.filterCreatedAtLte, requestParameters.filterCreatedAtBetweenStart, requestParameters.filterCreatedAtBetweenEnd, requestParameters.filterCreatedAtIsNull, requestParameters.filterCreatedAtRelativeDays, requestParameters.filterUpdatedAtEq, requestParameters.filterUpdatedAtNotEq, requestParameters.filterUpdatedAtBefore, requestParameters.filterUpdatedAtAfter, requestParameters.filterUpdatedAtGte, requestParameters.filterUpdatedAtLte, requestParameters.filterUpdatedAtBetweenStart, requestParameters.filterUpdatedAtBetweenEnd, requestParameters.filterUpdatedAtIsNull, requestParameters.filterUpdatedAtRelativeDays, requestParameters.paginationPageSize, requestParameters.paginationPageToken, requestParameters.paginationOrderBy, requestParameters.paginationOrder, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List users
+     * @summary List users
+     * @param {UsersApiAccountServiceListUsers2Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof UsersApi
+     */
+    public accountServiceListUsers2(requestParameters: UsersApiAccountServiceListUsers2Request, options?: RawAxiosRequestConfig) {
+        return UsersApiFp(this.configuration).accountServiceListUsers2(requestParameters.v2ListUsersRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Resend an invitation to a user who is in the invited state
+     * @summary Resend invitation
+     * @param {UsersApiAccountServiceResendInvitationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof UsersApi
+     */
+    public accountServiceResendInvitation(requestParameters: UsersApiAccountServiceResendInvitationRequest, options?: RawAxiosRequestConfig) {
+        return UsersApiFp(this.configuration).accountServiceResendInvitation(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1146,3 +2121,44 @@ export const AccountServiceListUsersRoleEnum = {
     Viewer: 'VIEWER'
 } as const;
 export type AccountServiceListUsersRoleEnum = typeof AccountServiceListUsersRoleEnum[keyof typeof AccountServiceListUsersRoleEnum];
+/**
+ * @export
+ */
+export const AccountServiceListUsersFilterRoleEnum = {
+    Administrator: 'ADMINISTRATOR',
+    Approver: 'APPROVER',
+    Auditor: 'AUDITOR',
+    Owner: 'OWNER',
+    Proposer: 'PROPOSER',
+    Viewer: 'VIEWER'
+} as const;
+export type AccountServiceListUsersFilterRoleEnum = typeof AccountServiceListUsersFilterRoleEnum[keyof typeof AccountServiceListUsersFilterRoleEnum];
+/**
+ * @export
+ */
+export const AccountServiceListUsersFilterStatusEnum = {
+    Created: 'CREATED',
+    Invited: 'INVITED',
+    Activated: 'ACTIVATED',
+    Blocked: 'BLOCKED',
+    Rejected: 'REJECTED',
+    Deleted: 'DELETED',
+    Error: 'ERROR',
+    CreationApprovalPending: 'CREATION_APPROVAL_PENDING',
+    CreationApprovalComplete: 'CREATION_APPROVAL_COMPLETE',
+    BlockApprovalPending: 'BLOCK_APPROVAL_PENDING',
+    BlockApprovalComplete: 'BLOCK_APPROVAL_COMPLETE',
+    UnblockApprovalPending: 'UNBLOCK_APPROVAL_PENDING',
+    UnblockApprovalComplete: 'UNBLOCK_APPROVAL_COMPLETE',
+    ModificationApprovalPending: 'MODIFICATION_APPROVAL_PENDING',
+    ModificationApprovalComplete: 'MODIFICATION_APPROVAL_COMPLETE'
+} as const;
+export type AccountServiceListUsersFilterStatusEnum = typeof AccountServiceListUsersFilterStatusEnum[keyof typeof AccountServiceListUsersFilterStatusEnum];
+/**
+ * @export
+ */
+export const AccountServiceListUsersPaginationOrderEnum = {
+    SortOrderAsc: 'SORT_ORDER_ASC',
+    SortOrderDesc: 'SORT_ORDER_DESC'
+} as const;
+export type AccountServiceListUsersPaginationOrderEnum = typeof AccountServiceListUsersPaginationOrderEnum[keyof typeof AccountServiceListUsersPaginationOrderEnum];
