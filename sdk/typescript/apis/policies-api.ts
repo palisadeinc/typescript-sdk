@@ -47,6 +47,7 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
          * @param {PolicyServiceCreateWalletLimitRequest} policyServiceCreateWalletLimitRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Use the typed wallet policy-rule create operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         policyServiceCreateWalletLimit: async (vaultId: string, walletId: string, policyServiceCreateWalletLimitRequest: PolicyServiceCreateWalletLimitRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vaultId' is not null or undefined
@@ -94,6 +95,7 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} id The wallet limit policy ID
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Use the typed wallet policy-rule delete operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         policyServiceDeleteWalletLimit: async (vaultId: string, walletId: string, id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vaultId' is not null or undefined
@@ -139,6 +141,7 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} id The wallet limit policy ID
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Use the typed wallet policy-rule get operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         policyServiceGetWalletLimit: async (vaultId: string, walletId: string, id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vaultId' is not null or undefined
@@ -183,6 +186,7 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} [pageToken] The token to retrieve the next page of results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Enumerate wallets and list typed LIMIT rules for each wallet. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         policyServiceListGlobalWalletLimits: async (pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/policy-rules/limits`;
@@ -279,6 +283,7 @@ export const PoliciesApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} [pageToken] The token to retrieve the next page of results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated List typed policy rules on the wallet and filter for LIMIT rules. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         policyServiceListWalletLimits: async (vaultId: string, walletId: string, pageSize?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vaultId' is not null or undefined
@@ -339,6 +344,7 @@ export const PoliciesApiFp = function(configuration?: Configuration) {
          * @param {PolicyServiceCreateWalletLimitRequest} policyServiceCreateWalletLimitRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Use the typed wallet policy-rule create operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         async policyServiceCreateWalletLimit(vaultId: string, walletId: string, policyServiceCreateWalletLimitRequest: PolicyServiceCreateWalletLimitRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2WalletLimit>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceCreateWalletLimit(vaultId, walletId, policyServiceCreateWalletLimitRequest, options);
@@ -354,6 +360,7 @@ export const PoliciesApiFp = function(configuration?: Configuration) {
          * @param {string} id The wallet limit policy ID
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Use the typed wallet policy-rule delete operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         async policyServiceDeleteWalletLimit(vaultId: string, walletId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceDeleteWalletLimit(vaultId, walletId, id, options);
@@ -369,6 +376,7 @@ export const PoliciesApiFp = function(configuration?: Configuration) {
          * @param {string} id The wallet limit policy ID
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Use the typed wallet policy-rule get operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         async policyServiceGetWalletLimit(vaultId: string, walletId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2WalletLimit>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceGetWalletLimit(vaultId, walletId, id, options);
@@ -383,6 +391,7 @@ export const PoliciesApiFp = function(configuration?: Configuration) {
          * @param {string} [pageToken] The token to retrieve the next page of results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Enumerate wallets and list typed LIMIT rules for each wallet. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         async policyServiceListGlobalWalletLimits(pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListGlobalWalletLimitsResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListGlobalWalletLimits(pageSize, pageToken, options);
@@ -415,6 +424,7 @@ export const PoliciesApiFp = function(configuration?: Configuration) {
          * @param {string} [pageToken] The token to retrieve the next page of results
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated List typed policy rules on the wallet and filter for LIMIT rules. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         async policyServiceListWalletLimits(vaultId: string, walletId: string, pageSize?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<V2ListWalletLimitsResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.policyServiceListWalletLimits(vaultId, walletId, pageSize, pageToken, options);
@@ -438,6 +448,7 @@ export const PoliciesApiFactory = function (configuration?: Configuration, baseP
          * @param {PoliciesApiPolicyServiceCreateWalletLimitRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Use the typed wallet policy-rule create operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         policyServiceCreateWalletLimit(requestParameters: PoliciesApiPolicyServiceCreateWalletLimitRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2WalletLimit> {
             return localVarFp.policyServiceCreateWalletLimit(requestParameters.vaultId, requestParameters.walletId, requestParameters.policyServiceCreateWalletLimitRequest, options).then((request) => request(axios, basePath));
@@ -448,6 +459,7 @@ export const PoliciesApiFactory = function (configuration?: Configuration, baseP
          * @param {PoliciesApiPolicyServiceDeleteWalletLimitRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Use the typed wallet policy-rule delete operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         policyServiceDeleteWalletLimit(requestParameters: PoliciesApiPolicyServiceDeleteWalletLimitRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
             return localVarFp.policyServiceDeleteWalletLimit(requestParameters.vaultId, requestParameters.walletId, requestParameters.id, options).then((request) => request(axios, basePath));
@@ -458,6 +470,7 @@ export const PoliciesApiFactory = function (configuration?: Configuration, baseP
          * @param {PoliciesApiPolicyServiceGetWalletLimitRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Use the typed wallet policy-rule get operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         policyServiceGetWalletLimit(requestParameters: PoliciesApiPolicyServiceGetWalletLimitRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2WalletLimit> {
             return localVarFp.policyServiceGetWalletLimit(requestParameters.vaultId, requestParameters.walletId, requestParameters.id, options).then((request) => request(axios, basePath));
@@ -468,6 +481,7 @@ export const PoliciesApiFactory = function (configuration?: Configuration, baseP
          * @param {PoliciesApiPolicyServiceListGlobalWalletLimitsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated Enumerate wallets and list typed LIMIT rules for each wallet. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         policyServiceListGlobalWalletLimits(requestParameters: PoliciesApiPolicyServiceListGlobalWalletLimitsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<V2ListGlobalWalletLimitsResponse> {
             return localVarFp.policyServiceListGlobalWalletLimits(requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
@@ -488,6 +502,7 @@ export const PoliciesApiFactory = function (configuration?: Configuration, baseP
          * @param {PoliciesApiPolicyServiceListWalletLimitsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
+         * @deprecated List typed policy rules on the wallet and filter for LIMIT rules. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
          */
         policyServiceListWalletLimits(requestParameters: PoliciesApiPolicyServiceListWalletLimitsRequest, options?: RawAxiosRequestConfig): AxiosPromise<V2ListWalletLimitsResponse> {
             return localVarFp.policyServiceListWalletLimits(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(axios, basePath));
@@ -684,6 +699,7 @@ export class PoliciesApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PoliciesApi
+     * @deprecated Use the typed wallet policy-rule create operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
      */
     public policyServiceCreateWalletLimit(requestParameters: PoliciesApiPolicyServiceCreateWalletLimitRequest, options?: RawAxiosRequestConfig) {
         return PoliciesApiFp(this.configuration).policyServiceCreateWalletLimit(requestParameters.vaultId, requestParameters.walletId, requestParameters.policyServiceCreateWalletLimitRequest, options).then((request) => request(this.axios, this.basePath));
@@ -696,6 +712,7 @@ export class PoliciesApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PoliciesApi
+     * @deprecated Use the typed wallet policy-rule delete operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
      */
     public policyServiceDeleteWalletLimit(requestParameters: PoliciesApiPolicyServiceDeleteWalletLimitRequest, options?: RawAxiosRequestConfig) {
         return PoliciesApiFp(this.configuration).policyServiceDeleteWalletLimit(requestParameters.vaultId, requestParameters.walletId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
@@ -708,6 +725,7 @@ export class PoliciesApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PoliciesApi
+     * @deprecated Use the typed wallet policy-rule get operation. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
      */
     public policyServiceGetWalletLimit(requestParameters: PoliciesApiPolicyServiceGetWalletLimitRequest, options?: RawAxiosRequestConfig) {
         return PoliciesApiFp(this.configuration).policyServiceGetWalletLimit(requestParameters.vaultId, requestParameters.walletId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
@@ -720,6 +738,7 @@ export class PoliciesApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PoliciesApi
+     * @deprecated Enumerate wallets and list typed LIMIT rules for each wallet. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
      */
     public policyServiceListGlobalWalletLimits(requestParameters: PoliciesApiPolicyServiceListGlobalWalletLimitsRequest = {}, options?: RawAxiosRequestConfig) {
         return PoliciesApiFp(this.configuration).policyServiceListGlobalWalletLimits(requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
@@ -744,6 +763,7 @@ export class PoliciesApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PoliciesApi
+     * @deprecated List typed policy rules on the wallet and filter for LIMIT rules. See https://docs.ripple.com/products/wallet/governance-and-controls/policies/manage-policies-api#migrate-from-the-legacy-wallet-limits-endpoints
      */
     public policyServiceListWalletLimits(requestParameters: PoliciesApiPolicyServiceListWalletLimitsRequest, options?: RawAxiosRequestConfig) {
         return PoliciesApiFp(this.configuration).policyServiceListWalletLimits(requestParameters.vaultId, requestParameters.walletId, requestParameters.pageSize, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
